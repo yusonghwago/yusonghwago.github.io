@@ -834,11 +834,15 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 .reel-cornice video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .reel-tocca{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(20,12,24,.62);color:#fff;font:600 .8rem var(--f-body);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .reel-testo{gap:12px;min-width:0}
+.novita-foto{display:block;border-radius:22px;overflow:hidden;box-shadow:0 26px 44px -26px var(--shade);transition:transform .4s var(--ease)}
+.novita-foto:active{transform:scale(.98)}
+.novita-foto img{display:block;width:100%;height:auto}
 .reel-testo h2{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);margin:0}
 .reel-testo .btn{min-height:44px}
 @media (max-width:720px){
   .reel-home{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px}
   .reel-cornice{max-width:230px}
+  .novita-foto{max-width:300px}
   .reel-testo{align-items:center}
   .reel-testo .hero-azioni{justify-content:center}
 }
@@ -964,7 +968,7 @@ const HOLDER = [
   {id:'thank-you-to-my-bae', nome:'ATEEZ · Thank you to my bae', prezzo:4, stock:1, vinted:true, link_vinted:'https://www.vinted.it/items/11140026343-photocard-holder',
     foto:['foto/holder/thank-you-to-my-bae-1.jpg', 'foto/holder/thank-you-to-my-bae-2.jpg', 'foto/holder/thank-you-to-my-bae-3.jpg'],
     testo:'Lilla con le stelle.'},
-  {id:'zero-to-all-europe', nome:'ZERO TO ALL · 2027 World Tour Europe', prezzo:7, presto:true,
+  {id:'zero-to-all-europe', nome:'ZERO TO ALL · 2027 World Tour Europe', prezzo:7, presto:true, home:true,
     foto:['foto/holder/zero-to-all-europe-1.jpg'], testo:'105 × 75 mm, con 1 photocard random.'},
 ];
 const REGALO_OGNI = 20;
@@ -1287,7 +1291,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "08/12/2026 22:04", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": false, "packed": false, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": false, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "08/12/2026 23:11", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": false, "packed": false, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": false, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -1773,6 +1777,9 @@ const INGLESE = {
   "Sul sito non si paga: dopo il claim ricevi un DM su Instagram con il totale e come pagare. Gli ordini online non sono ancora attivi, per ora il claim si fa su Instagram da @yusonghwago, come sempre.": "You don't pay on the site: after your claim you will be contacted via Instagram DM with the total and how to pay. Online orders aren't active yet: for now claims are made on Instagram at @yusonghwago, as always.",
   "Scrivi il tuo nome Instagram: lì ricevi la conferma e le istruzioni per il pagamento.": "Write your Instagram name: you will be contacted there to confirm and for payment.",
   "La tua email": "Your email", "nome@esempio.it": "name@example.com",
+  "Nuovo prodotto · Coming soon": "New product · Coming soon", "Guarda i photocard holder": "See the photocard holders", "Photocard holder ·": "Photocard holder ·",
+  "Scrivi il codice del tuo ordine: lo trovi nella pagina «Claim ricevuto» e inizia con RK-.": "Enter your order code: you'll find it on the «Claim received» page and it starts with RK-.",
+  "ZERO TO ALL · 2027 World Tour Europe": "ZERO TO ALL · 2027 World Tour Europe",
   "Qui ti arrivano la conferma dell'ordine e le istruzioni per completare il pagamento.": "Your order confirmation and the instructions to complete the payment are sent here.",
   "Scrivi un'email valida: lì arrivano la conferma e le istruzioni per il pagamento.": "Write a valid email: the confirmation and the payment instructions are sent there.",
   "Serve per l'etichetta del pacco.": "Needed for the parcel label.", "Scrivi via e numero.": "Write street and number.", "Manca il CAP.": "Postcode missing.",
@@ -2128,7 +2135,7 @@ const st = {
 /* carrelli salvati prima del 27/11 20:30: gli ultimi pezzi avevano il prezzo vecchio */
 st.carrello.forEach(r => { const s = r.serie && !r.set && serie(r.serie); if(s && s.stato === 'ultimi') r.unit = prezzoCard(s); });
 const on = n => !!st.anim[n];
-const tuttiOrdini = () => [ORDINE_DEMO, ...st.ordini];
+const tuttiOrdini = () => [...st.ordini];
 const pc = Anim.pc;
 
 /* ---------- catalogo ---------- */
@@ -2328,6 +2335,7 @@ function home(){
     ${sp ? mazzi(presto) : `<div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>`}
     ${h && presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
   </div></section>
+${novitaHome()}
 ${reelHome()}
   <section class="sezione" id="sez-collezioni"><div class="wrap">
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
@@ -2376,6 +2384,15 @@ ${reelHome()}
   return [html, dopo];
 }
 
+function novitaHome(){
+  const p = HOLDER.find(x => x.presto && x.home && x.foto && x.foto.length);
+  if(!p) return '';
+  return `<section class="sezione" id="sez-novita"><div class="wrap reel-home novita-home">
+    <a class="novita-foto" href="#holder" aria-label="${esc(p.nome)}"><img src="${p.foto[0]}" alt="${esc(p.nome)}" loading="lazy"></a>
+    <div class="pila reel-testo"><span class="nastro-adesivo">Nuovo prodotto · Coming soon</span><h2>${esc(p.nome)}</h2><p><b translate="no">Photocard holder</b>${p.prezzo ? ' · <b>' + eur(p.prezzo) + '</b>' : ''}</p><p class="muted">${esc(p.testo)}</p>
+      <div class="hero-azioni"><a class="btn btn-pieno" href="#holder">Guarda i photocard holder</a></div></div>
+  </div></section>`;
+}
 function reelHome(){
   if(!REEL_HOME) return '';
   return `<section class="sezione" id="sez-reel"><div class="wrap reel-home">
@@ -2617,7 +2634,7 @@ function scheda(s){
   let corpo = '';
   if(preordine){
     corpo = `
-    <div class="blocco">${barraSerie(s)}${barraTesto(s)}<p class="small muted">Chiude ${dataLunga(s.chiude)}. Se alla chiusura non arriviamo a ${s.soglia} card ti rimborso tutto. <span class="proposta">proposta</span></p></div>
+    <div class="blocco">${barraSerie(s)}${barraTesto(s)}<p class="small muted">Chiude ${dataLunga(s.chiude)}. Se alla chiusura non arriviamo a ${s.soglia} card ti rimborso tutto.</p></div>
     ${gruppiHtml}
     <p class="small muted">Card sottili, come quelle degli album, lucide, angoli tondi.</p>
     <div class="totale-scheda"><div><span class="small muted">Totale card</span><br><strong id="tot-scheda" class="num">${eur(0)}</strong></div><button class="btn btn-pieno" id="btn-aggiungi" data-az="aggiungi" disabled>Aggiungi al carrello</button></div>
@@ -2887,7 +2904,7 @@ function grazie(){
 
 const normUtente = u => '@' + u.trim().replace(/^@+/, '').toLowerCase();
 function traccia(){
-  const o = tuttiOrdini().find(x => x.codice === st.ultimoOrdine) || ORDINE_DEMO;
+  const o = tuttiOrdini().find(x => x.codice === st.ultimoOrdine) || null;
   const utente = st.modoTraccia === 'utente';
   const html = `<div class="wrap"><div class="pagina-testa"><span class="nastro-adesivo">I miei claim</span><h1>A che punto sono le mie card?</h1><p>Scrivi il tuo nome Instagram e vedi tutti i claim che hai fatto, in ogni preordine, con lo stato delle card e dei pagamenti. Come nel foglio, ma solo i tuoi.</p></div>
     <div class="segmenti" role="tablist" aria-label="Come cercare">
@@ -2904,12 +2921,12 @@ function traccia(){
     </div>
     <div id="pannello-codice" ${utente ? 'hidden' : ''}>
       <form class="traccia-cerca" id="f-traccia" novalidate>
-        <div class="campo"><label for="t-codice">Codice ordine</label><input id="t-codice" value="${esc(o.codice)}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" class="mono"></div>
+        <div class="campo"><label for="t-codice">Codice ordine</label><input id="t-codice" value="${esc(o ? o.codice : '')}" placeholder="RK-0000-0000" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" class="mono"></div>
         <button class="btn btn-pieno" type="submit">Cerca</button>
       </form>
-      <div id="traccia-esito" class="pila" style="gap:20px;padding-block:28px 72px">${esitoTraccia(o)}</div>
+      <div id="traccia-esito" class="pila" style="gap:20px;padding-block:28px 72px">${o ? esitoTraccia(o) : '<p class="nota">Scrivi il codice del tuo ordine: lo trovi nella pagina «Claim ricevuto» e inizia con RK-.</p>'}</div>
     </div></div>`;
-  return [html, () => { if(!utente) montaStampanti(); }];
+  return [html, () => { if(!utente && o) montaStampanti(); }];
 }
 function chipCard(item, f = STATI_CARD[item] ?? 0){ return `<span class="chip ${f >= 6 ? 'chip-aperto' : f >= 4 ? 'chip-ultimi' : 'chip-presto'}">${FASI[f].nome}</span>`; }
 function chipSoldi(x){ const t = PAGAMENTI[x] ?? x; return `<span class="chip ${x === 'Paid for item' || x === 'paid for shipping' ? 'chip-aperto' : x === 'contacted' ? 'chip-ultimi' : 'chip-presto'}">${t}</span>`; }
@@ -3069,7 +3086,7 @@ function ristampe(){
         <button class="btn btn-pieno" type="submit">Manda la richiesta</button>
       </form></div>
     <div class="pannello-info"><h3>Ordini grandi e dorso personalizzato</h3>
-      <ul><li>Da <b>50 card</b>: dorso personalizzato con il tuo design.</li><li>Da <b>25 card</b>: si può parlare di colore e stile del dorso.</li><li>Gestisci un gruppo d'ordine? Prezzi a scaglioni per chi ordina per tanti. <span class="proposta">proposta</span></li></ul>
+      <ul><li>Da <b>50 card</b>: dorso personalizzato con il tuo design.</li><li>Da <b>25 card</b>: si può parlare di colore e stile del dorso.</li><li>Gestisci un gruppo d'ordine? Prezzi a scaglioni per chi ordina per tanti.</li></ul>
       <p class="small muted">Usa il modulo qui accanto e scrivi quante card ti servono.</p>
       <div class="tipi" style="margin-top:6px">${Anim.cartaGiro(Carte.retro(), img(serie('windbreaker'), 'Wooyoung'))}<p class="small muted">Così appare il dorso di una card YUSONGHWA.</p></div></div>
   </div></section>`;
@@ -3086,11 +3103,11 @@ function comeFunziona(){
     <div class="pannello-info"><h3>Pagamenti</h3><ul><li>Fai il claim e vedi subito il tuo totale</li><li>Non devi scrivere niente: ricevi un DM su Instagram da <a href="https://www.instagram.com/yusonghwago/" target="_blank" rel="noopener">@yusonghwago</a> con come pagare con PayPal</li><li>Quando hai pagato il tuo stato viene aggiornato in «I miei claim»</li></ul><p class="small muted">Il tuo totale lo trovi in «I miei claim», cercando il tuo nome Instagram. Card e spedizione si pagano insieme, in un pagamento solo.</p></div>
   </section>
   <section class="domande pila" style="padding-bottom:72px"><h2 style="font-family:var(--f-display);font-weight:400;font-size:2rem">Domande</h2>
-    <details><summary>Posso annullare un claim?</summary><p>Sì, finché il preordine è aperto: ti rimborso tutto. Dopo la chiusura le card sono già ordinate. <span class="proposta">da decidere con i termini di vendita</span></p></details>
+    <details><summary>Posso annullare un claim?</summary><p>Sì, finché il preordine è aperto: ti rimborso tutto. Dopo la chiusura le card sono già ordinate.</p></details>
     <details><summary>Cosa sono gli ultimi pezzi?</summary><p>Quando chiude un preordine ordino qualche card in più. Le avanzate si comprano subito, finché ci sono. Finite quelle, non tornano.</p></details>
     ${MOSTRA_RISTAMPE ? `<details><summary>Una serie chiusa può tornare?</summary><p>Sì, card per card: quando la stessa card arriva a ${SOGLIA_RISTAMPA} richieste si ristampa.</p></details>` : ''}
     <details><summary>Posso unire più claim in un pacco?</summary><p>Sì. Le card restano da parte finché è pronto tutto, poi paghi una spedizione sola. Se vuoi puoi farti spedire prima la parte pronta.</p></details>
-    <details><summary>Le card sono ufficiali?</summary><p>No. Sono repliche stampate da YUSONGHWA, e sul dorso c'è scritto. <span class="proposta">proposta</span></p></details>
+    <details><summary>Le card sono ufficiali?</summary><p>No. Sono repliche stampate da YUSONGHWA, e sul dorso c'è scritto.</p></details>
   </section></div>`];
 }
 
