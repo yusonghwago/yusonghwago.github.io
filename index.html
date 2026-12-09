@@ -860,6 +860,30 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 /* la card toccata nella fila, in evidenza nella pagina del suo set */
 .membro.evidenza{outline:2.5px solid var(--berry);outline-offset:4px;border-radius:12px;transition:outline-color .6s}
 
+.hero.hero-scorre .wrap{grid-template-columns:1fr;gap:0;padding-block:44px 0}
+.hero.hero-scorre .wrap+#fila-presto{margin-top:6px}
+.hero.hero-scorre #fila-presto+.wrap{padding-block:4px 36px}
+.hero-scorre h1{margin:12px 0 16px}
+.hero-scorre .an-fila .pc,.hero-scorre .fila-ferma .pc{width:132px}
+.hero-fondo{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.hero.hero-scorre .hero-azioni{margin-top:0;order:0}
+@media (max-width:860px){
+  .hero.hero-scorre .wrap{padding-block:14px 0}
+  .hero.hero-scorre #fila-presto+.wrap{padding-block:2px 22px}
+  .hero-scorre .an-fila{padding-block:14px}
+  .hero-scorre .an-fila .pc,.hero-scorre .fila-ferma .pc{width:112px}
+  .hero-scorre .hero-fondo{width:100%}
+  .hero-scorre h1{margin:10px 0 8px}
+}
+
+.riquadro-presto{align-items:center}
+.riquadro-presto .rp-holder{width:min(112px,42%);aspect-ratio:4/5;object-fit:cover;border-radius:10px;margin-inline:-12px;z-index:1;box-shadow:0 8px 16px var(--shade)}
+.riquadro-presto .pc{width:min(70px,22%)}
+
+.riquadro-bustina{align-items:center}
+.bu-mini{position:relative;flex:none;width:200px;height:300px;transform:scale(.42);transform-origin:50% 50%;margin:-87px -58px}
+@media (max-width:480px){.bu-mini{transform:scale(.3);margin:-105px -70px}}
+
 </style>
 <div class="avviso"><div class="wrap"><span class="solo-largo">Dall'Italia a tutto il mondo</span><span>Una spedizione sola per tutti i tuoi preordini</span></div></div>
 <header class="testata">
@@ -1291,7 +1315,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "08/12/2026 23:11", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": false, "packed": false, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": false, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "09/12/2026 10:27", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": false, "packed": false, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": false, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -1973,6 +1997,12 @@ Object.assign(INGLESE, {
 
 Object.assign(INGLESE, {
   "Prossimi pre-order": "Next pre-orders",
+  /* 9/12: home con la fila delle coming soon, riquadro e pagina Coming soon con tutti i prodotti in arrivo */
+  "Annunciate nelle storie: i pre-order aprono a breve. Tocca una card per vedere tutto il suo set.": "Announced in the stories: the pre-orders open soon. Tap a card to see its whole set.",
+  "Le card delle coming soon": "The coming soon cards",
+  "+ 1 serie di card": "+ 1 card series", "+ {n} serie di card": "+ {n} card series",
+  "Tutti i prodotti in arrivo: non si possono ancora ordinare. Quando aprono li trovi qui e su Instagram.": "Everything that's coming: you can't order these yet. When they open you'll find them here and on Instagram.",
+  "Set di card": "Card sets",
   "Annunciate nelle storie: i pre-order aprono a breve. Guarda le card adesso, quando aprono le trovi qui con il conto alla rovescia.": "Announced in the stories: the pre-orders open soon. See the cards now; when they open you'll find them here with the countdown.",
   "aprono a breve": "opening soon",
   // reel in home (7/12)
@@ -2166,6 +2196,12 @@ function cardFila(s, i){
   
   return scelte.map(x => ({src: img(s, x.v, x.g), href: '#p-' + s.id, id: s.id, v: x.v, g: x.g || '', nome: s.nome + (x.g ? ' · ' + x.g : '')}));
 }
+/* fila delle coming soon in apertura (9/12): fino a 8 card per serie prese a distanza, una serie dopo l'altra; ogni card porta al suo set */
+function cardPresto(s){
+  const tutte = carteFoto(s), n = Math.min(tutte.length, 8);
+  return Array.from({length:n}, (_, k) => tutte[Math.floor(k * tutte.length / n)])
+    .map(x => ({src: img(s, x.v, x.g), href: '#p-' + s.id, id: s.id, v: x.v, g: x.g || '', nome: s.nome + (x.g ? ' · ' + x.g : '')}));
+}
 
 const retroDi = (s, g) => (s && (DORSI[s.id + '|' + (g || '')] || DORSI[s.id])) || Carte.retro();
 
@@ -2283,7 +2319,7 @@ const chiusiInArrivo = () => SERIE.filter(s => visibile(s) && s.stato === 'apert
 const ultimiPezzi = () => SERIE.filter(s => s.stato === 'ultimi' && rimastiTot(s) > 0);
 const CATEGORIE = [
   {id:'preordini', nome:'Pre-order attivi', lista:preordiniAttivi},
-  {id:'coming-soon', nome:'Coming soon', lista:comingSoon},
+  {id:'coming-soon', nome:'Coming soon', lista:() => [...comingSoon(), ...holderPresto()]},
   {id:'ultimi-pezzi', nome:'Ultimi pezzi', lista:ultimiPezzi},
   {id:'holder', nome:'Photocard holder', lista: HOLDER.length ? () => HOLDER : null},
   {id:'personalizzate', nome:'Card personalizzate'},
@@ -2310,45 +2346,57 @@ function home(){
   
   const sp = !h && presto.length > 0;
   const vetrina = h || presto[0] || SERIE.find(s => visibile(s));
-  const sfondo = BANNER_HOME || BANNER[vetrina.id] || DORSI[vetrina.id];
+  
+  const sfondo = '';   // era BANNER_HOME || BANNER[vetrina.id] || DORSI[vetrina.id] (grafica del 29/11)
   const copertine = l => l.map((s, i) => copertina(s, i));
+  const hp = holderPresto(), hTop = hp.find(p => p.home && p.foto && p.foto.length) || hp.find(p => p.foto && p.foto.length);
+  const cP = presto.length ? copertine(presto) : [];
+  const disegnoPresto = hTop ? `<div class="riquadro-carte riquadro-presto" aria-hidden="true">${cP[0] ? pc(cP[0]) : ''}<img class="rp-holder" src="${hTop.foto[0]}" alt="" loading="lazy">${cP[1] ? pc(cP[1]) : ''}</div>` : '';
+  const sottoPresto = hTop ? `<span translate="no">${esc(hTop.nome)} photocard holder</span>${presto.length ? `<br>${presto.length === 1 ? '+ 1 serie di card' : '+ ' + presto.length + ' serie di card'}` : ''}`
+    : presto.length ? quante(presto.length, '1 serie annunciata', 'serie annunciate') : 'Niente di annunciato adesso';
+  const bustinaRiquadro = `<div class="riquadro-carte riquadro-bustina" aria-hidden="true"><div class="bu-mini"><div class="bu-pacco"><div class="bu-corpo"><b>lucky<br>pack</b><small>${CARD_BUSTINA} card a sorpresa</small></div><div class="bu-strappo"></div></div></div></div>`;
   const riqPreordini = riquadro('#preordini', 'Pre-order attivi', attivi.length ? quante(attivi.length, '1 serie aperta', 'serie aperte') : 'Nessuno aperto adesso', attivi.length ? copertine(attivi) : [Carte.retro(), Carte.retro()]);
-  const riqPresto = riquadro('#coming-soon', 'Coming soon', presto.length ? quante(presto.length, '1 serie annunciata', 'serie annunciate') : 'Niente di annunciato adesso', presto.length ? copertine(presto) : [Carte.retro(), Carte.retro()]);
+  const riqPresto = riquadro('#coming-soon', 'Coming soon', sottoPresto, presto.length ? cP : [Carte.retro(), Carte.retro()], disegnoPresto);
   const html = `
-  <section class="hero${sfondo ? ' hero-dorso' : ''}${sp ? ' hero-presto' : ''}"${sfondo ? ` style="--sfondo-hero:url('${sfondo}')"` : ''}><div class="wrap">
+  ${sp ? `<section class="hero hero-scorre">
+    <div class="wrap"><div>
+      <span class="nastro-adesivo">Prossimi pre-order</span>
+      <h1>Coming soon</h1>
+      <p class="sotto">Annunciate nelle storie: i pre-order aprono a breve. Tocca una card per vedere tutto il suo set.</p>
+    </div></div>
+    <div id="fila-presto" aria-label="Le card delle coming soon"></div>
+    <div class="wrap"><div class="hero-fondo">
+      <div class="hero-azioni"><a class="btn btn-pieno" href="#coming-soon">Tutte le coming soon</a><a class="btn btn-linea" href="#ultimi-pezzi">Ultimi pezzi</a></div>
+      <p><button class="btn-testo" data-az="apri-foglio">Come funziona un pre-order</button></p>
+    </div></div>
+  </section>` : `<section class="hero${sfondo ? ' hero-dorso' : ''}"${sfondo ? ` style="--sfondo-hero:url('${sfondo}')"` : ''}><div class="wrap">
     <div>
       ${h ? `<span class="nastro-adesivo">Nuovo pre-order</span>
       <h1 class="h1-lungo">${h.nome}</h1>${eraTag(h, true)}
       <div class="conto-rovescia" id="conto" data-iso="${h.chiude}">${celleConto(h.chiude)}</div>
       ${barraSerie(h)}${barraTesto(h)}
       <div class="hero-azioni"><a class="btn btn-pieno" href="#p-${h.id}">Fai il tuo claim</a><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a></div>`
-      : sp ? `<span class="nastro-adesivo">Prossimi pre-order</span>
-      <h1>Coming soon</h1>
-      <p class="sotto">Annunciate nelle storie: i pre-order aprono a breve. Guarda le card adesso, quando aprono le trovi qui con il conto alla rovescia.</p>
-      <div class="hero-azioni"><a class="btn btn-pieno" href="#coming-soon">Tutte le coming soon</a><a class="btn btn-linea" href="#ultimi-pezzi">Ultimi pezzi</a></div>`
       : `<span class="nastro-adesivo">Photocard replica</span>
       <h1 class="h1-lungo">YUSONGHWA</h1>
       <p class="sotto">Photocard stampate in Italia e spedite ovunque: pre-order a turni, ultimi pezzi pronti da spedire e card personalizzate.</p>
       <div class="hero-azioni"><a class="btn btn-pieno" href="#coming-soon">Coming soon</a><a class="btn btn-linea" href="#ultimi-pezzi">Ultimi pezzi</a></div>`}
       <p style="margin-top:14px"><button class="btn-testo" data-az="apri-foglio">Come funziona un pre-order</button></p>
     </div>
-    ${sp ? mazzi(presto) : `<div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>`}
+    <div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>
     ${h && presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
-  </div></section>
-${novitaHome()}
-${reelHome()}
+  </div></section>`}
   <section class="sezione" id="sez-collezioni"><div class="wrap">
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
     <div class="riquadri">
       ${attivi.length ? riqPreordini + riqPresto : riqPresto + riqPreordini}
       ${riquadro('#ultimi-pezzi', 'Ultimi pezzi', `${quante(ultimi.length, '1 serie', 'serie')} · ${eur(PREZZO_ULTIMI)} l'una`, copertine(ultimi))}
       ${riquadro('#holder', 'Photocard holder', testoRiquadroHolder(), [Carte.retro(), Carte.retro()], fotoHolder())}
-      ${riquadro('#personalizzate', 'Card personalizzate', `Da ${eur(PREZZO_CUSTOM)} a card`, [Carte.retro(), copertina(serie('hello82-guilty'), 2), Carte.retro()])}
-      ${riquadro('#ultimi-pezzi', 'Bustina a sorpresa', `${CARD_BUSTINA} card a caso · ${eur(PREZZO_BUSTINA)}`, [Carte.retro(), Carte.retro(), Carte.retro()])}
+      ${riquadro('#personalizzate', 'Card personalizzate', `Da ${eur(PREZZO_CUSTOM)} a card`, [Carte.retro(), copertina(serie('hello82-guilty'), 2)])}
+      ${riquadro('#ultimi-pezzi', 'Bustina a sorpresa', `${CARD_BUSTINA} card a caso · ${eur(PREZZO_BUSTINA)}`, [], bustinaRiquadro)}
       ${riquadro('#recensioni', 'Recensioni e proof', RECENSIONI.length ? quante(RECENSIONI.length, '1 recensione', 'recensioni') : 'Lascia la tua', [], stelleRiquadro)}
     </div>
   </div></section>
-
+${reelHome()}
   <section class="fascia" aria-label="Tutte le serie"><div class="wrap" style="padding-block:28px 8px"><div class="sezione-testa" style="margin:0"><h2>Tutte le serie, una dopo l'altra</h2></div></div><div id="fila"></div></section>
 
   <section class="sezione"><div class="wrap">
@@ -2370,7 +2418,12 @@ ${reelHome()}
   <section class="sezione"><div class="wrap">${iscrizione()}</div></section>`;
 
   const dopo = () => {
-    const hc = $('#hero-carte');   // con le coming soon in apertura non c'è: ci sono i mazzi
+    const hc = $('#hero-carte'), fp = $('#fila-presto');   // con le coming soon in apertura non c'è: c'è la fila che scorre
+    if(fp){
+      const carteP = presto.flatMap(cardPresto);
+      if(on(2)) Anim.fila(fp, carteP);
+      else fp.innerHTML = `<div class="wrap"><div class="fila-ferma">${carteP.map(c => `<a class="pc" href="${c.href}" data-az="vai-card" data-id="${esc(c.id)}" data-v="${esc(c.v)}" data-g="${esc(c.g)}" aria-label="${esc(c.nome)}"><img src="${c.src}" alt="" draggable="false"></a>`).join('')}</div></div>`;
+    }
     if(hc){
       const carteH = varianti(vetrina).slice(0, 8).map(x => img(vetrina, x.v, x.g));
       if(on(1)) Anim.ventaglio(hc, carteH);
@@ -2384,15 +2437,6 @@ ${reelHome()}
   return [html, dopo];
 }
 
-function novitaHome(){
-  const p = HOLDER.find(x => x.presto && x.home && x.foto && x.foto.length);
-  if(!p) return '';
-  return `<section class="sezione" id="sez-novita"><div class="wrap reel-home novita-home">
-    <a class="novita-foto" href="#holder" aria-label="${esc(p.nome)}"><img src="${p.foto[0]}" alt="${esc(p.nome)}" loading="lazy"></a>
-    <div class="pila reel-testo"><span class="nastro-adesivo">Nuovo prodotto · Coming soon</span><h2>${esc(p.nome)}</h2><p><b translate="no">Photocard holder</b>${p.prezzo ? ' · <b>' + eur(p.prezzo) + '</b>' : ''}</p><p class="muted">${esc(p.testo)}</p>
-      <div class="hero-azioni"><a class="btn btn-pieno" href="#holder">Guarda i photocard holder</a></div></div>
-  </div></section>`;
-}
 function reelHome(){
   if(!REEL_HOME) return '';
   return `<section class="sezione" id="sez-reel"><div class="wrap reel-home">
@@ -2434,9 +2478,14 @@ function vistaPreordini(){
     <div style="padding-block:28px 64px">${iscrizione()}</div></div>`];
 }
 function vistaComingSoon(){
-  const l = comingSoon();
-  return [`<div class="wrap">${testaCollezione('Coming soon', 'Coming soon', 'Serie annunciate nelle storie di Instagram: il pre-order non è ancora aperto. Quando apre la trovi in Pre-order attivi, con il conto alla rovescia.', 'coming-soon')}
-    ${l.length ? `<div class="griglia griglia-collezione">${l.map((s, i) => `<div class="tessera-avviso">${tessera(s, i)}<a class="btn btn-linea btn-avviso" href="#p-${s.id}" data-az="vai-avviso" data-id="${s.id}">${st.avvisiSet[s.id] ? 'Avviso attivo ✓' : 'Avvisami quando apre'}</a></div>`).join('')}</div>` : `<div class="vuoto-collezione"><h2>Niente di annunciato adesso</h2><p class="muted">Quando una serie nuova viene annunciata nelle storie, la trovi qui prima che apra il pre-order.</p></div>`}
+  
+  const l = comingSoon(), hp = holderPresto();
+  return [`<div class="wrap">${testaCollezione('Coming soon', 'Coming soon', 'Tutti i prodotti in arrivo: non si possono ancora ordinare. Quando aprono li trovi qui e su Instagram.', 'coming-soon')}
+    ${hp.length ? `<div class="sezione-testa"><h2>Photocard holder</h2></div>
+      <div class="holder-griglia">${hp.map(schedaHolder).join('')}</div>` : ''}
+    ${l.length ? `${hp.length ? `<div class="sezione-testa"><h2>Set di card</h2><p>Serie annunciate nelle storie di Instagram: il pre-order non è ancora aperto. Quando apre la trovi in Pre-order attivi, con il conto alla rovescia.</p></div>` : ''}
+      <div class="griglia griglia-collezione">${l.map((s, i) => `<div class="tessera-avviso">${tessera(s, i)}<a class="btn btn-linea btn-avviso" href="#p-${s.id}" data-az="vai-avviso" data-id="${s.id}">${st.avvisiSet[s.id] ? 'Avviso attivo ✓' : 'Avvisami quando apre'}</a></div>`).join('')}</div>` : ''}
+    ${l.length || hp.length ? '' : `<div class="vuoto-collezione"><h2>Niente di annunciato adesso</h2><p class="muted">Quando una serie nuova viene annunciata nelle storie, la trovi qui prima che apra il pre-order.</p></div>`}
     <div style="padding-block:28px 64px">${iscrizione()}</div></div>`];
 }
 function vistaUltimi(){
