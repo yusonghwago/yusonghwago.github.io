@@ -884,6 +884,12 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 .bu-mini{position:relative;flex:none;width:200px;height:300px;transform:scale(.42);transform-origin:50% 50%;margin:-87px -58px}
 @media (max-width:480px){.bu-mini{transform:scale(.3);margin:-105px -70px}}
 
+.rc-su{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.rc-su legend{font-weight:700;font-size:.9rem;margin-bottom:8px;padding:0}
+.rc-su .scelta{flex:1 1 130px}
+.rc-su .scelta span{align-items:center;min-height:44px;justify-content:center}
+#f-recensione:has(#rc-su-sito:checked) #campo-cosa{display:none}
+
 </style>
 <div class="avviso"><div class="wrap"><span class="solo-largo">Dall'Italia a tutto il mondo</span><span>Una spedizione sola per tutti i tuoi preordini</span></div></div>
 <header class="testata">
@@ -1961,6 +1967,12 @@ Object.assign(INGLESE, {
   "Ancora nessuna recensione pubblicata: la prima puoi lasciarla tu, qui sotto.": "No reviews published yet: you can leave the first one, right below.",
   "Proof": "Proofs", "Le proof arrivano dalle storie e dai DM: presto le trovi qui.": "Proofs come from stories and DMs: you'll find them here soon.",
   "Lascia una recensione": "Leave a review", "Quante stelle": "How many stars", "1 stella": "1 star", "{n} stelle": "{n} stars",
+  "Sugli ordini": "About orders", "Le card, il pacco e la spedizione.": "The cards, the parcel and the shipping.",
+  "Sul sito": "About the site", "Com'è scegliere e comprare da qui.": "What it's like to choose and buy here.",
+  "Ancora nessuna recensione sugli ordini: la prima puoi lasciarla tu, qui sotto.": "No order reviews yet: you can leave the first one, right below.",
+  "Ancora nessuna recensione sul sito: la prima puoi lasciarla tu, qui sotto.": "No reviews of the site yet: you can leave the first one, right below.",
+  "Cosa recensisci": "What are you reviewing", "Un ordine": "An order", "Il sito": "The site", "Racconta com'è andata": "Tell us how it went",
+  "Ogni recensione viene letta prima di essere pubblicata. L'invio dal sito si attiva a breve: per ora resta su questo dispositivo.": "Every review is read before it's published. Sending from the site goes live soon: for now it stays on this device.",
   "Cosa hai preso": "What you got", "Facoltativo": "Optional", "Altro": "Other", "La tua recensione": "Your review", "Manda la recensione": "Send your review",
   "Ogni recensione viene letta prima di essere pubblicata. Nella bozza resta su questo dispositivo: col sito vero viene inviata.": "Every review is read before it's published. In this preview it stays on this device: on the real site it will be sent.",
   "Hai una proof?": "Got a proof?", "Quando arrivano le card manda una storia o un DM a": "When your cards arrive, send a story or a DM to",
@@ -2611,15 +2623,25 @@ function aggiungiCustom(){
 
 const stelle = n => `<span class="stelle-voto" aria-label="${n} stelle su 5">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></span>`;
 const schedaRecensione = (r, mia) => `<article class="recensione${mia ? ' mia' : ''}"><div class="tessera-riga" style="flex-wrap:wrap">${stelle(r.stelle)}${mia ? '<span class="chip chip-presto">In attesa di approvazione · la vedi solo tu</span>' : `<span class="small muted">${esc(r.data || '')}</span>`}</div>
-  <p>${esc(r.testo)}</p><span class="small"><b>${esc(r.u)}</b>${r.serie ? ` · ${esc(r.serie)}` : ''}</span></article>`;
+  <p>${esc(r.testo)}</p><span class="small"><b>${esc(r.u)}</b>${r.serie && r.serie !== SUL_SITO ? ` · ${esc(r.serie)}` : ''}</span></article>`;
+
+const SUL_SITO = 'Il sito';
 function recensioni(){
   const tutte = RECENSIONI, media = tutte.length ? tutte.reduce((a, r) => a + r.stelle, 0) / tutte.length : 0;
+  const elenco = sito => { const pub = tutte.filter(r => (r.serie === SUL_SITO) === sito), mie = st.recensioni.filter(r => (r.serie === SUL_SITO) === sito);
+    return pub.length || mie.length ? `<div class="lista-recensioni">${pub.map(r => schedaRecensione(r)).join('')}${mie.map(r => schedaRecensione(r, true)).join('')}</div>`
+      : `<p class="nota">${sito ? 'Ancora nessuna recensione sul sito: la prima puoi lasciarla tu, qui sotto.' : 'Ancora nessuna recensione sugli ordini: la prima puoi lasciarla tu, qui sotto.'}</p>`; };
   const cose = [...SERIE.filter(s => (visibile(s) && s.stato !== 'presto') || s.stato === 'chiuso').map(s => s.nome), 'Card personalizzate', 'Bustina a sorpresa', 'Altro'];
   const html = `<div class="wrap">${testaCollezione('Dicono di noi', 'Recensioni e proof', 'Le recensioni di chi ha comprato e le foto che arrivano quando le card sono a casa.', 'recensioni')}
   <section class="pila" style="gap:16px;padding-block:8px 28px">
     ${tutte.length ? `<div class="media-recensioni"><b class="num">${media.toFixed(1).replace('.', ',')}</b>${stelle(Math.round(media))}<span class="small muted">${quante(tutte.length, '1 recensione', 'recensioni')}</span></div>`
-      : '<p class="nota">Ancora nessuna recensione pubblicata: la prima puoi lasciarla tu, qui sotto.</p>'}
-    <div class="lista-recensioni">${tutte.map(r => schedaRecensione(r)).join('')}${st.recensioni.map(r => schedaRecensione(r, true)).join('')}</div>
+      : ''}
+    <h2 class="titolo-sezione">Sugli ordini</h2><p class="small muted" style="margin-top:-8px">Le card, il pacco e la spedizione.</p>
+    ${elenco(false)}
+  </section>
+  <section class="pila" style="gap:16px;padding-bottom:28px" id="recensioni-sito">
+    <h2 class="titolo-sezione">Sul sito</h2><p class="small muted" style="margin-top:-8px">Com'è scegliere e comprare da qui.</p>
+    ${elenco(true)}
   </section>
   <section class="pila" style="gap:14px;padding-bottom:28px"><h2 class="titolo-sezione">Proof</h2>
     ${PROOF.length ? `<div class="griglia-proof">${PROOF.map((p, i) => `<button type="button" class="proof" data-az="zoom" data-src="${esc(p)}" aria-label="Ingrandisci la proof ${i + 1}"><img src="${esc(p)}" alt="Proof ${i + 1}" loading="lazy"></button>`).join('')}</div>`
@@ -2632,10 +2654,13 @@ function recensioni(){
           ${[1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="stelle" value="${n}"><span class="stella" aria-hidden="true">★</span><span class="sr">${n === 1 ? '1 stella' : n + ' stelle'}</span></label>`).join('')}
           <span class="errore" id="e-stelle"></span></fieldset>
         <div class="campo"><label for="rc-ig">Il tuo nome Instagram</label><input id="rc-ig" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@la_tua_username"><span class="errore" id="e-rc-ig"></span></div>
-        <div class="campo"><label for="rc-cosa">Cosa hai preso</label><select id="rc-cosa"><option value="">Facoltativo</option>${cose.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
-        <div class="campo"><label for="rc-testo">La tua recensione</label><textarea id="rc-testo" rows="4" maxlength="500" placeholder="Com'erano le card, la spedizione, il pacco…"></textarea><span class="errore" id="e-rc-testo"></span></div>
+        <fieldset class="rc-su"><legend>Cosa recensisci</legend>
+          <label class="scelta"><input type="radio" name="rc-su" id="rc-su-ordine" value="ordine" checked><span>Un ordine</span></label>
+          <label class="scelta"><input type="radio" name="rc-su" id="rc-su-sito" value="sito"><span>Il sito</span></label></fieldset>
+        <div class="campo" id="campo-cosa"><label for="rc-cosa">Cosa hai preso</label><select id="rc-cosa"><option value="">Facoltativo</option>${cose.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+        <div class="campo"><label for="rc-testo">La tua recensione</label><textarea id="rc-testo" rows="4" maxlength="500" placeholder="Racconta com'è andata"></textarea><span class="errore" id="e-rc-testo"></span></div>
         <button class="btn btn-pieno" type="submit">Manda la recensione</button>
-        <p class="small muted">Ogni recensione viene letta prima di essere pubblicata. Nella bozza resta su questo dispositivo: col sito vero viene inviata.</p>
+        <p class="small muted">Ogni recensione viene letta prima di essere pubblicata. L'invio dal sito si attiva a breve: per ora resta su questo dispositivo.</p>
       </form></div>
     <div class="pannello-info"><h3>Hai una proof?</h3><p>Quando arrivano le card manda una storia o un DM a <a href="https://www.instagram.com/yusonghwago/" target="_blank" rel="noopener">@yusonghwago</a>: verrà aggiunta qui.</p></div>
   </section></div>`;
@@ -2646,7 +2671,7 @@ function inviaRecensione(){
   const err = {'e-stelle': n ? '' : 'Scegli da 1 a 5 stelle.', 'e-rc-ig': /^@?[a-z0-9._]{1,30}$/i.test(ig) ? '' : 'Scrivi il tuo nome Instagram.', 'e-rc-testo': testo.length >= 5 ? '' : 'Scrivi qualche parola.'};
   Object.entries(err).forEach(([k, v]) => { $('#' + k).textContent = v; });
   if(Object.values(err).some(Boolean)) return;
-  st.recensioni.unshift({u:normUtente(ig), stelle:n, testo, serie:$('#rc-cosa').value, data:new Date().toISOString().slice(0, 10)});
+  st.recensioni.unshift({u:normUtente(ig), stelle:n, testo, serie:$('#rc-su-sito').checked ? SUL_SITO : $('#rc-cosa').value, data:new Date().toISOString().slice(0, 10)});
   scrivi('rk-recensioni', st.recensioni);
   const y = scrollY; mostra(); scrollTo(0, y);
   toast('Grazie! Verrà letta e poi pubblicata');
