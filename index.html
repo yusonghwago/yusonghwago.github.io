@@ -889,6 +889,14 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 .rc-su .scelta{flex:1 1 130px}
 .rc-su .scelta span{align-items:center;min-height:44px;justify-content:center}
 #f-recensione:has(#rc-su-sito:checked) #campo-cosa{display:none}
+/* 9/12: servizio del negozio. Foto nelle recensioni, campo nascosto contro i robot, errori d'invio */
+.recensione-foto{display:flex;gap:8px;flex-wrap:wrap}
+.recensione-foto button{border:0;padding:0;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--paper-3);cursor:zoom-in;flex:none}
+.recensione-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.trappola{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+#rc-foto{font:inherit;max-width:100%}
+#e-cassa,#e-rc-invio{display:block;color:var(--berry);font-weight:700;font-size:.85rem}
+#e-cassa:empty,#e-rc-invio:empty{display:none}
 
 </style>
 <div class="avviso"><div class="wrap"><span class="solo-largo">Dall'Italia a tutto il mondo</span><span>Una spedizione sola per tutti i tuoi preordini</span></div></div>
@@ -1239,6 +1247,8 @@ const PAGAMENTI = {
 };
 
 const LINK_DM = 'https://ig.me/m/yusonghwago';
+
+const SERVIZIO = '';
 
 const TESTO_PAGO = 'Qui vedi il tuo totale. Per pagare non devi scrivere niente: ricevi un DM su Instagram (@yusonghwago) con il totale e come pagare con PayPal. Controlla anche le richieste di messaggio.';
 
@@ -1973,6 +1983,16 @@ Object.assign(INGLESE, {
   "Ancora nessuna recensione sul sito: la prima puoi lasciarla tu, qui sotto.": "No reviews of the site yet: you can leave the first one, right below.",
   "Cosa recensisci": "What are you reviewing", "Un ordine": "An order", "Il sito": "The site", "Racconta com'è andata": "Tell us how it went",
   "Ogni recensione viene letta prima di essere pubblicata. L'invio dal sito si attiva a breve: per ora resta su questo dispositivo.": "Every review is read before it's published. Sending from the site goes live soon: for now it stays on this device.",
+  /* 9/12: servizio del negozio (ordini e recensioni inviati davvero) */
+  "Foto (facoltative, fino a 3)": "Photos (optional, up to 3)", "Al massimo 3 foto.": "3 photos at most.", "Invio in corso…": "Sending…",
+  "Ingrandisci la foto {n}": "Enlarge photo {n}",
+  "Una foto non si riesce a leggere: toglila o scegline un'altra.": "One photo can't be read: remove it or choose another one.",
+  "Non riesco a inviarla adesso. Riprova tra poco.": "It can't be sent right now. Try again in a moment.",
+  "Ogni recensione viene letta prima di essere pubblicata. Inviandola accetti che il tuo nome Instagram, il testo e le foto compaiano sul sito.": "Every review is read before it's published. By sending it you agree that your Instagram name, the text and the photos may appear on the site.",
+  "I tuoi dati servono solo per gestire e spedire il tuo ordine. Per farli cancellare scrivici su Instagram.": "Your details are only used to handle and ship your order. To have them deleted, message us on Instagram.",
+  "Sul sito non si paga: dopo il claim ricevi un'email di conferma e un DM su Instagram con il totale e come pagare.": "You don't pay on the site: after your claim you get a confirmation email and a DM on Instagram with your total and how to pay.",
+  "Non riesco a inviare il claim adesso. Riprova tra poco oppure scrivici su Instagram.": "Your claim can't be sent right now. Try again in a moment or message us on Instagram.",
+  "Ricevi un'email con il riepilogo: se non la vedi, controlla nello spam. Da questo dispositivo ritrovi il claim in «I miei claim» con questo codice.": "You'll get an email with the summary: if you don't see it, check your spam folder. From this device you can find your claim in «My claims» with this code.",
   "Cosa hai preso": "What you got", "Facoltativo": "Optional", "Altro": "Other", "La tua recensione": "Your review", "Manda la recensione": "Send your review",
   "Ogni recensione viene letta prima di essere pubblicata. Nella bozza resta su questo dispositivo: col sito vero viene inviata.": "Every review is read before it's published. In this preview it stays on this device: on the real site it will be sent.",
   "Hai una proof?": "Got a proof?", "Quando arrivano le card manda una storia o un DM a": "When your cards arrive, send a story or a DM to",
@@ -2405,7 +2425,7 @@ function home(){
       ${riquadro('#holder', 'Photocard holder', testoRiquadroHolder(), [Carte.retro(), Carte.retro()], fotoHolder())}
       ${riquadro('#personalizzate', 'Card personalizzate', `Da ${eur(PREZZO_CUSTOM)} a card`, [Carte.retro(), copertina(serie('hello82-guilty'), 2)])}
       ${riquadro('#ultimi-pezzi', 'Bustina a sorpresa', `${CARD_BUSTINA} card a caso · ${eur(PREZZO_BUSTINA)}`, [], bustinaRiquadro)}
-      ${riquadro('#recensioni', 'Recensioni e proof', RECENSIONI.length ? quante(RECENSIONI.length, '1 recensione', 'recensioni') : 'Lascia la tua', [], stelleRiquadro)}
+      ${riquadro('#recensioni', 'Recensioni e proof', recensioniTutte().length ? quante(recensioniTutte().length, '1 recensione', 'recensioni') : 'Lascia la tua', [], stelleRiquadro)}
     </div>
   </div></section>
 ${reelHome()}
@@ -2621,14 +2641,43 @@ function aggiungiCustom(){
   st.custom = {righe:[rigaCustomVuota()]}; scrivi('rk-custom', st.custom); disegnaCustom();
 }
 
+const alServizio = dati => fetch(SERVIZIO, {method:'POST', body:JSON.stringify(dati)}).then(r => { if(!r.ok) throw new Error('rete'); return r.json(); });
+let recPubbliche = null, caricaRec = null;   // recensioni approvate lette dal servizio (null = non ancora lette)
+function leggiRecensioni(dinuovo){
+  if(!SERVIZIO) return Promise.resolve([]);
+  if(!caricaRec || dinuovo) caricaRec = fetch(SERVIZIO + '?azione=recensioni').then(r => r.json())
+    .then(j => { recPubbliche = Array.isArray(j.recensioni) ? j.recensioni : []; return recPubbliche; })
+    .catch(() => { caricaRec = null; return recPubbliche || []; });
+  return caricaRec;
+}
+const recensioniTutte = () => [...(recPubbliche || []), ...RECENSIONI];
+/* le foto arrivano solo dal Drive del negozio; se il primo indirizzo non risponde si prova l'altro (data-alt) */
+const fotoBuona = u => /^https:\/\/(lh3\.googleusercontent\.com|drive\.google\.com)\//.test(String(u));
+const fotoAlt = u => { const m = /\/d\/([-\w]+)/.exec(u); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : ''; };
+const fotoRecensione = r => { const f = (r.foto || []).filter(fotoBuona); return f.length ? `<div class="recensione-foto">${f.map((u, i) => `<button type="button" data-az="zoom" data-src="${esc(u)}" aria-label="Ingrandisci la foto ${i + 1}"><img src="${esc(u)}" data-alt="${esc(fotoAlt(u))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''; };
+/* foto di una recensione: rimpicciolita nel browser (lato lungo 1280) prima di partire */
+function rimpicciolisci(file, q = .8){
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const d = c.toDataURL('image/jpeg', q); ok(d.length > 1100000 && q > .5 ? c.toDataURL('image/jpeg', .55) : d); };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error('foto')); };
+    im.src = u;
+  });
+}
 const stelle = n => `<span class="stelle-voto" aria-label="${n} stelle su 5">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></span>`;
 const schedaRecensione = (r, mia) => `<article class="recensione${mia ? ' mia' : ''}"><div class="tessera-riga" style="flex-wrap:wrap">${stelle(r.stelle)}${mia ? '<span class="chip chip-presto">In attesa di approvazione · la vedi solo tu</span>' : `<span class="small muted">${esc(r.data || '')}</span>`}</div>
-  <p>${esc(r.testo)}</p><span class="small"><b>${esc(r.u)}</b>${r.serie && r.serie !== SUL_SITO ? ` · ${esc(r.serie)}` : ''}</span></article>`;
+  <p translate="no">${esc(r.testo)}</p>${fotoRecensione(r)}<span class="small"><b>${esc(r.u)}</b>${r.serie && r.serie !== SUL_SITO ? ` · ${esc(r.serie)}` : ''}</span></article>`;
 
 const SUL_SITO = 'Il sito';
 function recensioni(){
-  const tutte = RECENSIONI, media = tutte.length ? tutte.reduce((a, r) => a + r.stelle, 0) / tutte.length : 0;
-  const elenco = sito => { const pub = tutte.filter(r => (r.serie === SUL_SITO) === sito), mie = st.recensioni.filter(r => (r.serie === SUL_SITO) === sito);
+  const tutte = recensioniTutte(), media = tutte.length ? tutte.reduce((a, r) => a + r.stelle, 0) / tutte.length : 0;
+  /* le mie in attesa: via quelle già pubblicate (stesso id) e, col servizio, quelle più vecchie di 30 giorni */
+  const idPub = new Set(tutte.map(r => r.id).filter(Boolean)), limite = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const mieTutte = st.recensioni.filter(r => !(r.id && idPub.has(r.id)) && !(SERVIZIO && r.data < limite));
+  const elenco = sito => { const pub = tutte.filter(r => (r.serie === SUL_SITO) === sito), mie = mieTutte.filter(r => (r.serie === SUL_SITO) === sito);
     return pub.length || mie.length ? `<div class="lista-recensioni">${pub.map(r => schedaRecensione(r)).join('')}${mie.map(r => schedaRecensione(r, true)).join('')}</div>`
       : `<p class="nota">${sito ? 'Ancora nessuna recensione sul sito: la prima puoi lasciarla tu, qui sotto.' : 'Ancora nessuna recensione sugli ordini: la prima puoi lasciarla tu, qui sotto.'}</p>`; };
   const cose = [...SERIE.filter(s => (visibile(s) && s.stato !== 'presto') || s.stato === 'chiuso').map(s => s.nome), 'Card personalizzate', 'Bustina a sorpresa', 'Altro'];
@@ -2657,21 +2706,42 @@ function recensioni(){
         <fieldset class="rc-su"><legend>Cosa recensisci</legend>
           <label class="scelta"><input type="radio" name="rc-su" id="rc-su-ordine" value="ordine" checked><span>Un ordine</span></label>
           <label class="scelta"><input type="radio" name="rc-su" id="rc-su-sito" value="sito"><span>Il sito</span></label></fieldset>
-        <div class="campo" id="campo-cosa"><label for="rc-cosa">Cosa hai preso</label><select id="rc-cosa"><option value="">Facoltativo</option>${cose.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+        <div class="campo" id="campo-cosa"><label for="rc-cosa">Cosa hai preso</label><select id="rc-cosa"><option value="">Facoltativo</option>${cose.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div>
         <div class="campo"><label for="rc-testo">La tua recensione</label><textarea id="rc-testo" rows="4" maxlength="500" placeholder="Racconta com'è andata"></textarea><span class="errore" id="e-rc-testo"></span></div>
-        <button class="btn btn-pieno" type="submit">Manda la recensione</button>
-        <p class="small muted">Ogni recensione viene letta prima di essere pubblicata. L'invio dal sito si attiva a breve: per ora resta su questo dispositivo.</p>
+        ${SERVIZIO ? `<div class="campo"><label for="rc-foto">Foto (facoltative, fino a 3)</label><input id="rc-foto" type="file" accept="image/*" multiple><span class="errore" id="e-rc-foto"></span></div>
+        <input class="trappola" id="rc-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">` : ''}
+        <button class="btn btn-pieno" type="submit">Manda la recensione</button><span class="errore" id="e-rc-invio"></span>
+        <p class="small muted">${SERVIZIO ? 'Ogni recensione viene letta prima di essere pubblicata. Inviandola accetti che il tuo nome Instagram, il testo e le foto compaiano sul sito.' : 'Ogni recensione viene letta prima di essere pubblicata. L\'invio dal sito si attiva a breve: per ora resta su questo dispositivo.'}</p>
       </form></div>
     <div class="pannello-info"><h3>Hai una proof?</h3><p>Quando arrivano le card manda una storia o un DM a <a href="https://www.instagram.com/yusonghwago/" target="_blank" rel="noopener">@yusonghwago</a>: verrà aggiunta qui.</p></div>
   </section></div>`;
-  return [html];
+  /* la prima volta le recensioni approvate arrivano dopo: quando ci sono si ridisegna la pagina, se è ancora questa */
+  const dopo = () => { if(SERVIZIO && recPubbliche === null) leggiRecensioni().then(() => { if(location.hash === '#recensioni' && recPubbliche && !$('#rc-testo')?.value && !$('#rc-ig')?.value){ const y = scrollY; mostra(); scrollTo(0, y); } }); };
+  return [html, dopo];
 }
-function inviaRecensione(){
+async function inviaRecensione(){
   const n = +($('input[name="stelle"]:checked')?.value || 0), ig = $('#rc-ig').value.trim(), testo = $('#rc-testo').value.trim();
   const err = {'e-stelle': n ? '' : 'Scegli da 1 a 5 stelle.', 'e-rc-ig': /^@?[a-z0-9._]{1,30}$/i.test(ig) ? '' : 'Scrivi il tuo nome Instagram.', 'e-rc-testo': testo.length >= 5 ? '' : 'Scrivi qualche parola.'};
   Object.entries(err).forEach(([k, v]) => { $('#' + k).textContent = v; });
   if(Object.values(err).some(Boolean)) return;
-  st.recensioni.unshift({u:normUtente(ig), stelle:n, testo, serie:$('#rc-su-sito').checked ? SUL_SITO : $('#rc-cosa').value, data:new Date().toISOString().slice(0, 10)});
+  const r = {u:normUtente(ig), stelle:n, testo, serie:$('#rc-su-sito').checked ? SUL_SITO : $('#rc-cosa').value, data:new Date().toISOString().slice(0, 10)};
+  if(SERVIZIO){
+    const b = $('#f-recensione button[type="submit"]'), ef = $('#e-rc-foto'), ei = $('#e-rc-invio'), file = [...($('#rc-foto')?.files || [])];
+    ef.textContent = file.length > 3 ? 'Al massimo 3 foto.' : ''; ei.textContent = '';
+    if(file.length > 3) return;
+    b.disabled = true; b.textContent = 'Invio in corso…';
+    try {
+      const foto = []; for(const f of file) foto.push(await rimpicciolisci(f));
+      const j = await alServizio({azione:'recensione', ig:r.u, stelle:n, testo, serie:r.serie, foto, trappola:$('#rc-web').value});
+      if(!j.ok) throw new Error(j.errore || 'rete');
+      r.id = j.id;
+    } catch(e){
+      b.disabled = false; b.textContent = 'Manda la recensione';
+      (e.message === 'foto' ? ef : ei).textContent = e.message === 'foto' ? 'Una foto non si riesce a leggere: toglila o scegline un\'altra.' : 'Non riesco a inviarla adesso. Riprova tra poco.';
+      return;
+    }
+  }
+  st.recensioni.unshift(r);
   scrivi('rk-recensioni', st.recensioni);
   const y = scrollY; mostra(); scrollTo(0, y);
   toast('Grazie! Verrà letta e poi pubblicata');
@@ -2902,7 +2972,7 @@ function cassa(){
         <div class="campo"><label for="c-via">Indirizzo</label><input id="c-via" autocomplete="street-address"><span class="errore" id="e-via"></span></div>
         <div class="campi-2"><div class="campo"><label for="c-cap">CAP</label><input id="c-cap" autocomplete="postal-code" inputmode="numeric"><span class="errore" id="e-cap"></span></div>
         <div class="campo"><label for="c-citta">Città</label><input id="c-citta" autocomplete="address-level2"><span class="errore" id="e-citta"></span></div></div>
-        <div class="campo"><label for="c-paese">Paese</label><select id="c-paese" autocomplete="country-name">${PAESI.map(p => `<option>${p}</option>`).join('')}</select><span class="small muted">Le spedizioni qui sotto cambiano con il paese. Nord Africa e Medio Oriente sul Mediterraneo: scegli «${ALTRO_ZONA1}».</span></div>
+        <div class="campo"><label for="c-paese">Paese</label><select id="c-paese" autocomplete="country-name">${PAESI.map(p => `<option value="${esc(p)}">${p}</option>`).join('')}</select><span class="small muted">Le spedizioni qui sotto cambiano con il paese. Nord Africa e Medio Oriente sul Mediterraneo: scegli «${ALTRO_ZONA1}».</span></div>
       </fieldset>
       <fieldset><legend>Come spediamo</legend><div class="opzioni" id="opz-sped">${opzioniSped('Italia')}</div></fieldset>
       <fieldset><legend>Pagamento</legend><div class="opzioni">
@@ -2910,6 +2980,8 @@ function cassa(){
       </div></fieldset>
       <label class="casella"><input type="checkbox" id="c-termini"><span>Ho letto <a href="#come-funziona">come funzionano i preordini</a> e i termini di vendita.</span></label>
       <span class="errore" id="e-termini" style="color:var(--berry);font-weight:700;font-size:.85rem"></span>
+      ${SERVIZIO ? `<p class="small muted">I tuoi dati servono solo per gestire e spedire il tuo ordine. Per farli cancellare scrivici su Instagram.</p>
+      <input class="trappola" id="c-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">` : ''}
     </div>
     <aside class="riepilogo" id="riepilogo"></aside>
   </form></div>`;
@@ -2941,10 +3013,10 @@ function disegnaRiepilogo(){
     <div class="riga-tot" style="border-top:1px solid var(--line);padding-top:10px"><span>Card e accessori</span><span class="num">${eur(v.card)}</span></div>
     <div class="riga-tot small" style="font-weight:500"><span>Spedizione · ${esc(v.paese)}</span><span class="num">${prezzoSpedTesto(v.sped, v.stima)}</span></div>
     <div class="riga-tot" style="font-size:1.25rem"><span>Totale</span><span class="num">${eur(v.ora)}</span></div>
-    <button class="btn btn-pieno" type="submit">Conferma il claim · ${eur(v.ora)}</button>
-    <p class="bozza-pagamento">Sul sito non si paga: dopo il claim ricevi un DM su Instagram con il totale e come pagare. Gli ordini online non sono ancora attivi, per ora il claim si fa su Instagram da @yusonghwago, come sempre.</p>`;
+    <button class="btn btn-pieno" type="submit" id="b-cassa">Conferma il claim · ${eur(v.ora)}</button><span class="errore" id="e-cassa"></span>
+    <p class="bozza-pagamento">${SERVIZIO ? 'Sul sito non si paga: dopo il claim ricevi un\'email di conferma e un DM su Instagram con il totale e come pagare.' : 'Sul sito non si paga: dopo il claim ricevi un DM su Instagram con il totale e come pagare. Gli ordini online non sono ancora attivi, per ora il claim si fa su Instagram da @yusonghwago, come sempre.'}</p>`;
 }
-function inviaCassa(e){
+async function inviaCassa(e){
   e.preventDefault();
   const val = id => $('#' + id).value.trim();
   
@@ -2959,6 +3031,23 @@ function inviaCassa(e){
   const codice = `RK-${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
   const o = {codice, email:val('c-email').toLowerCase(), ig:normUtente(val('c-ig')), data:d.toISOString().slice(0, 10), spedizione:v.sped, paese:v.paese, paga:'tutto', spedPagata:true, spedEur:v.stima, righe:st.carrello.map(r => ({...r})), fasi:{}};
   for(const r of o.righe){ const s = serie(r.serie); if(s && s.stato === 'ultimi') o.fasi[s.id] = 4; }
+  if(SERVIZIO){
+    /* nome, indirizzo ed email partono verso il foglio del negozio e non restano su questo dispositivo */
+    const b = $('#b-cassa'), ec = $('#e-cassa'), scritta = b.textContent;
+    if(b.disabled) return;
+    b.disabled = true; b.textContent = 'Invio in corso…'; ec.textContent = '';
+    try {
+      const j = await alServizio({azione:'ordine', codice, ig:o.ig, email:o.email, nome:val('c-nome'), via:val('c-via'), cap:val('c-cap'), citta:val('c-citta'), paese:v.paese,
+        spedizione:(spedizioniPer(v.paese).find(x => x.id === v.sped) || {nome:v.sped}).nome, card:v.card, sped:v.stima, totale:v.ora, lingua:Lingua.en() ? 'en' : 'it',
+        righe:st.carrello.map(r => ({nome:nomeRiga(r), gruppo:serie(r.serie)?.nome || nomeExtra(r.custom ? 'custom' : 'accessori'), qta:r.qta, unit:r.unit})), trappola:$('#c-web')?.value || ''});
+      if(!j.ok) throw new Error(j.errore || 'rete');
+      o.inviato = true;
+    } catch(err){
+      b.disabled = false; b.textContent = scritta;
+      ec.textContent = 'Non riesco a inviare il claim adesso. Riprova tra poco oppure scrivici su Instagram.';
+      return;
+    }
+  }
   st.ordini.push(o); scrivi('rk-ordini', st.ordini);
   st.carrello = []; scrivi('rk-carrello', st.carrello);
   st.ultimoOrdine = codice; st.modoTraccia = 'codice'; location.hash = 'grazie';
@@ -2970,7 +3059,7 @@ function grazie(){
   return [`<div class="wrap grazie">
     <span class="nastro-adesivo">Fatto</span><h1>Claim ricevuto</h1>
     <p>Il tuo codice:</p><div class="tessera-riga" style="gap:12px;flex-wrap:wrap"><span class="codice" id="codice-ordine">${o.codice}</span><button class="btn btn-linea" data-az="copia-codice">Copia</button></div>
-    <p class="muted">Gli ordini online non sono ancora attivi: questo riepilogo non viene inviato. Per il claim vero scrivi a @yusonghwago su Instagram. Da questo dispositivo lo ritrovi in «I miei claim» con il tuo nome Instagram o con questo codice.</p>
+    <p class="muted">${o.inviato ? 'Ricevi un\'email con il riepilogo: se non la vedi, controlla nello spam. Da questo dispositivo ritrovi il claim in «I miei claim» con questo codice.' : 'Gli ordini online non sono ancora attivi: questo riepilogo non viene inviato. Per il claim vero scrivi a @yusonghwago su Instagram. Da questo dispositivo lo ritrovi in «I miei claim» con il tuo nome Instagram o con questo codice.'}</p>
     <div class="fase-ora"><div><h3>Come si paga</h3><p>${TESTO_PAGO}</p></div></div>
     <p class="nota">Hai preso ${n} card: ${n} timbri in più sulla tua tessera. Ogni ${REGALO_OGNI} card una è in regalo.</p>
     <div class="hero-azioni"><a class="btn btn-pieno" href="#traccia" data-az="modo-codice">Segui il tuo claim</a><a class="btn btn-linea" href="#home">Torna al negozio</a></div></div>`];
@@ -3197,6 +3286,9 @@ function pannello(){
   const html = `<div class="wrap" data-solo-it><div class="pagina-testa"><span class="nastro-adesivo">Area riservata</span><h1>Il tuo pannello</h1><p>Tutti gli ordini, cliente per cliente. Per ogni claim aggiorni lo stato delle card (arrivato, imballato, spedito…), il pagamento e il codice di spedizione: il cliente lo vede quando cerca il suo nome in «I miei claim».</p></div>
   <div class="pila" style="gap:28px;padding-block:20px 72px">
     <div class="cifre"><div><b class="num">${aperteOra.length}</b><span>preordini aperti</span></div><div><b class="num">${cardAperte}</b><span>card nei claim aperti</span></div><div><b class="num">${personeAperte}</b><span>claim di persone</span></div><div><b class="num">${eur(cardAperte * PREZZO_CARD)}</b><span>valore delle card</span></div></div>
+    ${SERVIZIO ? `<section class="pila" id="mod-recensioni"><h2 style="font-size:1.3rem">Recensioni dal sito</h2>
+      <p class="small muted">Le recensioni scritte dai clienti arrivano qui. Sul sito compaiono solo quelle che approvi. Gli ordini fatti dalla cassa del sito li trovi nel tuo foglio Google, scheda «Ordini».</p>
+      <div id="mod-corpo" class="pila" style="gap:14px"></div></section>` : ''}
     <section class="pila" id="gestione"><h2 style="font-size:1.3rem">Ordini dei clienti</h2>
       <p class="nota"><b>Nella bozza le modifiche restano su questo dispositivo.</b> Per farle arrivare ai clienti serve il salvataggio online con un accesso solo tuo: arriva con il sito vero. Fino ad allora per i clienti vale il tuo foglio, che il sito rilegge ogni giorno.</p>
       <p class="nota"><b>Claim di prova dalla cassa del sito: ${st.ordini.length}.</b> Qui arrivano solo quelli fatti da questo telefono o computer, con la scritta «Dal sito» e il codice RK-. Cerca il tuo nome Instagram qui sotto per trovarli. ${st.ordini.length ? '<button class="btn-testo" type="button" data-az="g-cancella-prove">Cancella i claim di prova</button>' : ''}</p>
@@ -3220,9 +3312,39 @@ function pannello(){
       <tfoot><tr><td>Totale</td><td class="n">${tot('n')}</td><td class="n">${tot('stampa')}</td><td class="n">${tot('stampa') - tot('n')}</td></tr></tfoot></table></div>
     </section>
   </div></div>`;
-  const dopo = () => claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
-    .catch(() => { $$('#gestione-corpo, #pacchi-corpo').forEach(el => { el.innerHTML = '<p class="nota">Non riesco a leggere i claim adesso. Riprova tra poco.</p>'; }); });
+  const dopo = () => { if(SERVIZIO){ disegnaMod(); if(modPw() && !modLista) modChiedi('lista'); } return claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
+    .catch(() => { $$('#gestione-corpo, #pacchi-corpo').forEach(el => { el.innerHTML = '<p class="nota">Non riesco a leggere i claim adesso. Riprova tra poco.</p>'; }); }); };
   return [html, dopo];
+}
+
+let modLista = null, modErrore = '', modAttesa = false;
+const modPw = () => { try { return sessionStorage.getItem('rk-pannello') || ''; } catch(e) { return ''; } };
+const MOD_ERRORI = {password:'Password sbagliata.', 'senza-password':'Prima scrivi la password nella scheda «Impostazioni» del foglio (almeno 8 caratteri).', bloccato:'Troppi tentativi sbagliati: riprova tra 15 minuti.'};
+function modChiedi(op, id){
+  modAttesa = true; modErrore = ''; disegnaMod();
+  return alServizio({azione:'pannello', password:modPw(), op, id}).then(j => {
+    modAttesa = false;
+    if(!j.ok){ modErrore = MOD_ERRORI[j.errore] || 'Non riesco a collegarmi adesso. Riprova tra poco.'; if(j.errore === 'password' || j.errore === 'senza-password'){ modLista = null; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} } }
+    else { modLista = j.recensioni || []; if(op !== 'lista') leggiRecensioni(true); }
+    disegnaMod();
+  }).catch(() => { modAttesa = false; modErrore = 'Non riesco a collegarmi adesso. Riprova tra poco.'; disegnaMod(); });
+}
+function disegnaMod(){
+  const el = $('#mod-corpo'); if(!el) return;
+  const err = modErrore ? `<p class="nota"><b>${esc(modErrore)}</b></p>` : '';
+  if(!modLista){
+    el.innerHTML = `${err}<form class="modulo" id="f-mod" novalidate style="max-width:420px">
+      <div class="campo"><label for="mod-pw">Password del pannello</label><input id="mod-pw" type="password" autocomplete="current-password"><span class="small muted">È quella che hai scritto nella scheda «Impostazioni» del tuo foglio.</span></div>
+      <button class="btn btn-pieno" type="submit" ${modAttesa ? 'disabled' : ''}>${modAttesa ? 'Un attimo…' : 'Entra'}</button></form>`;
+    return;
+  }
+  const una = r => `<article class="recensione"><div class="tessera-riga" style="flex-wrap:wrap">${stelle(Math.max(1, Math.min(5, +r.stelle || 5)))}<span class="small muted">${esc(r.data || '')}</span></div>
+    <p>${esc(r.testo)}</p>${fotoRecensione(r)}<span class="small"><b>${esc(r.u)}</b>${r.serie ? ` · ${esc(r.serie)}` : ''}</span>
+    <div class="hero-azioni" style="margin-top:4px">${r.stato === 'approvata' ? `<button class="btn btn-linea" data-az="mod-op" data-op="rifiuta" data-id="${esc(r.id)}" ${modAttesa ? 'disabled' : ''}>Togli dal sito</button>`
+      : `<button class="btn btn-pieno" data-az="mod-op" data-op="approva" data-id="${esc(r.id)}" ${modAttesa ? 'disabled' : ''}>Approva</button>${r.stato === 'rifiutata' ? '' : `<button class="btn btn-linea" data-az="mod-op" data-op="rifiuta" data-id="${esc(r.id)}" ${modAttesa ? 'disabled' : ''}>Rifiuta</button>`}`}</div></article>`;
+  const gruppo = (titolo, stato, vuoto) => { const l = modLista.filter(r => r.stato === stato); return `<h3 style="font-size:1.05rem">${titolo} · ${l.length}</h3>${l.length ? `<div class="lista-recensioni">${l.map(una).join('')}</div>` : vuoto ? `<p class="nota">${vuoto}</p>` : ''}`; };
+  el.innerHTML = `${err}${gruppo('Da approvare', 'da approvare', 'Nessuna recensione in attesa.')}${gruppo('Sul sito', 'approvata', 'Ancora nessuna recensione approvata.')}${modLista.some(r => r.stato === 'rifiutata') ? gruppo('Rifiutate', 'rifiutata') : ''}
+    <p><button class="btn-testo" type="button" data-az="mod-aggiorna">Aggiorna l'elenco</button> · <button class="btn-testo" type="button" data-az="mod-esci">Esci</button></p>`;
 }
 
 const opzioniFasi = sel => FASI.map((y, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${i + 1}. ${y.nome} (${y.foglio})</option>`).join('');
@@ -3389,6 +3511,9 @@ const AZ = {
   'bustina-apri': () => st.bustina?.apri(),
   'custom-passo': t => { leggiCustom(); const n = Math.max(1, Math.min(MAX_CUSTOM, st.custom.righe.length + +t.dataset.d));
     while(st.custom.righe.length < n) st.custom.righe.push(rigaCustomVuota()); st.custom.righe.length = n; scrivi('rk-custom', st.custom); disegnaCustom(); },
+  'mod-op': t => { if(!modAttesa) modChiedi(t.dataset.op, t.dataset.id); },
+  'mod-aggiorna': () => { if(!modAttesa) modChiedi('lista'); },
+  'mod-esci': () => { modLista = null; modErrore = ''; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} disegnaMod(); },
   'zoom': t => { const z = $('#zoom'); z.querySelector('img').src = t.dataset.src; z.hidden = false; },
   'zoom-chiudi': () => { $('#zoom').hidden = true; },
   'lingua': t => Lingua.imposta(t.dataset.l),
@@ -3480,6 +3605,7 @@ document.addEventListener('submit', e => {
   if(f.id === 'f-cassa') inviaCassa(e);
   if(f.id === 'f-custom') aggiungiCustom();
   if(f.id === 'f-recensione') inviaRecensione();
+  if(f.id === 'f-mod'){ const v = $('#mod-pw').value; if(v){ try { sessionStorage.setItem('rk-pannello', v); } catch(err) {} modChiedi('lista'); } }
   if(f.id === 'f-iscrizione'){ const v = $('#i-email').value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Scrivi un\'email valida, per esempio nome@esempio.it'); $('#i-email').focus(); return; } f.innerHTML = '<p><b>Quasi pronto.</b> La newsletter parte a breve: intanto segui @yusonghwago su Instagram.</p>'; }
   
   if(f.id === 'f-avviso-set'){ const c = $('#a-email'), v = c.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Scrivi un\'email valida, per esempio nome@esempio.it'); c.focus(); return; }
@@ -3503,6 +3629,9 @@ document.addEventListener('submit', e => {
 });
 setInterval(() => { const c = $('#conto'); if(c) c.innerHTML = celleConto(c.dataset.iso); }, 1000);
 window.addEventListener('hashchange', mostra);
+/* una foto che non si carica dal primo indirizzo riprova con quello di riserva (data-alt), una volta sola */
+document.addEventListener('error', e => { const i = e.target; if(i && i.tagName === 'IMG' && i.dataset.alt && !i.dataset.provato){ i.dataset.provato = '1'; i.src = i.dataset.alt; } }, true);
+leggiRecensioni();
 
 const cardPrima = st.carrello.reduce((a, r) => a + r.qta, 0);
 st.carrello = st.carrello.filter(r => {
