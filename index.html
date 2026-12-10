@@ -1804,7 +1804,7 @@ const INGLESE = {
   "Seonghwa e Hongjoong con The Silent Soul: ring, sunglasses, cheek poke, hug, candy e le unit.": "Seonghwa and Hongjoong with The Silent Soul: ring, sunglasses, cheek poke, hug, candy and the units.",
   "Trading card dei set 1, 2 e unit, e le card dei set benefit: Sticon, Stamp Event, Merch Event.": "Trading cards from sets 1, 2 and unit, plus the benefit set cards: Sticon, Stamp Event, Merch Event.",
   "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup e i pop-up Makestar di US e Mexico.": "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup and the Makestar pop-ups in the US and Mexico.",
-  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Gli avanzi del set Drip dei broadcast.": "Leftovers from the Drip broadcast set.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
+  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Note per l'ordine": "Order notes", "Vuoi aggiungere qualcosa?": "Anything to add?", "Scrivi qui la tua nota": "Write your note here", "Ad esempio se vuoi unire questo ordine a un altro in un solo pacco.": "For example if you want to combine this order with another one in a single parcel.", "Gli avanzi del set Drip dei broadcast.": "Leftovers from the Drip broadcast set.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
   "Romantic, Toast, Sorbet, Red String, Love Shot e le card dei broadcast Bow e Flower.": "Romantic, Toast, Sorbet, Red String, Love Shot and the Bow and Flower broadcast cards.",
   "Il set di Seonghwa Not Okay.": "The Seonghwa Not Okay set.", "Membri e unit della versione Bow di Minirecord.": "Members and units of the Minirecord Bow version.",
   "Pink Cat Set e Shoulder to Shoulder Units.": "Pink Cat Set and Shoulder to Shoulder Units.",
@@ -2996,6 +2996,9 @@ function cassa(){
         <div class="campo"><label for="c-paese">Paese</label><select id="c-paese" autocomplete="country-name">${PAESI.map(p => `<option value="${esc(p)}">${p}</option>`).join('')}</select><span class="small muted">Le spedizioni qui sotto cambiano con il paese. Nord Africa e Medio Oriente sul Mediterraneo: scegli «${ALTRO_ZONA1}».</span></div>
       </fieldset>
       <fieldset><legend>Come spediamo</legend><div class="opzioni" id="opz-sped">${opzioniSped('Italia')}</div></fieldset>
+      <fieldset><legend>Note per l'ordine</legend>
+        <div class="campo"><label for="c-note">Vuoi aggiungere qualcosa? <span class="muted">Facoltativo</span></label><textarea id="c-note" rows="3" maxlength="${NOTE_MAX}" placeholder="Scrivi qui la tua nota"></textarea><span class="small muted">Ad esempio se vuoi unire questo ordine a un altro in un solo pacco.</span></div>
+      </fieldset>
       <fieldset><legend>Pagamento</legend><div class="opzioni">
         <label class="opzione"><input type="radio" name="metodo" id="metodo-dm" value="dm" checked><span><b>Nei DM di Instagram, come sempre</b><small>${TESTO_PAGO}</small></span><span class="metodi"><span>DM</span></span></label>
       </div></fieldset>
@@ -3037,6 +3040,13 @@ function disegnaRiepilogo(){
     <button class="btn btn-pieno" type="submit" id="b-cassa">Conferma il claim · ${eur(v.ora)}</button><span class="errore" id="e-cassa"></span>
     <p class="bozza-pagamento">${SERVIZIO ? 'Sul sito non si paga: dopo il claim ricevi un\'email di conferma e un DM su Instagram con il totale e come pagare.' : 'Sul sito non si paga: dopo il claim ricevi un DM su Instagram con il totale e come pagare. Gli ordini online non sono ancora attivi, per ora il claim si fa su Instagram da @yusonghwago, come sempre.'}</p>`;
 }
+
+const NOTE_MAX = 400;
+function righeNote(testo){
+  const t = String(testo || '').replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX), pezzi = [];
+  for(let i = 0; i < t.length; i += 140) pezzi.push(t.slice(i, i + 140));
+  return pezzi.map((p, i) => ({nome:(pezzi.length > 1 ? `Note (${i + 1}/${pezzi.length}): ` : 'Note: ') + p, gruppo:'', qta:1, unit:0}));
+}
 async function inviaCassa(e){
   e.preventDefault();
   const val = id => $('#' + id).value.trim();
@@ -3052,6 +3062,7 @@ async function inviaCassa(e){
   const codice = `RK-${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
   const o = {codice, email:val('c-email').toLowerCase(), ig:normUtente(val('c-ig')), data:d.toISOString().slice(0, 10), spedizione:v.sped, paese:v.paese, paga:'tutto', spedPagata:true, spedEur:v.stima, righe:st.carrello.map(r => ({...r})), fasi:{}};
   for(const r of o.righe){ const s = serie(r.serie); if(s && s.stato === 'ultimi') o.fasi[s.id] = 4; }
+  const note = righeNote($('#c-note')?.value);
   if(SERVIZIO){
     /* nome, indirizzo ed email partono verso il foglio del negozio e non restano su questo dispositivo */
     const b = $('#b-cassa'), ec = $('#e-cassa'), scritta = b.textContent;
@@ -3060,7 +3071,7 @@ async function inviaCassa(e){
     try {
       const j = await alServizio({azione:'ordine', codice, ig:o.ig, email:o.email, nome:val('c-nome'), via:val('c-via'), cap:val('c-cap'), citta:val('c-citta'), paese:v.paese,
         spedizione:(spedizioniPer(v.paese).find(x => x.id === v.sped) || {nome:v.sped}).nome, card:v.card, sped:v.stima, totale:v.ora, lingua:Lingua.en() ? 'en' : 'it',
-        righe:st.carrello.map(r => ({nome:nomeRiga(r), gruppo:serie(r.serie)?.nome || nomeExtra(r.custom ? 'custom' : 'accessori'), qta:r.qta, unit:r.unit})), trappola:$('#c-web')?.value || ''});
+        righe:[...st.carrello.map(r => ({nome:nomeRiga(r), gruppo:serie(r.serie)?.nome || nomeExtra(r.custom ? 'custom' : 'accessori'), qta:r.qta, unit:r.unit})), ...note], trappola:$('#c-web')?.value || ''});
       if(!j.ok) throw new Error(j.errore || 'rete');
       o.inviato = true;
     } catch(err){
