@@ -1804,7 +1804,7 @@ const INGLESE = {
   "Seonghwa e Hongjoong con The Silent Soul: ring, sunglasses, cheek poke, hug, candy e le unit.": "Seonghwa and Hongjoong with The Silent Soul: ring, sunglasses, cheek poke, hug, candy and the units.",
   "Trading card dei set 1, 2 e unit, e le card dei set benefit: Sticon, Stamp Event, Merch Event.": "Trading cards from sets 1, 2 and unit, plus the benefit set cards: Sticon, Stamp Event, Merch Event.",
   "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup e i pop-up Makestar di US e Mexico.": "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup and the Makestar pop-ups in the US and Mexico.",
-  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Note per l'ordine": "Order notes", "Vuoi aggiungere qualcosa?": "Anything to add?", "Scrivi qui la tua nota": "Write your note here", "Ad esempio se vuoi unire questo ordine a un altro in un solo pacco.": "For example if you want to combine this order with another one in a single parcel.", "Gli avanzi del set Drip dei broadcast.": "Leftovers from the Drip broadcast set.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
+  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Note per l'ordine": "Order notes", "Vuoi aggiungere qualcosa?": "Anything to add?", "Scrivi qui la tua nota": "Write your note here", "Ad esempio se vuoi unire questo ordine a un altro in un solo pacco.": "For example if you want to combine this order with another one in a single parcel.", "Ordine dal sito": "Site order", "Cerco l'ordine…": "Looking for the order…", "Alcune card nel carrello sono finite: le ho tolte": "Some cards in your cart are sold out: they were removed", "Le card nel carrello sono finite": "The cards in your cart are sold out", "Nel frattempo alcune card sono finite: il carrello è stato aggiornato. Controlla il totale e conferma di nuovo.": "In the meantime some cards sold out: your cart has been updated. Check the total and confirm again.", "Non trovo un ordine con questo codice. Il codice è nella pagina «Claim ricevuto» e nell'email di conferma: inizia con RK- e ha 8 cifre. Puoi cercare anche con il tuo nome Instagram.": "I can't find an order with this code. The code is on the «Claim received» page and in the confirmation email: it starts with RK- and has 8 digits. You can also search with your Instagram name.", "Gli avanzi del set Drip dei broadcast.": "Leftovers from the Drip broadcast set.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
   "Romantic, Toast, Sorbet, Red String, Love Shot e le card dei broadcast Bow e Flower.": "Romantic, Toast, Sorbet, Red String, Love Shot and the Bow and Flower broadcast cards.",
   "Il set di Seonghwa Not Okay.": "The Seonghwa Not Okay set.", "Membri e unit della versione Bow di Minirecord.": "Members and units of the Minirecord Bow version.",
   "Pink Cat Set e Shoulder to Shoulder Units.": "Pink Cat Set and Shoulder to Shoulder Units.",
@@ -2218,7 +2218,111 @@ const st = {
 /* carrelli salvati prima del 27/11 20:30: gli ultimi pezzi avevano il prezzo vecchio */
 st.carrello.forEach(r => { const s = r.serie && !r.set && serie(r.serie); if(s && s.stato === 'ultimi') r.unit = prezzoCard(s); });
 const on = n => !!st.anim[n];
-const tuttiOrdini = () => [...st.ordini];
+
+const rem = {ordini:new Map(), gest:{}, tolti:{}, letti:{}, coda:[], v2:false, dentro:false};
+const taglia = (v, n) => String(v == null ? '' : v).slice(0, n);
+function ordineRemoto(x){
+  if(!x || !/^RK-\d{4}-\d{4}$/.test(x.codice)) return null;
+  const d = x.dati && Array.isArray(x.dati.righe) ? x.dati : null, fasi = {};
+  const righe = d ? d.righe.slice(0, 200).map(r => {
+    r = r || {};
+    const y = {serie:r.serie && serie(taglia(r.serie, 60)) ? taglia(r.serie, 60) : null, qta:Math.max(1, Math.min(999, Math.round(+r.qta) || 1)), unit:Math.max(0, +r.unit || 0)};
+    for(const k of ['gruppo', 'v', 'nome', 'tipo', 'angoli', 'prima']) if(r[k]) y[k] = taglia(r[k], 160);
+    if(y.serie) y.gruppo = y.gruppo || '';
+    if(r.set){ y.set = true; y.n = Math.max(1, Math.min(99, Math.round(+r.n) || 1)); }
+    if(r.custom) y.custom = true;
+    if(r.card != null) y.card = Math.max(0, Math.min(99, Math.round(+r.card) || 0));
+    if(!y.serie && !y.nome) y.nome = [y.gruppo, y.v].filter(Boolean).join(' · ') || 'Card';   // serie che non è più nel catalogo
+    return y; })
+    : [{serie:null, intero:true, nome:taglia(x.cosa, 3000).replace(/\s*\n\s*/g, ', ') || 'Ordine dal sito', qta:1, unit:Math.max(0, +x.card || 0)}];
+  if(d && d.fasi && typeof d.fasi === 'object') for(const [k, f] of Object.entries(d.fasi)) if(serie(k)) fasi[k] = Math.max(0, Math.min(7, Math.round(+f) || 0));
+  const stato = {g:{}, t:{}}, sg = x.stato && x.stato.g, stt = x.stato && x.stato.t;
+  if(sg && typeof sg === 'object') for(const [k, m] of Object.entries(sg)){ if(!m || typeof m !== 'object') continue;
+    const y = {quando:taglia(m.quando, 30)};
+    if(m.f != null) y.f = Math.max(0, Math.min(7, Math.round(+m.f) || 0));
+    if(m.p != null) y.p = m.p in PAGAMENTI ? m.p : '';
+    if(m.code != null) y.code = taglia(m.code, 60);
+    stato.g[taglia(k, 60)] = y; }
+  if(stt && typeof stt === 'object') for(const [k, m] of Object.entries(stt)) if(m) stato.t[taglia(k, 60)] = {quando:taglia(m.quando, 30)};
+  return {codice:x.codice, ig:/^@[a-z0-9._]{1,30}$/.test(x.ig) ? x.ig : '@senza_nome', data:taglia(x.data, 10), spedizione:d && SPEDIZIONI.some(s => s.id === d.sped) ? d.sped : null,
+    spedNome:taglia(x.spedizione, 60), spedEur:typeof x.spedEur === 'number' ? x.spedEur : null, paese:taglia(x.paese, 80), note:taglia(x.note, 400),
+    righe, fasi, stato, remoto:true, inviato:true, intero:!d};
+}
+function togliRemoto(codice){
+  rem.ordini.delete(codice);
+  for(const m of [rem.gest, rem.tolti]) for(const k of Object.keys(m)) if(k.startsWith('sito|' + codice + '|')) delete m[k];
+}
+function prendiOrdini(lista){
+  for(const x of lista){
+    const o = ordineRemoto(x); if(!o) continue;
+    togliRemoto(o.codice); rem.ordini.set(o.codice, o);
+    for(const [k, m] of Object.entries(o.stato.g)) rem.gest['sito|' + o.codice + '|' + k] = m;
+    for(const [k, m] of Object.entries(o.stato.t)) rem.tolti['sito|' + o.codice + '|' + k] = m;
+  }
+}
+/* un ordine inviato da questo dispositivo che il servizio non rimanda più è stato annullato (la sua riga è stata cancellata dal foglio) */
+const annullato = o => !!o.inviato && Math.max(rem.letti['ig:' + o.ig] || 0, rem.letti.pannello || 0) > (o.quando || 0) + 3000;
+const tuttiOrdini = () => [...rem.ordini.values(), ...st.ordini.filter(o => !rem.ordini.has(o.codice) && !annullato(o))];
+function leggiClaimSito(par){
+  if(!SERVIZIO) return Promise.resolve(false);
+  const ch = par.ig ? 'ig:' + par.ig : 'codice:' + par.codice;
+  if(Date.now() - (rem.letti[ch] || 0) < 20000) return Promise.resolve(false);
+  return fetch(SERVIZIO + '?azione=claim&' + (par.ig ? 'ig=' : 'codice=') + encodeURIComponent(par.ig || par.codice)).then(r => r.json()).then(j => {
+    if(!j.ok || !Array.isArray(j.ordini)) return false;
+    rem.letti[ch] = Date.now();
+    if(par.ig && !rem.letti.pannello) for(const [c, o] of [...rem.ordini]) if(o.ig === par.ig && !j.ordini.some(x => x.codice === c)) togliRemoto(c);
+    prendiOrdini(j.ordini);
+    return true;
+  }).catch(() => false);
+}
+function cercaClaimSito(){
+  if(!(st.utente || '').trim().replace(/^@+/, '')) return;
+  const nu = normUtente(st.utente);
+  leggiClaimSito({ig:nu}).then(nuovo => { const el = $('#claim-esito'); if(nuovo && el && normUtente(st.utente || '') === nu) el.innerHTML = esitoClaim(st.utente); });
+}
+
+const BASE_ULTIMI = new Map();
+let venditeLette = 0, caricaVendite = null;
+function applicaVendite(l){
+  const tot = {};
+  for(const x of l){ if(!Array.isArray(x)) continue;
+    const k = String(x[1]), s = serie(k.split('|')[0]), q = Math.max(0, Math.round(+x[2]) || 0);
+    if(!s || s.stato !== 'ultimi' || (s.contate && +x[0] < Date.parse(s.contate))) continue;
+    tot[k] = (tot[k] || 0) + q; }
+  let cambiato = false;
+  for(const s of SERIE) if(s.stato === 'ultimi') for(const g of s.gruppi) for(const x of g.varianti){
+    const k = s.id + '|' + g.nome + '|' + x[0];
+    if(!BASE_ULTIMI.has(k)) BASE_ULTIMI.set(k, x[1]);
+    const n = Math.max(0, BASE_ULTIMI.get(k) - (tot[k] || 0));
+    if(n !== x[1]){ x[1] = n; cambiato = true; }
+  }
+  return cambiato;
+}
+function leggiVendite(forza){
+  if(!SERVIZIO || (!forza && Date.now() - venditeLette < 30000)) return Promise.resolve(false);
+  if(!caricaVendite) caricaVendite = fetch(SERVIZIO + '?azione=venduti').then(r => r.json()).then(j => {
+    caricaVendite = null;
+    if(!j.ok || !Array.isArray(j.vendite)) return false;
+    venditeLette = Date.now();
+    return applicaVendite(j.vendite);
+  }).catch(() => { caricaVendite = null; return false; });
+  return caricaVendite;
+}
+/* dopo che le quantità sono cambiate: il carrello non tiene più card di quante ne restano; dice se ha tolto qualcosa */
+function stringiCarrello(){
+  const prima = st.carrello.reduce((a, r) => a + r.qta, 0);
+  st.carrello = st.carrello.filter(r => { const s = r.serie && serie(r.serie);
+    if(s && s.stato === 'ultimi' && !r.set){ r.qta = Math.min(r.qta, resta(s, r.gruppo, r.v)); return r.qta > 0; }
+    return true; });
+  const tolte = prima !== st.carrello.reduce((a, r) => a + r.qta, 0);
+  if(tolte){ scrivi('rk-carrello', st.carrello); aggiornaConta(); }
+  return tolte;
+}
+function quantitaCambiate(){
+  if(stringiCarrello()) toast('Alcune card nel carrello sono finite: le ho tolte');
+  const h = location.hash.slice(1) || 'home', sceglie = scelta && (Object.values(scelta.q).some(Boolean) || Object.values(scelta.set).some(Boolean));
+  if(!sceglie && (h === 'home' || h === 'ultimi-pezzi' || (h.startsWith('p-') && serie(h.slice(2))?.stato === 'ultimi'))){ const y = scrollY; mostra(); scrollTo(0, y); }
+}
 const pc = Anim.pc;
 
 /* ---------- catalogo ---------- */
@@ -2273,7 +2377,7 @@ const eraTag = (s, lungo) => s && s.era ? `<span class="era"${lungo ? '' : ` tit
 
 /* ---------- stato delle serie ---------- */
 function faseSerie(s){ if(st.fasi[s.id] != null) return st.fasi[s.id]; if(s.fase != null) return s.fase; return s.stato === 'aperto' ? 0 : s.stato === 'ultimi' ? 4 : 7; }
-function faseRiga(o, id){ const m = st.gest['sito|' + o.codice + '|' + id]; if(m && m.f != null) return m.f; return (o.fasi && o.fasi[id] != null) ? o.fasi[id] : faseSerie(serie(id)); }
+function faseRiga(o, id){ const m = (o.remoto ? rem.gest : st.gest)['sito|' + o.codice + '|' + id]; if(m && m.f != null) return m.f; return (o.fasi && o.fasi[id] != null) ? o.fasi[id] : faseSerie(serie(id)); }
 function mancano(iso){ const ms = new Date(iso) - Date.now(); if(ms <= 0) return null;
   return {g:Math.floor(ms/864e5), h:Math.floor(ms%864e5/36e5), m:Math.floor(ms%36e5/6e4), s:Math.floor(ms%6e4/1e3)}; }
 const aperta = s => s.stato === 'aperto' && faseSerie(s) === 0 && !!mancano(s.chiude);
@@ -2934,12 +3038,12 @@ const dettRiga = r => r.serie ? `${r.tipo}, angoli ${r.angoli} · ${eur(r.unit)}
 const imgRiga = (s, r) => s ? img(s, r.set ? r.prima : r.v, r.gruppo) : Carte.retro();
 const totaleCarrello = () => st.carrello.reduce((a, r) => a + r.qta * r.unit, 0);
 const cardInRighe = righe => righe.reduce((a, r) => a + r.qta * (r.serie ? (r.set ? r.n : 1) : r.custom ? 1 : 0), 0);
-const nomeExtra = k => k === 'custom' ? 'Card personalizzate' : 'Accessori';
+const nomeExtra = k => k === 'custom' ? 'Card personalizzate' : k === 'ordine' ? 'Ordine dal sito' : 'Accessori';
 /* card che partono nel pacco (anche quelle della bustina): servono per la fascia di prezzo della spedizione */
 const cardNelPacco = () => st.carrello.reduce((a, r) => a + r.qta * (r.serie ? (r.set ? r.n : 1) : (r.card || 0)), 0);
 function gruppi(righe){
   const g = new Map();
-  righe.forEach((r, i) => { const k = r.serie || (r.custom ? 'custom' : 'accessori'); if(!g.has(k)) g.set(k, []); g.get(k).push({...r, i}); });
+  righe.forEach((r, i) => { const k = r.serie || (r.custom ? 'custom' : r.intero ? 'ordine' : 'accessori'); if(!g.has(k)) g.set(k, []); g.get(k).push({...r, i}); });
   return g;
 }
 function disegnaCarrello(){
@@ -3045,7 +3149,7 @@ const NOTE_MAX = 400;
 function righeNote(testo){
   const t = String(testo || '').replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX), pezzi = [];
   for(let i = 0; i < t.length; i += 140) pezzi.push(t.slice(i, i + 140));
-  return pezzi.map((p, i) => ({nome:(pezzi.length > 1 ? `Note (${i + 1}/${pezzi.length}): ` : 'Note: ') + p, gruppo:'', qta:1, unit:0}));
+  return pezzi.map((p, i) => ({nome:(pezzi.length > 1 ? `Note (${i + 1}/${pezzi.length}): ` : 'Note: ') + p, gruppo:'', qta:1, unit:0, nota:true}));
 }
 async function inviaCassa(e){
   e.preventDefault();
@@ -3058,11 +3162,23 @@ async function inviaCassa(e){
   Object.entries(err).forEach(([k, v]) => { const el = $('#e-' + k); if(el) el.textContent = v; });
   const primo = Object.entries(err).find(([, v]) => v);
   if(primo){ ($('#c-' + primo[0]) || $('#c-termini')).focus(); return; }
+  if(SERVIZIO){
+    /* un'ultima lettura delle card vendute: se nel frattempo qualcuna è finita il carrello si aggiorna e si conferma di nuovo */
+    const b = $('#b-cassa'); if(b.disabled) return;
+    b.disabled = true; await leggiVendite(true); b.disabled = false;
+    if(stringiCarrello()){
+      if(!st.carrello.length){ mostra(); toast('Le card nel carrello sono finite'); return; }
+      const os = $('#opz-sped'); if(os) os.innerHTML = opzioniSped($('#c-paese').value, $('input[name="sped"]:checked')?.value);
+      disegnaRiepilogo(); $('#e-cassa').textContent = 'Nel frattempo alcune card sono finite: il carrello è stato aggiornato. Controlla il totale e conferma di nuovo.';
+      return;
+    }
+  }
   const v = valoriCassa(), d = new Date();
   const codice = `RK-${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-  const o = {codice, email:val('c-email').toLowerCase(), ig:normUtente(val('c-ig')), data:d.toISOString().slice(0, 10), spedizione:v.sped, paese:v.paese, paga:'tutto', spedPagata:true, spedEur:v.stima, righe:st.carrello.map(r => ({...r})), fasi:{}};
+  const o = {codice, email:val('c-email').toLowerCase(), ig:normUtente(val('c-ig')), data:d.toISOString().slice(0, 10), spedizione:v.sped, paese:v.paese, paga:'tutto', spedPagata:true, spedEur:v.stima, righe:st.carrello.map(r => ({...r})), fasi:{}, quando:Date.now()};
   for(const r of o.righe){ const s = serie(r.serie); if(s && s.stato === 'ultimi') o.fasi[s.id] = 4; }
-  const note = righeNote($('#c-note')?.value);
+  const testoNote = String($('#c-note')?.value || '').replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX), note = righeNote(testoNote);
+  if(testoNote) o.note = testoNote;
   if(SERVIZIO){
     /* nome, indirizzo ed email partono verso il foglio del negozio e non restano su questo dispositivo */
     const b = $('#b-cassa'), ec = $('#e-cassa'), scritta = b.textContent;
@@ -3071,9 +3187,11 @@ async function inviaCassa(e){
     try {
       const j = await alServizio({azione:'ordine', codice, ig:o.ig, email:o.email, nome:val('c-nome'), via:val('c-via'), cap:val('c-cap'), citta:val('c-citta'), paese:v.paese,
         spedizione:(spedizioniPer(v.paese).find(x => x.id === v.sped) || {nome:v.sped}).nome, card:v.card, sped:v.stima, totale:v.ora, lingua:Lingua.en() ? 'en' : 'it',
-        righe:[...st.carrello.map(r => ({nome:nomeRiga(r), gruppo:serie(r.serie)?.nome || nomeExtra(r.custom ? 'custom' : 'accessori'), qta:r.qta, unit:r.unit})), ...note], trappola:$('#c-web')?.value || ''});
+        righe:[...st.carrello.map(r => ({nome:nomeRiga(r), gruppo:serie(r.serie)?.nome || nomeExtra(r.custom ? 'custom' : 'accessori'), qta:r.qta, unit:r.unit})), ...note], note:testoNote,
+        dati:{righe:o.righe, fasi:o.fasi, sped:v.sped, u:st.carrello.filter(r => r.serie && !r.set && serie(r.serie)?.stato === 'ultimi').map(r => [r.serie + '|' + (r.gruppo || '') + '|' + r.v, r.qta])},
+        trappola:$('#c-web')?.value || ''});
       if(!j.ok) throw new Error(j.errore || 'rete');
-      o.inviato = true;
+      o.inviato = true; leggiVendite(true);
     } catch(err){
       b.disabled = false; b.textContent = scritta;
       ec.textContent = 'Non riesco a inviare il claim adesso. Riprova tra poco oppure scrivici su Instagram.';
@@ -3121,7 +3239,7 @@ function traccia(){
       </form>
       <div id="traccia-esito" class="pila" style="gap:20px;padding-block:28px 72px">${o ? esitoTraccia(o) : '<p class="nota">Scrivi il codice del tuo ordine: lo trovi nella pagina «Claim ricevuto» e inizia con RK-.</p>'}</div>
     </div></div>`;
-  return [html, () => { if(!utente && o) montaStampanti(); }];
+  return [html, () => { if(!utente && o) montaStampanti(); if(utente) cercaClaimSito(); }];
 }
 function chipCard(item, f = STATI_CARD[item] ?? 0){ return `<span class="chip ${f >= 6 ? 'chip-aperto' : f >= 4 ? 'chip-ultimi' : 'chip-presto'}">${FASI[f].nome}</span>`; }
 function chipSoldi(x){ const t = PAGAMENTI[x] ?? x; return `<span class="chip ${x === 'Paid for item' || x === 'paid for shipping' ? 'chip-aperto' : x === 'contacted' ? 'chip-ultimi' : 'chip-presto'}">${t}</span>`; }
@@ -3138,15 +3256,15 @@ const totRighe = righe => righe.reduce((a, r) => a + r.qta * r.unit, 0);
 const cosaRighe = righe => righe.map(r => (r.set ? 'SET' + (r.gruppo ? ' ' + r.gruppo : '') : r.nome ? r.nome : (r.gruppo ? r.gruppo + ' ' : '') + r.v) + (r.qta > 1 ? ' ×' + r.qta : '')).join(', ');
 const chiaveSito = (codice, k) => 'sito|' + codice + '|' + k;
 function claimDalSito(){
-  return st.ordini.flatMap(o => {
-    const sp = SPEDIZIONI.find(x => x.id === o.spedizione) || SPEDIZIONI[0];
+  return tuttiOrdini().flatMap(o => {
+    const sp = SPEDIZIONI.find(x => x.id === o.spedizione) || (o.remoto ? {id:'', nome:o.spedNome || 'Spedizione'} : SPEDIZIONI[0]);
     const costo = o.spedEur !== undefined ? o.spedEur : prezzoSped(sp.id, o.paese, cardInRighe(o.righe));
-    const spedTesto = `${sp.nome} · ${o.paese} · ${prezzoSpedTesto(sp.id, costo)}`;
+    const spedTesto = [sp.nome, o.paese, prezzoSpedTesto(sp.id, costo)].filter(Boolean).join(' · ');
     return [...gruppi(o.righe).entries()].map(([k, righe]) => {
       const s = serie(k) || null;
       const t = (s && FOGLIO_CLAIM && (FOGLIO_CLAIM.claim.find(c => c.s === s.id) || {}).t) || (s ? s.nome : nomeExtra(k));
       const tot = totRighe(righe);
-      return {u:o.ig || '@senza_nome', t, s:s ? s.id : '', cosa:cosaRighe(righe), tot, item:'', soldi:'', sito:o.codice, k:chiaveSito(o.codice, k),
+      return {u:o.ig || '@senza_nome', t, s:s ? s.id : '', cosa:cosaRighe(righe), tot, item:'', soldi:'', sito:o.codice, k:chiaveSito(o.codice, k), remoto:!!o.remoto, inviato:!!o.inviato, note:o.note || '',
         fase0:s ? ((o.fasi && o.fasi[k] != null) ? o.fasi[k] : faseSerie(s)) : 0,
         sped:'Spedizione unica dell\'ordine: ' + spedTesto,
         riga:[['Codice', o.codice], ['Data', o.data], ['Card', nomiNelTesto(cosaRighe(righe))], ['Totale card', eur(tot)], ['Spedizione', spedTesto], ['Totale ordine', eur(totRighe(o.righe) + (costo || 0))]]};
@@ -3155,12 +3273,13 @@ function claimDalSito(){
 }
 const claimCompresiTolti = () => [...claimDalSito(), ...(FOGLIO_CLAIM ? FOGLIO_CLAIM.claim : [])];
 
-const tuttiClaim = () => claimCompresiTolti().filter(c => !st.tolti[c.k]);
+const gestDi = c => c.remoto ? rem.gest : st.gest, toltiDi = c => c.remoto ? rem.tolti : st.tolti;
+const tuttiClaim = () => claimCompresiTolti().filter(c => !toltiDi(c)[c.k]);
 
 const faseClaim = c => { if(c.sito) return c.fase0; const s = c.s && serie(c.s), f = c.item ? (STATI_CARD[c.item] ?? 0) : (s ? faseSerie(s) : 0);
   return s && s.stato === 'aperto' ? Math.max(f, faseSerie(s)) : f; };
 
-const mod = c => st.gest[c.k];
+const mod = c => gestDi(c)[c.k];
 const faseVera = c => mod(c)?.f ?? faseClaim(c);
 const soldiVeri = c => { const m = mod(c); return m && 'p' in m ? m.p : c.soldi; };
 const dataOra = iso => new Date(iso).toLocaleString('it-IT', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
@@ -3201,7 +3320,7 @@ function esitoClaim(u){
         <div class="pila" style="gap:6px;min-width:0">
           <div class="tessera-riga" style="flex-wrap:wrap"><h3>${esc(s ? s.nome : c.t)}</h3>${c.tot != null ? `<span class="num">${eur(c.tot)}</span>` : ''}</div>
           ${c.cosa ? `<span class="small">${esc(nomiNelTesto(c.cosa))}</span>` : ''}
-          ${c.sito ? `<span class="small muted">Claim fatto dalla cassa del sito, codice <span class="mono">${esc(c.sito)}</span>. Per ora lo vedi solo da questo dispositivo e non viene inviato: il claim vero si fa su Instagram.</span>` : ''}
+          ${c.sito ? `<span class="small muted">Claim fatto dalla cassa del sito, codice <span class="mono">${esc(c.sito)}</span>${c.inviato ? '.' : '. Per ora lo vedi solo da questo dispositivo e non viene inviato: il claim vero si fa su Instagram.'}</span>` : ''}
           <div class="claim-stati"><span class="small muted">Card</span>${chipCard(c.item, f)}${parola ? `<span class="mono small muted">${esc(parola)}</span>` : ''}</div>
           <div class="claim-stati"><span class="small muted">Pagamento</span>${chipPagamento(c, f)}</div>
           ${m?.code ? `<span class="small">Codice di spedizione: <span class="mono">${esc(m.code)}</span></span>` : ''}
@@ -3227,9 +3346,10 @@ function esitoTraccia(o){
   else if(o.spedizione === 'vinted') testa += `<p class="nota">Hai scelto la <b>spedizione Vinted</b>: quando il pacco è pronto ricevi le istruzioni per pagarla su Vinted.</p>`;
   const blocchi = [...g.entries()].map(([k, righe]) => {
     if(k === 'custom') return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Card personalizzate</h3><span class="chip chip-presto">Da confermare</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Prezzo e tempi ti vengono confermati nei DM, poi si stampano e partono nel pacco con le altre card.</p></div>`;
+    if(k === 'ordine') return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Ordine dal sito</h3><span class="chip chip-presto">${FASI[Math.min(7, ((o.remoto ? rem.gest : st.gest)[chiaveSito(o.codice, k)] || {}).f ?? 0)].nome}</span></div><p class="small muted">${righe.map(r => esc(nomeRiga(r))).join(', ')}</p></div>`;
     if(!serie(k)) return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Accessori</h3><span class="chip chip-aperto">Pronti</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Partono nel pacco con le card.</p></div>`;
     const s = serie(k), f = faseRiga(o, k);
-    const codSped = o.demo ? 'RR 1234 5678 9IT' : (st.gest[chiaveSito(o.codice, k)] || {}).code;
+    const codSped = o.demo ? 'RR 1234 5678 9IT' : ((o.remoto ? rem.gest : st.gest)[chiaveSito(o.codice, k)] || {}).code;
     const extra = f >= 6 && codSped ? `<p class="small" style="margin-top:6px">Codice di spedizione: <span class="mono">${esc(codSped)}</span>${o.demo ? ' (esempio)' : ''}</p>` : '';
     return `<div class="spedizione-gruppo">
       <div class="tessera-riga" style="flex-wrap:wrap"><h3>${s.nome}</h3><span class="chip ${f >= 6 ? 'chip-aperto' : f >= 4 ? 'chip-ultimi' : 'chip-presto'}">${FASI[f].nome}</span></div>
@@ -3307,6 +3427,13 @@ function comeFunziona(){
 }
 
 let serieStampa = null;
+const prove = () => st.ordini.filter(o => !o.inviato);
+function notaOrdiniSito(){
+  if(!SERVIZIO) return '';
+  if(!rem.dentro) return '<p class="nota"><b>Ordini dalla cassa del sito.</b> Entra con la password qui sopra: compaiono qui sotto da soli, con la scritta «Dal sito» e il codice RK-. Cerca il nome Instagram del cliente per trovarli.</p>';
+  if(!rem.v2) return '<p class="nota"><b>Ordini dalla cassa del sito.</b> Per vederli qui serve la versione nuova del codice nel tuo foglio. Fino ad allora li trovi nel foglio, scheda «Ordini».</p>';
+  return `<p class="nota"><b>Ordini dalla cassa del sito: ${rem.ordini.size}.</b> Arrivano qui da soli, con la scritta «Dal sito». Stato delle card, pagamento e codice di spedizione che cambi su questi ordini si salvano online: il cliente li vede in «I miei claim». Se elimini un claim del sito, le sue card tornano negli ultimi pezzi.</p>`;
+}
 function pannello(){
   const gestite = SERIE.filter(s => s.stato === 'aperto' && !s.nascosta);
   serieStampa = serieStampa && serie(serieStampa) ? serieStampa : gestite[0].id;
@@ -3319,11 +3446,12 @@ function pannello(){
   <div class="pila" style="gap:28px;padding-block:20px 72px">
     <div class="cifre"><div><b class="num">${aperteOra.length}</b><span>preordini aperti</span></div><div><b class="num">${cardAperte}</b><span>card nei claim aperti</span></div><div><b class="num">${personeAperte}</b><span>claim di persone</span></div><div><b class="num">${eur(cardAperte * PREZZO_CARD)}</b><span>valore delle card</span></div></div>
     ${SERVIZIO ? `<section class="pila" id="mod-recensioni"><h2 style="font-size:1.3rem">Recensioni dal sito</h2>
-      <p class="small muted">Le recensioni scritte dai clienti arrivano qui. Sul sito compaiono solo quelle che approvi. Gli ordini fatti dalla cassa del sito li trovi nel tuo foglio Google, scheda «Ordini».</p>
+      <p class="small muted">Le recensioni scritte dai clienti arrivano qui. Sul sito compaiono solo quelle che approvi.</p>
       <div id="mod-corpo" class="pila" style="gap:14px"></div></section>` : ''}
     <section class="pila" id="gestione"><h2 style="font-size:1.3rem">Ordini dei clienti</h2>
-      <p class="nota"><b>Nella bozza le modifiche restano su questo dispositivo.</b> Per farle arrivare ai clienti serve il salvataggio online con un accesso solo tuo: arriva con il sito vero. Fino ad allora per i clienti vale il tuo foglio, che il sito rilegge ogni giorno.</p>
-      <p class="nota"><b>Claim di prova dalla cassa del sito: ${st.ordini.length}.</b> Qui arrivano solo quelli fatti da questo telefono o computer, con la scritta «Dal sito» e il codice RK-. Cerca il tuo nome Instagram qui sotto per trovarli. ${st.ordini.length ? '<button class="btn-testo" type="button" data-az="g-cancella-prove">Cancella i claim di prova</button>' : ''}</p>
+      <div id="nota-ordini-sito">${notaOrdiniSito()}</div>
+      <p class="nota"><b>Claim del foglio: le modifiche restano su questo dispositivo.</b> Per i clienti vale il tuo foglio, che il sito rilegge ogni giorno.</p>
+      ${prove().length ? `<p class="nota"><b>Claim di prova fatti da questo dispositivo: ${prove().length}.</b> Sono di quando la cassa non inviava ancora gli ordini: li vedi solo tu. <button class="btn-testo" type="button" data-az="g-cancella-prove">Cancella i claim di prova</button></p>` : ''}
       <div id="gestione-corpo" class="pila" style="gap:14px"><p class="nota">Carico i claim dal foglio…</p></div>
     </section>
     <section class="pila"><h2 style="font-size:1.3rem">Pacchi da preparare</h2>
@@ -3357,7 +3485,11 @@ function modChiedi(op, id){
   return alServizio({azione:'pannello', password:modPw(), op, id}).then(j => {
     modAttesa = false;
     if(!j.ok){ modErrore = MOD_ERRORI[j.errore] || 'Non riesco a collegarmi adesso. Riprova tra poco.'; if(j.errore === 'password' || j.errore === 'senza-password'){ modLista = null; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} } }
-    else { modLista = j.recensioni || []; if(op !== 'lista') leggiRecensioni(true); }
+    else { modLista = j.recensioni || []; if(op !== 'lista') leggiRecensioni(true);
+      rem.dentro = true; rem.v2 = Array.isArray(j.ordini);
+      if(rem.v2){ rem.letti.pannello = Date.now(); rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; prendiOrdini(j.ordini); }
+      const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito();
+      if(FOGLIO_CLAIM){ disegnaGestione(); disegnaPacchi(); } }
     disegnaMod();
   }).catch(() => { modAttesa = false; modErrore = 'Non riesco a collegarmi adesso. Riprova tra poco.'; disegnaMod(); });
 }
@@ -3400,7 +3532,7 @@ function esitoGestione(){
   for(const c of lista){ if(!perUtente.has(c.u)) perUtente.set(c.u, []); perUtente.get(c.u).push(c); }
   const utenti = [...perUtente.entries()], visti = utenti.slice(0, st.gMostra);
   const cambiati = tuttiClaim().filter(mod).length, filtro = st.gf.u.trim() || st.gf.t || st.gf.f !== '';
-  const tolti = claimCompresiTolti().filter(c => st.tolti[c.k]);
+  const tolti = claimCompresiTolti().filter(c => toltiDi(c)[c.k]);
   return `<p class="small"><b class="num">${lista.length}</b> claim di <b class="num">${utenti.length}</b> ${utenti.length === 1 ? 'cliente' : 'clienti'}${cambiati ? ` · ${cambiati} cambiati da te` : ''} · foglio del ${esc(FOGLIO_CLAIM.aggiornato)}</p>
     ${tolti.length ? `<details class="claim-tolti"><summary class="small"><b>Claim eliminati da te: ${tolti.length}</b> · tocca per rivederli o rimetterli</summary>
       <div class="pila" style="gap:8px;padding-top:8px">${tolti.map(c => `<div class="tessera-riga" style="flex-wrap:wrap;gap:8px"><span class="small" style="min-width:0"><b>${esc(c.u)}</b> · ${esc(nomeSerieClaim(c))} · ${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}</span><button class="btn-testo" type="button" data-az="g-rimetti" data-k="${esc(c.k)}">Rimetti</button></div>`).join('')}
@@ -3424,7 +3556,8 @@ function rigaGestione(c){
   const opz = {...PAGAMENTI}; if(!(p in opz)) opz[p] = p;
   return `<div class="riga-gest">
     <div class="pila" style="gap:2px;min-width:0"><b>${esc(nomeSerieClaim(c))}</b><span class="small">${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}</span>
-      ${c.sito ? `<span class="small muted">Dal sito · <span class="mono">${esc(c.sito)}</span> · ${esc(c.sped.replace(/^[^:]*: /, ''))}</span>` : ''}
+      ${c.sito ? `<span class="small muted">Dal sito · <span class="mono">${esc(c.sito)}</span> · ${esc(c.sped.replace(/^[^:]*: /, ''))}${c.remoto ? '' : c.inviato ? ' · inviato da questo dispositivo' : ' · di prova, solo su questo dispositivo'}</span>` : ''}
+      ${c.note ? `<span class="small"><b>Note del cliente:</b> ${esc(c.note)}</span>` : ''}
       ${m ? `<span class="small muted">Cambiato da te il ${dataOra(m.quando)}. ${c.sito ? 'All\'inizio: ' + FASI[faseClaim(c)].nome + ', da pagare' : 'Nel foglio: ' + esc(c.item || '–') + (c.soldi ? ', ' + esc(c.soldi) : '')}. <button class="btn-testo" type="button" data-az="g-ripristina" data-k="${k}">${c.sito ? 'Annulla le modifiche' : 'Torna al foglio'}</button></span>` : ''}</div>
     <label class="campo"><span class="small"><b>Card</b></span><select data-gc="${k}" data-campo="f">${opzioniFasi(f)}</select></label>
     <label class="campo"><span class="small"><b>Pagamento</b></span><select data-gc="${k}" data-campo="p">${Object.entries(opz).map(([x, v]) => `<option value="${esc(x)}" ${x === p ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
@@ -3434,7 +3567,26 @@ function rigaGestione(c){
       : `<button class="btn-testo" type="button" data-az="g-elimina" data-k="${k}">Elimina il claim</button>`}</div>
   </div>`;
 }
-function cambiaClaim(c, campi){ st.gest[c.k] = {...(st.gest[c.k] || {}), ...campi, quando:new Date().toISOString()}; }
+/* le modifiche ai claim del foglio e a quelli di prova restano su questo dispositivo; quelle agli ordini del sito vanno al servizio */
+const accoda = (c, x) => rem.coda.push({codice:c.sito, k:c.k.split('|').slice(2).join('|'), ...x});
+function cambiaClaim(c, campi){ const g = gestDi(c); g[c.k] = {...(g[c.k] || {}), ...campi, quando:new Date().toISOString()}; if(c.remoto) accoda(c, {g:g[c.k]}); }
+function annullaModifiche(c){ delete gestDi(c)[c.k]; if(c.remoto) accoda(c, {g:null}); }
+function segnaTolto(c, si){ const quando = new Date().toISOString(); if(si) toltiDi(c)[c.k] = {quando}; else delete toltiDi(c)[c.k]; if(c.remoto) accoda(c, {t:si, quando}); }
+let invioStati = null;
+function salvaGestione(){
+  scrivi('rk-gestione', st.gest); scrivi('rk-tolti', st.tolti);
+  if(!rem.coda.length || invioStati) return;
+  if(!modPw()){ rem.coda.length = 0; toast('Per cambiare gli ordini del sito entra con la password del pannello'); return; }
+  const cambi = rem.coda.splice(0);
+  invioStati = alServizio({azione:'pannello', password:modPw(), op:'stati', cambi}).then(j => {
+    invioStati = null;
+    if(!j.ok || !Array.isArray(j.ordini)) throw new Error(j.errore || 'rete');
+    rem.letti.pannello = Date.now();
+    if(rem.coda.length) return salvaGestione();
+    rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; prendiOrdini(j.ordini);
+    leggiVendite(true);
+  }).catch(() => { invioStati = null; rem.coda.unshift(...cambi); toast('Modifica non salvata online: controlla la connessione e riprova'); });
+}
 function disegnaPacchi(){
   const el = $('#pacchi-corpo'); if(!el || !FOGLIO_CLAIM) return;
   const per = new Map();
@@ -3512,6 +3664,7 @@ function mostra(){
   $$('.menu a').forEach(a => a.dataset.rotta === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $$('.schede-basso a').forEach(a => a.dataset.tab === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   try { dopo?.(); } catch(err) { console.error(err); }
+  leggiVendite().then(c => { if(c) quantitaCambiate(); });
   try { Anim.inVista($('#vista'), {giro: on(3), ventagli: on(1)}); } catch(err) { console.error(err); }
   window.scrollTo(0, 0);
   aggiornaConta();
@@ -3545,7 +3698,8 @@ const AZ = {
     while(st.custom.righe.length < n) st.custom.righe.push(rigaCustomVuota()); st.custom.righe.length = n; scrivi('rk-custom', st.custom); disegnaCustom(); },
   'mod-op': t => { if(!modAttesa) modChiedi(t.dataset.op, t.dataset.id); },
   'mod-aggiorna': () => { if(!modAttesa) modChiedi('lista'); },
-  'mod-esci': () => { modLista = null; modErrore = ''; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} disegnaMod(); },
+  'mod-esci': () => { rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; rem.letti = {}; rem.coda.length = 0; rem.v2 = rem.dentro = false; modLista = null; modErrore = ''; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} disegnaMod();
+    const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito(); if(FOGLIO_CLAIM){ disegnaGestione(); disegnaPacchi(); } },
   'zoom': t => { const z = $('#zoom'); z.querySelector('img').src = t.dataset.src; z.hidden = false; },
   'zoom-chiudi': () => { $('#zoom').hidden = true; },
   'lingua': t => Lingua.imposta(t.dataset.l),
@@ -3559,31 +3713,31 @@ const AZ = {
   'paga-sped': t => { const o = tuttiOrdini().find(x => x.codice === t.dataset.c); if(o){ o.spedPagata = true; if(!o.demo) scrivi('rk-ordini', st.ordini); } $('#traccia-esito').innerHTML = esitoTraccia(o); montaStampanti(); toast('Spedizione pagata (prova). Il pacco parte.'); },
   'vai-ordine': t => { st.ultimoOrdine = t.dataset.c; st.modoTraccia = 'codice'; },
   'modo-codice': () => { st.modoTraccia = 'codice'; },
-  'cerca-utente': t => { st.utente = t.dataset.u; const i = $('#t-utente'); if(i) i.value = st.utente; $('#claim-esito').innerHTML = esitoClaim(st.utente); },
+  'cerca-utente': t => { st.utente = t.dataset.u; const i = $('#t-utente'); if(i) i.value = st.utente; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(); },
   'modo-utente': () => { st.modoTraccia = 'utente'; },
   'modo-traccia': t => { st.modoTraccia = t.dataset.m; const u = st.modoTraccia === 'utente';
     $('#pannello-utente').hidden = !u; $('#pannello-codice').hidden = u; $('#tab-utente').setAttribute('aria-selected', u); $('#tab-codice').setAttribute('aria-selected', !u); if(!u) montaStampanti(); },
   
   'g-tutti': () => { const v = $('#g-tutti')?.value; if(v == null || v === ''){ toast('Scegli prima lo stato'); return; }
-    const lista = claimFiltrati(); lista.forEach(c => cambiaClaim(c, {f:+v})); scrivi('rk-gestione', st.gest); ridisegnaGestione();
+    const lista = claimFiltrati(); lista.forEach(c => cambiaClaim(c, {f:+v})); salvaGestione(); ridisegnaGestione();
     toast(`${lista.length} claim ora sono «${FASI[+v].nome}»`); },
-  'g-ripristina-tutti': () => { const lista = claimFiltrati().filter(mod); lista.forEach(c => delete st.gest[c.k]); scrivi('rk-gestione', st.gest); ridisegnaGestione();
+  'g-ripristina-tutti': () => { const lista = claimFiltrati().filter(mod); lista.forEach(annullaModifiche); salvaGestione(); ridisegnaGestione();
     toast(lista.length ? `${lista.length} claim tornano come nel foglio` : 'Questi claim sono già come nel foglio'); },
-  'g-ripristina': t => { delete st.gest[t.dataset.k]; scrivi('rk-gestione', st.gest); ridisegnaGestione(); toast('Tornato come nel foglio'); },
+  'g-ripristina': t => { const c = claimCompresiTolti().find(x => x.k === t.dataset.k); if(c) annullaModifiche(c); else delete st.gest[t.dataset.k]; salvaGestione(); ridisegnaGestione(); toast(c && c.sito ? 'Modifiche annullate' : 'Tornato come nel foglio'); },
   'g-altri': () => { st.gMostra += 15; ridisegnaGestione(); },
   'g-vedi': t => { st.utente = t.dataset.u; st.modoTraccia = 'utente'; location.hash = 'traccia'; },
   'g-elimina': t => { st.gElimina = t.dataset.k; ridisegnaGestione(); },
   'g-elimina-no': () => { st.gElimina = null; ridisegnaGestione(); },
   'g-elimina-si': t => { const c = tuttiClaim().find(x => x.k === t.dataset.k); st.gElimina = null; if(!c) return;
-    st.tolti[c.k] = {quando:new Date().toISOString()}; scrivi('rk-tolti', st.tolti); ridisegnaGestione();
+    segnaTolto(c, true); salvaGestione(); ridisegnaGestione();
     toast(`${c.u} · ${nomeSerieClaim(c)}: claim eliminato. Lo ritrovi in «Claim eliminati da te»`); },
-  'g-rimetti': t => { delete st.tolti[t.dataset.k]; scrivi('rk-tolti', st.tolti); ridisegnaGestione(); toast('Claim rimesso'); },
-  'g-cancella-prove': () => { const n = st.ordini.length; st.ordini = []; scrivi('rk-ordini', st.ordini);
+  'g-rimetti': t => { const c = claimCompresiTolti().find(x => x.k === t.dataset.k); if(c) segnaTolto(c, false); else delete st.tolti[t.dataset.k]; salvaGestione(); ridisegnaGestione(); toast('Claim rimesso'); },
+  'g-cancella-prove': () => { const n = prove().length; st.ordini = st.ordini.filter(o => o.inviato); scrivi('rk-ordini', st.ordini);
     Object.keys(st.gest).filter(k => k.startsWith('sito|')).forEach(k => delete st.gest[k]); scrivi('rk-gestione', st.gest);
     Object.keys(st.tolti).filter(k => k.startsWith('sito|')).forEach(k => delete st.tolti[k]); scrivi('rk-tolti', st.tolti);
     st.ultimoOrdine = null; const y = scrollY; mostra(); scrollTo(0, y); toast(n === 1 ? 'Cancellato il claim di prova' : `Cancellati ${n} claim di prova`); },
   'g-pacco': t => { const da = +t.dataset.da, lista = tuttiClaim().filter(c => c.u === t.dataset.u && faseVera(c) === da);
-    lista.forEach(c => cambiaClaim(c, {f:da + 1})); scrivi('rk-gestione', st.gest); ridisegnaGestione();
+    lista.forEach(c => cambiaClaim(c, {f:da + 1})); salvaGestione(); ridisegnaGestione();
     toast(`${t.dataset.u}: ${lista.length} claim ora sono «${FASI[da + 1].nome}»`); },
 };
 function cambiaFase(id, f){
@@ -3620,7 +3774,7 @@ document.addEventListener('change', e => {
   if(t.dataset.gc != null){
     const c = tuttiClaim().find(x => x.k === t.dataset.gc); if(!c) return;
     const campo = t.dataset.campo, val = campo === 'f' ? +t.value : t.value.trim();
-    cambiaClaim(c, {[campo]: val}); scrivi('rk-gestione', st.gest);
+    cambiaClaim(c, {[campo]: val}); salvaGestione();
     if(campo !== 'code') ridisegnaGestione();
     toast(campo === 'f' ? `${c.u} · ${nomeSerieClaim(c)}: «${FASI[val].nome}»` : campo === 'p' ? `${c.u} · ${nomeSerieClaim(c)}: ${PAGAMENTI[val] ?? val}` : `${c.u}: codice di spedizione salvato`);
   }
@@ -3642,14 +3796,16 @@ document.addEventListener('submit', e => {
   
   if(f.id === 'f-avviso-set'){ const c = $('#a-email'), v = c.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Scrivi un\'email valida, per esempio nome@esempio.it'); c.focus(); return; }
     st.avvisiSet[f.dataset.id] = true; scrivi('rk-avvisi-set', st.avvisiSet); const b = $('#avviso-set'); if(b) b.outerHTML = avvisoSet(serie(f.dataset.id)); }
-  if(f.id === 'f-claim'){ st.utente = $('#t-utente').value || ''; $('#claim-esito').innerHTML = esitoClaim(st.utente); }
+  if(f.id === 'f-claim'){ st.utente = $('#t-utente').value || ''; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(); }
   if(f.id === 'f-gestione'){ st.gf.u = $('#g-utente').value || ''; ridisegnaGestione(); $('#g-utente').blur(); }
   if(f.id === 'f-traccia'){
     
     const c = $('#t-codice').value.trim().toUpperCase();
-    const o = tuttiOrdini().find(x => x.codice === c);
-    $('#traccia-esito').innerHTML = o ? esitoTraccia(o) : `<p class="nota">Non trovo un ordine con questo codice su questo dispositivo. Il codice è nella pagina «Claim ricevuto»: inizia con RK- e ha 8 cifre. Puoi cercare anche con il tuo nome Instagram.</p>`;
-    if(o){ st.ultimoOrdine = o.codice; montaStampanti(); }
+    const esito = () => { const o = tuttiOrdini().find(x => x.codice === c), el = $('#traccia-esito'); if(!el) return !!o;
+      el.innerHTML = o ? esitoTraccia(o) : `<p class="nota">Non trovo un ordine con questo codice. Il codice è nella pagina «Claim ricevuto» e nell'email di conferma: inizia con RK- e ha 8 cifre. Puoi cercare anche con il tuo nome Instagram.</p>`;
+      if(o){ st.ultimoOrdine = o.codice; montaStampanti(); } return !!o; };
+    /* se non è su questo dispositivo si chiede al servizio (l'ordine fatto dal telefono si ritrova anche dal computer) */
+    if(!esito() && /^RK-\d{4}-\d{4}$/.test(c)){ $('#traccia-esito').innerHTML = '<p class="nota">Cerco l\'ordine…</p>'; leggiClaimSito({codice:c}).then(() => { if(($('#t-codice')?.value || '').trim().toUpperCase() === c) esito(); }); }
   }
   if(f.id === 'f-richiesta'){
     const cosa = $('#r-cosa').value.trim(), em = $('#r-email').value.trim();
