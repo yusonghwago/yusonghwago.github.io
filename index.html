@@ -1088,6 +1088,10 @@ const SERIE = [
            {nome:'GLASSES SET', varianti:pezzi({'Hongjoong':3, 'Seonghwa':2, 'Yunho':2, 'Yeosang':3, 'San':2, 'Mingi':3, 'Wooyoung':4, 'Jongho':2})},
            {nome:'DUMPLING SET', varianti:pezzi({'Wooyoung–Yeosang unit':3, 'Yunho–Mingi unit':2, 'San–Jongho unit':2, 'Seonghwa–Hongjoong unit':2})},
            {nome:'REGULAR SET', varianti:pezzi({'Mingi–Seonghwa unit':2, 'Yunho–Yeosang unit':3, 'San–Jongho unit':2, 'Wooyoung–Hongjoong unit':2})}]},
+  
+  {id:'broadcast-set-ultimi', nome:'BROADCAST SET', tema:'butterfly', stato:'ultimi', prezzo:PREZZO_CARD,
+   frase:'Gli avanzi del set Drip dei broadcast.',
+   gruppi:[{nome:'', varianti:pezzi({'Hongjoong':2, 'Seonghwa':2, 'Yunho':0, 'Yeosang':1, 'San':2, 'Mingi':1, 'Wooyoung':1, 'Jongho':1})}]},
   {id:'download-set', nome:'DOWNLOAD WINNER SET', tema:'sorbet', stato:'ultimi', frase:'Le quattro unit del Download Winner Set.',
    gruppi:[{nome:'', varianti:pezzi({'Jongho–San unit':27, 'Wooyoung–Yeosang unit':53, 'Yunho–Mingi unit':18, 'Seonghwa–Hongjoong unit':31})}]},
   {id:'iyf-tour', nome:'IN YOUR FANTASY TOUR', tema:'wind', stato:'ultimi', chiuse:['gh3-pobs'],
@@ -1169,6 +1173,7 @@ const FOTO = {
   ...FOTO_ELENCO('makestar-3', [['UNIT REGULAR YH+YS', 'UNITREGULARYHYS'], ['UNIT REGULAR SN+JH', 'UNITREGULARSNJH'], ['UNIT REGULAR MG+SH', 'UNITREGULARMGSH'], ['UNIT REGULAR HJ+WY', 'UNITREGULARHJWY'],
     ['UNIT DUMPLING YH+MG', 'UNITDUMPLINGYHMG'], ['UNIT DUMPLING SN+JH', 'UNITDUMPLINGSNJH'], ['UNIT DUMPLING WY+YS', 'UNITDUMPLINGWYYS'], ['UNIT DUMPLING SH+HJ', 'UNITDUMPLINGSHHJ']]),
   ...FOTO_OTTO('makestar-3', 'OT8 TIE VER. ', 'OT8TIE', 'k'), ...FOTO_OTTO('makestar-3', 'OT8 GLASSES VER. ', 'OT8GLASSES', 'k'),
+  ...Object.fromEntries(MEMBRI.map(m => ['broadcast-set-ultimi|' + m.nome, `foto/broadcast-set/${m.breve}.jpg`])),
   /* 10/12/2026: gli avanzi di Makestar 3.0 usano le stesse foto della serie */
   ...Object.fromEntries(MEMBRI.flatMap(m => [['makestar-3-ultimi|TIE SET ' + m.nome, `foto/makestar-3/OT8TIE${m.k}.jpg`], ['makestar-3-ultimi|GLASSES SET ' + m.nome, `foto/makestar-3/OT8GLASSES${m.k}.jpg`]])),
   ...Object.fromEntries([['DUMPLING SET Wooyoung–Yeosang unit', 'UNITDUMPLINGWYYS'], ['DUMPLING SET Yunho–Mingi unit', 'UNITDUMPLINGYHMG'], ['DUMPLING SET San–Jongho unit', 'UNITDUMPLINGSNJH'],
@@ -1228,6 +1233,7 @@ const DORSI = {
   'broadcast-set': 'foto/broadcast-set/dorso.jpg', '8room-units': 'foto/8room-units/dorso.jpg', 'silent-soul': 'foto/silent-soul/dorso.jpg',
   'makestar-3|UNIT REGULAR': 'foto/makestar-3/dorso-unit-regular.jpg', 'makestar-3|UNIT DUMPLING': 'foto/makestar-3/dorso-unit-dumpling.jpg',
   'makestar-3|OT8 TIE VER.': 'foto/makestar-3/dorso-tie.jpg', 'makestar-3|OT8 GLASSES VER.': 'foto/makestar-3/dorso-glasses.jpg',
+'broadcast-set-ultimi': 'foto/broadcast-set/dorso.jpg',
   'makestar-3-ultimi|TIE SET': 'foto/makestar-3/dorso-tie.jpg', 'makestar-3-ultimi|GLASSES SET': 'foto/makestar-3/dorso-glasses.jpg',
   'makestar-3-ultimi|DUMPLING SET': 'foto/makestar-3/dorso-unit-dumpling.jpg', 'makestar-3-ultimi|REGULAR SET': 'foto/makestar-3/dorso-unit-regular.jpg',
   /* 28/11/2026: un dorso per gruppo negli ultimi pezzi di GH3 e di In Your Fantasy (i Broadcast Week 1 e 2 non hanno il dorso nel Drive) */
@@ -1798,7 +1804,7 @@ const INGLESE = {
   "Seonghwa e Hongjoong con The Silent Soul: ring, sunglasses, cheek poke, hug, candy e le unit.": "Seonghwa and Hongjoong with The Silent Soul: ring, sunglasses, cheek poke, hug, candy and the units.",
   "Trading card dei set 1, 2 e unit, e le card dei set benefit: Sticon, Stamp Event, Merch Event.": "Trading cards from sets 1, 2 and unit, plus the benefit set cards: Sticon, Stamp Event, Merch Event.",
   "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup e i pop-up Makestar di US e Mexico.": "Broadcast, Makestar, Toktoq, Apple Music, Hellolive, Jumpup and the Makestar pop-ups in the US and Mexico.",
-  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
+  "Le unit del pop-up di 8Room.": "The units from the 8Room pop-up.", "Gli avanzi del set Drip dei broadcast.": "Leftovers from the Drip broadcast set.", "Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.": "Makestar 3.0 leftovers: Tie set, Glasses set and the Dumpling and Regular units.", "Una card per membro, angoli tondi.": "One card per member, rounded corners.",
   "Romantic, Toast, Sorbet, Red String, Love Shot e le card dei broadcast Bow e Flower.": "Romantic, Toast, Sorbet, Red String, Love Shot and the Bow and Flower broadcast cards.",
   "Il set di Seonghwa Not Okay.": "The Seonghwa Not Okay set.", "Membri e unit della versione Bow di Minirecord.": "Members and units of the Minirecord Bow version.",
   "Pink Cat Set e Shoulder to Shoulder Units.": "Pink Cat Set and Shoulder to Shoulder Units.",
