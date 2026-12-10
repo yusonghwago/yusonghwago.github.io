@@ -975,7 +975,8 @@ const nomiNelTesto = t => String(t ?? '').replace(SIGLE, x => NOME_INTERO[x]).re
 
 const PREZZO_CARD = 1;          // dal foglio: 1 € a card (anche le unit)
 const PREZZO_ULTIMI = 0.6;
-const prezzoCard = s => s && s.stato === 'ultimi' ? PREZZO_ULTIMI : PREZZO_CARD;
+
+const prezzoCard = s => s && s.prezzo != null ? s.prezzo : s && s.stato === 'ultimi' ? PREZZO_ULTIMI : PREZZO_CARD;
 const PREZZO_BUSTINA = 2.5;
 const CARD_BUSTINA = 5;
 
@@ -1081,7 +1082,7 @@ const SERIE = [
    frase:'Il set Drip dei broadcast, una card per membro.',
    gruppi:[{nome:'', varianti:v8('breve', [12,11,15,8,16,11,13,9])}]},
 
-  {id:'makestar-3-ultimi', nome:'MAKESTAR 3.0', tema:'star', stato:'ultimi',
+  {id:'makestar-3-ultimi', nome:'MAKESTAR 3.0', tema:'star', stato:'ultimi', prezzo:PREZZO_CARD,
    frase:'Gli avanzi di Makestar 3.0: Tie set, Glasses set e le unit Dumpling e Regular.',
    gruppi:[{nome:'TIE SET', varianti:pezzi({'Hongjoong':2, 'Seonghwa':2, 'Yunho':1, 'Yeosang':3, 'San':3, 'Mingi':2, 'Wooyoung':2, 'Jongho':2})},
            {nome:'GLASSES SET', varianti:pezzi({'Hongjoong':3, 'Seonghwa':2, 'Yunho':2, 'Yeosang':3, 'San':2, 'Mingi':3, 'Wooyoung':4, 'Jongho':2})},
@@ -1962,12 +1963,13 @@ Object.assign(INGLESE, {
   "Come funziona un pre-order": "How a pre-order works", "Collezioni": "Collections", "Scegli da dove partire.": "Pick where to start.",
   "Nessuno aperto adesso": "None open right now", "1 serie in arrivo": "1 series coming", "{n} serie in arrivo": "{n} series coming",
   "1 serie aperta": "1 open series", "{n} serie aperte": "{n} open series", "Niente in arrivo adesso": "Nothing coming right now",
-  "{n} serie · {n} € l'una": "{n} series · {n} € each", "Da {n} € a card": "From {n} € per card", "Bustina a sorpresa": "Surprise pack",
+  "{n} serie · {n} € l'una": "{n} series · {n} € each", "{n} serie · da {n} € l'una": "{n} series · from {n} € each", "Da {n} € a card": "From {n} € per card", "Bustina a sorpresa": "Surprise pack",
   "{n} card a caso · {n} €": "{n} random cards · {n} €", "Lascia la tua": "Leave yours", "1 recensione": "1 review", "{n} recensioni": "{n} reviews",
   "Le serie in cui puoi fare il claim adesso. Si prenota finché il conto alla rovescia non arriva a zero, poi si stampa.": "The series you can claim right now. Claims stay open until the countdown hits zero, then the cards go to print.",
   "Nessun pre-order aperto adesso": "No pre-orders open right now",
   "Il prossimo si apre qui e su Instagram. Intanto guarda cosa arriva presto o prendi gli ultimi pezzi.": "The next one opens here and on Instagram. Meanwhile, see what's coming soon or grab the leftovers.",
   "Pre-order chiusi: le card sono ordinate o in stampa e arrivano presto. Chi ha fatto il claim segue ogni passo in «I miei claim».": "Closed pre-orders: the cards are ordered or printing and arrive soon. If you made a claim, follow every step in «My claims».",
+  "Quando un pre-order chiude stampo qualche card in più. Queste sono le ultime: sono già qui, partono subito e quando finiscono non tornano. Da {n} € l'una.": "When a pre-order closes I print a few extra cards. These are the last ones: they're already here, they ship right away and once they're gone they don't come back. From {n} € each.",
   "Quando un pre-order chiude stampo qualche card in più. Queste sono le ultime: sono già qui, partono subito e quando finiscono non tornano. {n} € l'una.": "When a pre-order closes I print a few extra cards. These are the last ones: they're already here, they ship right away and once they're gone they don't come back. {n} € each.",
   "Gli ultimi pezzi sono finiti": "The leftovers are sold out", "Tornano quando chiude il prossimo pre-order.": "They come back when the next pre-order closes.",
   "Quando chiude un pre-order, la serie arriva qui finché le card non partono.": "When a pre-order closes, the series shows up here until the cards ship.",
@@ -2434,7 +2436,7 @@ function home(){
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
     <div class="riquadri">
       ${attivi.length ? riqPreordini + riqPresto : riqPresto + riqPreordini}
-      ${riquadro('#ultimi-pezzi', 'Ultimi pezzi', `${quante(ultimi.length, '1 serie', 'serie')} · ${eur(PREZZO_ULTIMI)} l'una`, copertine(ultimi))}
+      ${riquadro('#ultimi-pezzi', 'Ultimi pezzi', `${quante(ultimi.length, '1 serie', 'serie')} · da ${eur(PREZZO_ULTIMI)} l'una`, copertine(ultimi))}
       ${riquadro('#holder', 'Photocard holder', testoRiquadroHolder(), [Carte.retro(), Carte.retro()], fotoHolder())}
       ${riquadro('#personalizzate', 'Card personalizzate', `Da ${eur(PREZZO_CUSTOM)} a card`, [Carte.retro(), copertina(serie('hello82-guilty'), 2)])}
       ${riquadro('#ultimi-pezzi', 'Bustina a sorpresa', `${CARD_BUSTINA} card a caso · ${eur(PREZZO_BUSTINA)}`, [], bustinaRiquadro)}
@@ -2535,7 +2537,7 @@ function vistaComingSoon(){
 }
 function vistaUltimi(){
   const l = ultimiPezzi();
-  const html = `<div class="wrap">${testaCollezione('Pronte da spedire', 'Ultimi pezzi', `Quando un pre-order chiude stampo qualche card in più. Queste sono le ultime: sono già qui, partono subito e quando finiscono non tornano. ${eur(PREZZO_ULTIMI)} l'una.`, 'ultimi-pezzi')}
+  const html = `<div class="wrap">${testaCollezione('Pronte da spedire', 'Ultimi pezzi', `Quando un pre-order chiude stampo qualche card in più. Queste sono le ultime: sono già qui, partono subito e quando finiscono non tornano. Da ${eur(PREZZO_ULTIMI)} l'una.`, 'ultimi-pezzi')}
     ${l.length ? `<div class="griglia griglia-collezione">${l.map(tessera).join('')}</div>` : `<div class="vuoto-collezione"><h2>Gli ultimi pezzi sono finiti</h2><p class="muted">Tornano quando chiude il prossimo pre-order.</p></div>`}</div>
   <section class="sezione fascia" id="sez-bustina"><div class="wrap">
     <div class="bustina-layout">
