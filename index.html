@@ -1017,6 +1017,8 @@ const prezzoSet = n => n * PREZZO_CARD;
 
 const CHIUSURA_HELLO82 = '2026-11-30T11:12:00+01:00';
 
+const CHIUSURA_DIC16 = '2026-12-16T23:59:00+01:00';
+
 const MOSTRA_RISTAMPE = false;
 
 const ERE = {GH6:'GOLDEN HOUR PART 6', GH5:'GOLDEN HOUR PART 5', GH4:'GOLDEN HOUR PART 4'};
@@ -1031,17 +1033,21 @@ const lista = (nomi, numeri=[]) => nomi.map((n, i) => [n, numeri[i] ?? 0]);
 const pezzi = o => Object.entries(o);
 
 const SERIE = [
-  
-  {id:'hello82-woof', nome:'HELLO82 WOOF VER.', era:'GH6', tema:'sorbet', stato:'presto', nuova:true, negozio:'Hello82',
+
+  {id:'hello82-woof', nome:'HELLO82 WOOF VER.', era:'GH6', tema:'sorbet', stato:'aperto', fase:0, nuova:true, negozio:'Hello82',
+   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'La versione Woof di Hello82, una card per membro.',
    gruppi:[{nome:'', varianti:v8('breve')}]},
-  {id:'hello82-head-spin', nome:'HELLO82 HEAD SPIN UNIT', era:'GH6', tema:'star', stato:'presto', negozio:'Hello82',
+  {id:'hello82-head-spin', nome:'HELLO82 HEAD SPIN UNIT', era:'GH6', tema:'star', stato:'aperto', fase:0, negozio:'Hello82',
+   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro unit Head Spin di Hello82.',
    gruppi:[{nome:'', varianti:lista(['HJ+JH','YS+YH','SN+SH','MG+WY'])}]},
-  {id:'makestar-angel-devil', nome:'MAKESTAR LUCKY DRAW · ANGEL DEVIL UNIT', era:'GH6', tema:'pink', stato:'presto', negozio:'Makestar',
+  {id:'makestar-angel-devil', nome:'MAKESTAR LUCKY DRAW · ANGEL DEVIL UNIT', era:'GH6', tema:'pink', stato:'aperto', fase:0, negozio:'Makestar',
+   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro unit Angel Devil del lucky draw di Makestar.',
    gruppi:[{nome:'', varianti:lista(['WY+SN','HJ+JH','MG+YH','YS+SH'])}]},
-  {id:'makestar-cross', nome:'MAKESTAR CROSS UNITS', era:'GH4', tema:'wind', stato:'presto', negozio:'Makestar',
+  {id:'makestar-cross', nome:'MAKESTAR CROSS UNITS', era:'GH4', tema:'wind', stato:'aperto', fase:0, negozio:'Makestar',
+   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro Cross Units di Makestar.',
    gruppi:[{nome:'', varianti:lista(['MG+YH','YS+JH','SH+SN','HJ+WY'])}]},
   
@@ -1352,7 +1358,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 11:36", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "12/12/2026 12:24", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2096,6 +2102,21 @@ INGLESE_REGOLE.unshift(
 /* testi già in inglese o fatti solo di nomi (membri, unit, negozi, paesi): restano come sono */
 const GIA_INGLESE = /^(?:[\s·:,+–\-.()←]|@[\w.]+|Hongjoong|Seonghwa|Yunho|Yeosang|San|Mingi|Wooyoung|Jongho|units?|Units?|UNITS?|Ring|Sunglasses|Cheek|poke|to|Hug|Candy|Nerd|cheek|hold|peace|sign|Cool|Twin|shades|glasses|Makestar|Hello82|Broadcast|Soundwave|Instagram|lucky|draw|pack|Home|Account|Coming|soon|Pre-order|YUSONGHWA|home|Austria|Romania|Slovenia|Estonia|Africa|Asia|Oceania|Card|card|\d+)+$/;
 
+Object.assign(INGLESE, {
+  "Pre-order appena aperto": "Pre-order just opened",
+  "Pre-order aperto. La data di chiusura arriva a breve.": "Pre-order open. The closing date is coming soon.",
+  "La data di chiusura arriva a breve. Se alla chiusura non si arriva a {n} card, il rimborso è completo.": "The closing date is coming soon. If we don't reach {n} cards by the close, you get a full refund.",
+  "Data in arrivo": "Date coming soon",
+});
+/* 12/12/2026 12:16: aperte tutte e 4 le coming soon con chiusura il 16/12; le altre aperte in fila nell'apertura della home,
+   testo della chiusura all'impersonale */
+Object.assign(INGLESE, {
+  "Pre-order aperti anche": "Also open for pre-order",
+});
+INGLESE_REGOLE.push(
+  [/^Chiude (.+)\. Se alla chiusura non si arriva a (\d+) card, il rimborso è completo\.$/, m => `Closes ${m[1]}. If we don't reach ${m[2]} cards by the close, you get a full refund.`],
+);
+
 const Lingua = (() => {
   let L = 'en';
   try { L = localStorage.getItem('rk-lingua') || 'en'; } catch(e) {}
@@ -2381,7 +2402,8 @@ function faseSerie(s){ if(st.fasi[s.id] != null) return st.fasi[s.id]; if(s.fase
 function faseRiga(o, id){ const m = (o.remoto ? rem.gest : st.gest)['sito|' + o.codice + '|' + id]; if(m && m.f != null) return m.f; return (o.fasi && o.fasi[id] != null) ? o.fasi[id] : faseSerie(serie(id)); }
 function mancano(iso){ const ms = new Date(iso) - Date.now(); if(ms <= 0) return null;
   return {g:Math.floor(ms/864e5), h:Math.floor(ms%864e5/36e5), m:Math.floor(ms%36e5/6e4), s:Math.floor(ms%6e4/1e3)}; }
-const aperta = s => s.stato === 'aperto' && faseSerie(s) === 0 && !!mancano(s.chiude);
+
+const aperta = s => s.stato === 'aperto' && faseSerie(s) === 0 && (!s.chiude || !!mancano(s.chiude));
 const dataBreve = iso => new Date(iso).toLocaleDateString(Lingua.locale(), {day:'numeric', month:'short'});
 const dataLunga = iso => new Date(iso).toLocaleDateString(Lingua.locale(), {weekday:'long', day:'numeric', month:'long'}) + (Lingua.en() ? ' at ' : ' alle ') + new Date(iso).toLocaleTimeString(Lingua.locale(), {hour:'2-digit', minute:'2-digit'});
 
@@ -2390,6 +2412,7 @@ function chip(s){
   if(s.stato === 'chiuso') return `<span class="chip chip-chiuso">Chiusa</span>`;
   if(s.stato === 'presto') return `<span class="chip chip-presto">Coming soon</span>`;
   if(!aperta(s)) return `<span class="chip chip-chiuso">${FASI[Math.max(1, faseSerie(s))].nome}</span>`;
+  if(!s.chiude) return `<span class="chip chip-aperto">Preordine aperto</span>`;
   const m = mancano(s.chiude);
   return m.g < 8 ? `<span class="chip chip-presto">Chiude il ${dataBreve(s.chiude)}</span>` : `<span class="chip chip-aperto">Preordine aperto</span>`;
 }
@@ -2399,7 +2422,7 @@ function barra(n, soglia, etichetta){
 }
 const barraSerie = s => barra(prenotate(s), s.soglia, `${prenotate(s)} card prenotate, la stampa parte da ${s.soglia}`);
 function barraTesto(s){
-  return `<div class="barra-testo"><span><strong class="num">${prenotate(s)}</strong> card da <strong class="num">${s.persone}</strong> persone</span><span>${prenotate(s) >= s.soglia ? '<strong>Stampa confermata</strong>' : 'La stampa parte da ' + s.soglia}</span></div>`;
+  return `<div class="barra-testo"><span>${prenotate(s) ? `<strong class="num">${prenotate(s)}</strong> card da <strong class="num">${s.persone}</strong> persone` : 'Pre-order appena aperto'}</span><span>${prenotate(s) >= s.soglia ? '<strong>Stampa confermata</strong>' : 'La stampa parte da ' + s.soglia}</span></div>`;
 }
 function celleConto(iso){
   const m = mancano(iso);
@@ -2531,7 +2554,7 @@ function home(){
     <div>
       ${h ? `<span class="nastro-adesivo">Nuovo pre-order</span>
       <h1 class="h1-lungo">${h.nome}</h1>${eraTag(h, true)}
-      <div class="conto-rovescia" id="conto" data-iso="${h.chiude}">${celleConto(h.chiude)}</div>
+      ${h.chiude ? `<div class="conto-rovescia" id="conto" data-iso="${h.chiude}">${celleConto(h.chiude)}</div>` : `<p class="sotto">Pre-order aperto. La data di chiusura arriva a breve.</p>`}
       ${barraSerie(h)}${barraTesto(h)}
       <div class="hero-azioni"><a class="btn btn-pieno" href="#p-${h.id}">Fai il tuo claim</a><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a></div>`
       : `<span class="nastro-adesivo">Photocard replica</span>
@@ -2542,6 +2565,7 @@ function home(){
     </div>
     <div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>
     ${h && presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
+    ${h && attivi.length > 1 ? `<div class="hero-presto-riga"><span class="small muted">Pre-order aperti anche</span>${mazzi(attivi.filter(x => x !== h), true)}</div>` : ''}
   </div></section>`}
   <section class="sezione" id="sez-collezioni"><div class="wrap">
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
@@ -2904,12 +2928,12 @@ function scheda(s){
   let corpo = '';
   if(preordine){
     corpo = `
-    <div class="blocco">${barraSerie(s)}${barraTesto(s)}<p class="small muted">Chiude ${dataLunga(s.chiude)}. Se alla chiusura non arriviamo a ${s.soglia} card ti rimborso tutto.</p></div>
+    <div class="blocco">${barraSerie(s)}${barraTesto(s)}<p class="small muted">${s.chiude ? `Chiude ${dataLunga(s.chiude)}. Se alla chiusura non si arriva a ${s.soglia} card, il rimborso è completo.` : `La data di chiusura arriva a breve. Se alla chiusura non si arriva a ${s.soglia} card, il rimborso è completo.`}</p></div>
     ${gruppiHtml}
     <p class="small muted">Card sottili, come quelle degli album, lucide, angoli tondi.</p>
     <div class="totale-scheda"><div><span class="small muted">Totale card</span><br><strong id="tot-scheda" class="num">${eur(0)}</strong></div><button class="btn btn-pieno" id="btn-aggiungi" data-az="aggiungi" disabled>Aggiungi al carrello</button></div>
     <div class="blocco" style="margin-top:22px"><h2>Quando arriva</h2><div class="calendario">
-      <div><b>${dataBreve(s.chiude)}</b>chiude il preordine</div><div><b>Subito dopo</b>le card vengono ordinate</div><div><b>${s.arrivo}</b>arrivano dalla stampa</div><div><b>Appena smistate</b>partono verso di te</div></div></div>`;
+      <div><b>${s.chiude ? dataBreve(s.chiude) : 'Data in arrivo'}</b>chiude il preordine</div><div><b>Subito dopo</b>le card vengono ordinate</div><div><b>${s.arrivo}</b>arrivano dalla stampa</div><div><b>Appena smistate</b>partono verso di te</div></div></div>`;
   } else if(ultimi){
     corpo = `
     <div class="blocco"><p>Card avanzate dal preordine, già qui. Partono subito, oppure insieme ai tuoi claim se scegli la spedizione unica.</p></div>
