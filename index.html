@@ -1041,6 +1041,11 @@ const SERIE = [
    chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'La versione Woof di Hello82, una card per membro.',
    gruppi:[{nome:'', varianti:v8('breve')}]},
+  
+  {id:'hello82-boyfriend', nome:'HELLO82 BOYFRIEND VER.', era:'GH6', tema:'pink', stato:'aperto', fase:0, negozio:'Hello82',
+   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   frase:'La versione Boyfriend di Hello82, una card per membro.',
+   gruppi:[{nome:'', varianti:v8('breve')}]},
   {id:'hello82-head-spin', nome:'HELLO82 HEAD SPIN UNIT', era:'GH6', tema:'star', stato:'aperto', fase:0, negozio:'Hello82',
    chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro unit Head Spin di Hello82.',
@@ -1230,6 +1235,7 @@ const FOTO = {
     .map(([k, f]) => ['makestar-us|PINK CAT SET ' + k, `foto/gh3-ultimi/${f}.jpg`])),
   
   ...FOTO_OTTO('hello82-woof'),
+  ...FOTO_OTTO('hello82-boyfriend'),
   ...FOTO_ELENCO('hello82-head-spin', [['HJ+JH', 'HJJH'], ['YS+YH', 'YSYH'], ['SN+SH', 'SNSH'], ['MG+WY', 'MGWY']]),
   ...FOTO_ELENCO('makestar-angel-devil', [['WY+SN', 'WYSN'], ['HJ+JH', 'HJJH'], ['MG+YH', 'MGYH'], ['YS+SH', 'YSSH']]),
   ...FOTO_ELENCO('makestar-cross', [['MG+YH', 'MGYH'], ['YS+JH', 'YSJH'], ['SH+SN', 'SHSN'], ['HJ+WY', 'HJWY']]),
@@ -1258,6 +1264,7 @@ const DORSI = {
   'aniteez-ultimi': 'foto/aniteez-ultimi/dorso.jpg',   // 29/11/2026, un dorso per tutti i set
   /* 1/12/2026, coming soon */
   'hello82-woof': 'foto/hello82-woof/dorso.jpg', 'hello82-head-spin': 'foto/hello82-head-spin/dorso.jpg',
+  'hello82-boyfriend': 'foto/hello82-boyfriend/dorso.jpg',   // 12/12/2026
   'makestar-angel-devil': 'foto/makestar-angel-devil/dorso.jpg', 'makestar-cross': 'foto/makestar-cross/dorso.jpg',
 };
 
@@ -1361,7 +1368,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 13:13", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "12/12/2026 14:04", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2047,6 +2054,7 @@ Object.assign(INGLESE, {
   "Serie annunciata nelle storie: il pre-order non è ancora aperto. Quando apre, qui trovi il conto alla rovescia e scegli le card.": "Series announced in the stories: the pre-order isn't open yet. When it opens, you'll find the countdown here and can pick your cards.",
   "Segui": "Follow", "su Instagram per sapere quando apre.": "on Instagram to know when it opens.",
   "La versione Woof di Hello82, una card per membro.": "The Woof version of Hello82, one card per member.",
+  "La versione Boyfriend di Hello82, una card per membro.": "The Boyfriend version of Hello82, one card per member.",
   "Le quattro unit Head Spin di Hello82.": "Hello82's four Head Spin units.",
   "Le quattro unit Angel Devil del lucky draw di Makestar.": "The four Angel Devil units from the Makestar lucky draw.",
   "Le quattro Cross Units di Makestar.": "Makestar's four Cross Units.",
