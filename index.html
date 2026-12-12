@@ -821,6 +821,8 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
   .hero-mazzi-riga .mazzo{flex-basis:132px}
 }
 @media (max-width:480px){.mazzo-nome{font-size:.8rem}}
+/* 12/12/2026: photocard holder in pre-order nella riga dei mazzi: la sua foto al posto del ventaglio */
+.mazzo-holder img{position:absolute;left:50%;top:8%;height:84%;width:auto;max-width:none;aspect-ratio:4/5;transform:translateX(-50%);object-fit:cover;border-radius:10px;box-shadow:0 8px 16px var(--shade)}
 
 .video-lista{display:grid;gap:18px;padding-block:8px 72px}
 .video-scheda{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
@@ -997,6 +999,7 @@ const REEL_HOME = {file:'video/reel-2026-12-07.mp4', titolo:'Unbox with me',
   testo:'L\'unboxing dei set appena arrivati: Makestar 3.0 e Broadcast, card per card.',
   ig:'https://www.instagram.com/yusonghwago/'};
 
+const CHIUSURA_HOLDER_GEN30 = '2027-01-30T23:59:00+01:00';
 const HOLDER = [
   {id:'my-forever-crush', nome:'My forever crush', prezzo:4, stock:1, vinted:true, link_vinted:'https://www.vinted.it/items/11140057271-photocard-holder',
     foto:['foto/holder/my-forever-crush-1.jpg', 'foto/holder/my-forever-crush-2.jpg', 'foto/holder/my-forever-crush-3.jpg'],
@@ -1007,7 +1010,7 @@ const HOLDER = [
   {id:'thank-you-to-my-bae', nome:'ATEEZ · Thank you to my bae', prezzo:4, stock:1, vinted:true, link_vinted:'https://www.vinted.it/items/11140026343-photocard-holder',
     foto:['foto/holder/thank-you-to-my-bae-1.jpg', 'foto/holder/thank-you-to-my-bae-2.jpg', 'foto/holder/thank-you-to-my-bae-3.jpg'],
     testo:'Lilla con le stelle.'},
-  {id:'zero-to-all-europe', nome:'ZERO TO ALL · 2027 World Tour Europe', prezzo:7, presto:true, home:true,
+  {id:'zero-to-all-europe', nome:'ZERO TO ALL · 2027 World Tour Europe', prezzo:7, preorder:true, chiude:CHIUSURA_HOLDER_GEN30, home:true,
     foto:['foto/holder/zero-to-all-europe-1.jpg'], testo:'105 × 75 mm, con 1 photocard random.'},
 ];
 const REGALO_OGNI = 20;
@@ -1358,7 +1361,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 12:24", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "12/12/2026 13:13", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2116,6 +2119,21 @@ Object.assign(INGLESE, {
 INGLESE_REGOLE.push(
   [/^Chiude (.+)\. Se alla chiusura non si arriva a (\d+) card, il rimborso è completo\.$/, m => `Closes ${m[1]}. If we don't reach ${m[2]} cards by the close, you get a full refund.`],
 );
+/* 12/12/2026 12:45: photocard holder ZERO TO ALL in pre-order fino al 30/1 (pagina holder, Pre-order attivi, home, carrello, tracciamento) */
+Object.assign(INGLESE, {
+  "Pre-order chiuso": "Pre-order closed",
+  "Si prenotano fino alla chiusura e partono quando arrivano, nel pacco con le tue card.": "Pre-order them until the close: they ship when they arrive, in the parcel with your cards.",
+  "In pre-order anche il photocard holder: si prenota fino alla chiusura e parte nel pacco con le tue card.": "The photocard holder is on pre-order too: order it until the close and it ships in the parcel with your cards.",
+  "+ photocard holder": "+ photocard holder",
+  "Pre-order photocard holder": "Pre-order photocard holder",
+  "Pre-order, partono con il pacco quando arrivano": "Pre-order, they ship with the parcel when they arrive",
+  "In pre-order": "On pre-order",
+  "Pre-order · {n} €": "Pre-order · {n} €",
+});
+
+INGLESE_REGOLE.unshift(
+  [/^(.+)\. Partono nel pacco con le card quando arrivano\.$/, m => `${m[1]}. They ship in the parcel with the cards when they arrive.`],
+);
 
 const Lingua = (() => {
   let L = 'en';
@@ -2253,6 +2271,7 @@ function ordineRemoto(x){
     if(y.serie) y.gruppo = y.gruppo || '';
     if(r.set){ y.set = true; y.n = Math.max(1, Math.min(99, Math.round(+r.n) || 1)); }
     if(r.custom) y.custom = true;
+    if(r.pre) y.pre = true;   // photocard holder in pre-order (12/12)
     if(r.card != null) y.card = Math.max(0, Math.min(99, Math.round(+r.card) || 0));
     if(!y.serie && !y.nome) y.nome = [y.gruppo, y.v].filter(Boolean).join(' · ') || 'Card';   // serie che non è più nel catalogo
     return y; })
@@ -2458,7 +2477,10 @@ function mazzo(s){
   const tutte = carteFoto(s), vv = aDistanza(tutte);
   return `<a class="mazzo" href="#p-${s.id}">${ventaglioCarte(vv.map(x => img(s, x.v, x.g)), tutte.length - vv.length)}<span class="mazzo-nome">${s.nome}</span>${eraTag(s)}</a>`;
 }
-const mazzi = (l, riga) => `<div class="hero-mazzi${riga ? ' hero-mazzi-riga' : ''}" style="--col:${l.length <= 3 ? l.length : l.length === 4 ? 2 : l.length <= 6 ? 3 : 4};--col-tel:${l.length === 1 ? 1 : l.length <= 4 ? 2 : 3}">${l.map(mazzo).join('')}</div>`;
+/* 12/12/2026: il photocard holder in pre-order entra nella stessa riga come un mazzo con la sua foto, e porta alla pagina dei holder */
+const mazzoHolder = p => `<a class="mazzo" href="#holder"><div class="ventaglio-ultimi mazzo-holder"><img src="${p.foto[0]}" alt="" loading="lazy" draggable="false"></div><span class="mazzo-nome" translate="no">${esc(p.nome)}</span><span class="small muted">Photocard holder</span></a>`;
+const mazzi = (l, riga, hold = []) => { const n = l.length + hold.length;
+  return `<div class="hero-mazzi${riga ? ' hero-mazzi-riga' : ''}" style="--col:${n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4};--col-tel:${n === 1 ? 1 : n <= 4 ? 2 : 3}">${l.map(mazzo).join('')}${hold.map(mazzoHolder).join('')}</div>`; };
 function tessera(s, i){
   const vv = varianti(s), x = vv[(i * 3 + 1) % vv.length], ultimi = s.stato === 'ultimi';
   return `<a class="tessera" href="#p-${s.id}">
@@ -2499,7 +2521,7 @@ const comingSoon = () => SERIE.filter(s => visibile(s) && s.stato === 'presto');
 const chiusiInArrivo = () => SERIE.filter(s => visibile(s) && s.stato === 'aperto' && !aperta(s));
 const ultimiPezzi = () => SERIE.filter(s => s.stato === 'ultimi' && rimastiTot(s) > 0);
 const CATEGORIE = [
-  {id:'preordini', nome:'Pre-order attivi', lista:preordiniAttivi},
+  {id:'preordini', nome:'Pre-order attivi', lista:() => [...preordiniAttivi(), ...holderPreAperti()]},
   {id:'coming-soon', nome:'Coming soon', lista:() => [...comingSoon(), ...holderPresto()]},
   {id:'ultimi-pezzi', nome:'Ultimi pezzi', lista:ultimiPezzi},
   {id:'holder', nome:'Photocard holder', lista: HOLDER.length ? () => HOLDER : null},
@@ -2536,7 +2558,11 @@ function home(){
   const sottoPresto = hTop ? `<span translate="no">${esc(hTop.nome)} photocard holder</span>${presto.length ? `<br>${presto.length === 1 ? '+ 1 serie di card' : '+ ' + presto.length + ' serie di card'}` : ''}`
     : presto.length ? quante(presto.length, '1 serie annunciata', 'serie annunciate') : 'Niente di annunciato adesso';
   const bustinaRiquadro = `<div class="riquadro-carte riquadro-bustina" aria-hidden="true"><div class="bu-mini"><div class="bu-pacco"><div class="bu-corpo"><b>lucky<br>pack</b><small>${CARD_BUSTINA} card a sorpresa</small></div><div class="bu-strappo"></div></div></div></div>`;
-  const riqPreordini = riquadro('#preordini', 'Pre-order attivi', attivi.length ? quante(attivi.length, '1 serie aperta', 'serie aperte') : 'Nessuno aperto adesso', attivi.length ? copertine(attivi) : [Carte.retro(), Carte.retro()]);
+  
+  const hA = holderPreAperti().filter(p => p.foto && p.foto.length), cA = attivi.length ? copertine(attivi) : [];
+  const disegnoPre = hA.length ? `<div class="riquadro-carte riquadro-presto" aria-hidden="true">${cA[0] ? pc(cA[0]) : ''}<img class="rp-holder" src="${hA[0].foto[0]}" alt="" loading="lazy">${cA[1] ? pc(cA[1]) : ''}</div>` : '';
+  const sottoPre = attivi.length ? quante(attivi.length, '1 serie aperta', 'serie aperte') + (hA.length ? '<br>+ photocard holder' : '') : hA.length ? 'Photocard holder' : 'Nessuno aperto adesso';
+  const riqPreordini = riquadro('#preordini', 'Pre-order attivi', sottoPre, attivi.length ? cA : [Carte.retro(), Carte.retro()], disegnoPre);
   const riqPresto = riquadro('#coming-soon', 'Coming soon', sottoPresto, presto.length ? cP : [Carte.retro(), Carte.retro()], disegnoPresto);
   const html = `
   ${sp ? `<section class="hero hero-scorre">
@@ -2565,12 +2591,12 @@ function home(){
     </div>
     <div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>
     ${h && presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
-    ${h && attivi.length > 1 ? `<div class="hero-presto-riga"><span class="small muted">Pre-order aperti anche</span>${mazzi(attivi.filter(x => x !== h), true)}</div>` : ''}
+    ${h && (attivi.length > 1 || hA.length) ? `<div class="hero-presto-riga"><span class="small muted">Pre-order aperti anche</span>${mazzi(attivi.filter(x => x !== h), true, hA)}</div>` : ''}
   </div></section>`}
   <section class="sezione" id="sez-collezioni"><div class="wrap">
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
     <div class="riquadri">
-      ${attivi.length ? riqPreordini + riqPresto : riqPresto + riqPreordini}
+      ${attivi.length || hA.length ? riqPreordini + riqPresto : riqPresto + riqPreordini}
       ${riquadro('#ultimi-pezzi', 'Ultimi pezzi', `${quante(ultimi.length, '1 serie', 'serie')} · da ${eur(PREZZO_ULTIMI)} l'una`, copertine(ultimi))}
       ${riquadro('#holder', 'Photocard holder', testoRiquadroHolder(), [Carte.retro(), Carte.retro()], fotoHolder())}
       ${riquadro('#personalizzate', 'Card personalizzate', `Da ${eur(PREZZO_CUSTOM)} a card`, [Carte.retro(), copertina(serie('hello82-guilty'), 2)])}
@@ -2648,9 +2674,12 @@ function casuale(){ const pool = SERIE.filter(s => s.stato !== 'aperto' && s.sta
 /* le pagine delle collezioni */
 const testaCollezione = (nastro, titolo, testo, id) => `<div class="pagina-testa"><span class="nastro-adesivo">${nastro}</span><h1>${titolo}</h1><p>${testo}</p></div>${pillole(id)}`;
 function vistaPreordini(){
-  const l = preordiniAttivi(), chiusi = chiusiInArrivo();
+  const l = preordiniAttivi(), chiusi = chiusiInArrivo(), hA = holderPreAperti();
   return [`<div class="wrap">${testaCollezione('Pre-order', 'Pre-order attivi', 'Le serie in cui puoi fare il claim adesso. Si prenota finché il conto alla rovescia non arriva a zero, poi si stampa.', 'preordini')}
-    ${l.length ? `<div class="griglia griglia-collezione">${l.map(tessera).join('')}</div>`
+    ${l.length ? `<div class="griglia griglia-collezione">${l.map(tessera).join('')}</div>` : ''}
+    ${hA.length ? `<div class="sezione-testa"${l.length ? ' style="margin-top:40px"' : ''}><h2>Photocard holder</h2><p>In pre-order anche il photocard holder: si prenota fino alla chiusura e parte nel pacco con le tue card.</p></div>
+      <div class="holder-griglia">${hA.map(schedaHolder).join('')}</div>` : ''}
+    ${l.length || hA.length ? ''
       : `<div class="vuoto-collezione"><div class="carte-ferme" style="height:auto">${[Carte.retro(), Carte.retro()].map(c => pc(c)).join('')}</div>
         <h2>Nessun pre-order aperto adesso</h2><p class="muted">Il prossimo si apre qui e su Instagram. Intanto guarda cosa arriva presto o prendi gli ultimi pezzi.</p>
         <div class="hero-azioni" style="justify-content:center"><a class="btn btn-pieno" href="#coming-soon">Coming soon</a><a class="btn btn-linea" href="#ultimi-pezzi">Ultimi pezzi</a></div></div>`}
@@ -2688,13 +2717,16 @@ function vistaUltimi(){
   return [html, () => { st.bustina = Anim.bustina($('#bustina'), casuale, !on(8)); }];
 }
 
+const holderPreAperto = p => !!p.preorder && !p.venduto && (!p.chiude || !!mancano(p.chiude));
 const holderInVendita = () => HOLDER.filter(p => !p.presto);
 const holderPresto = () => HOLDER.filter(p => p.presto);
-const holderStock = () => holderInVendita().filter(p => p.vinted);
-const holderCarrello = () => holderInVendita().filter(p => !p.vinted);
+const holderPreorder = () => holderInVendita().filter(p => p.preorder);
+const holderPreAperti = () => holderPreorder().filter(holderPreAperto);
+const holderStock = () => holderInVendita().filter(p => p.vinted && !p.preorder);
+const holderCarrello = () => holderInVendita().filter(p => !p.vinted && !p.preorder);
 function testoRiquadroHolder(){
-  const v = holderInVendita().length, p = holderPresto().length;
-  if(v) return quante(v, '1 modello', 'modelli') + (p ? ' · Coming soon' : '');
+  const v = holderInVendita().length, p = holderPresto().length, a = holderPreAperti().length;
+  if(v) return quante(v, '1 modello', 'modelli') + (a ? ' · Pre-order' : '') + (p ? ' · Coming soon' : '');
   return p ? 'Coming soon' : 'In arrivo';
 }
 function fotoHolder(){
@@ -2705,22 +2737,27 @@ function azioneHolder(p){
   const prezzo = p.prezzo != null ? `<b class="num">${eur(p.prezzo)}</b>` : '<span class="small muted">Prezzo in DM</span>';
   if(p.presto) return `${prezzo}<span class="small muted">Non ancora in vendita: apre a breve</span>`;
   if(p.venduto) return `${prezzo}<span class="small muted">Venduto</span>`;
+  if(p.preorder) return holderPreAperto(p) && p.prezzo != null ? `${prezzo}<button class="btn btn-pieno" data-az="holder-compra" data-id="${esc(p.id)}">Aggiungi al carrello</button>`
+    : `${prezzo}<span class="small muted">${holderPreAperto(p) ? 'Prezzo in DM' : 'Pre-order chiuso'}</span>`;
   if(p.vinted) return `${prezzo}<a class="btn btn-pieno" href="${esc(p.link_vinted || LINK_DM)}" target="_blank" rel="noopener">${p.link_vinted ? 'Compralo su Vinted' : 'Scrivici'}</a>`;
   return `${prezzo}<button class="btn btn-pieno" data-az="holder-compra" data-id="${esc(p.id)}">Aggiungi al carrello</button>`;
 }
-const nastroHolder = p => p.presto ? 'Coming soon' : p.venduto ? 'Venduto' : p.stock === 1 ? 'Pezzo unico' : '';
+const nastroHolder = p => p.presto ? 'Coming soon' : p.venduto ? 'Venduto' : p.preorder ? (holderPreAperto(p) ? 'Pre-order' : 'Pre-order chiuso') : p.stock === 1 ? 'Pezzo unico' : '';
 const schedaHolder = p => `<article class="holder-scheda${p.presto ? ' holder-presto' : ''}${p.venduto ? ' holder-venduto' : ''}">
     ${(p.foto || []).length ? `<div class="holder-foto${p.foto.length > 1 ? ' holder-foto-piu' : ''}">${p.foto.map((src, i) => `<img src="${src}" alt="${esc(p.nome)}${p.foto.length > 1 ? ' · foto ' + (i + 1) : ''}" loading="lazy">`).join('')}</div>` : ''}
     <div class="pila holder-testo">${nastroHolder(p) ? `<span class="nastro-adesivo">${nastroHolder(p)}</span>` : ''}<h3>${esc(p.nome)}</h3>${p.testo ? `<p class="small muted">${esc(p.testo)}</p>` : ''}
-      ${p.vinted && !p.presto && !p.venduto ? '<p class="small"><b>Spedizione solo con Vinted.</b></p>' : ''}
+      ${p.vinted && !p.presto && !p.venduto && !p.preorder ? '<p class="small"><b>Spedizione solo con Vinted.</b></p>' : ''}
+      ${p.preorder && p.chiude && holderPreAperto(p) ? `<p class="small"><b>Chiude il ${dataBreve(p.chiude)}</b></p>` : ''}
       <div class="tessera-riga">${azioneHolder(p)}</div></div>
   </article>`;
 function vistaHolder(){
-  const v = holderInVendita(), p = holderPresto(), s = holderStock(), c = holderCarrello();
+  const v = holderInVendita(), p = holderPresto(), s = holderStock(), c = holderCarrello(), a = holderPreorder();
   const html = `<div class="wrap">${testaCollezione('Accessori', 'Photocard holder', 'I porta photocard per tenere le tue card sempre con te.', 'holder')}
-    ${s.length ? `<div class="sezione-testa"><h2>In stock</h2><p>${s.every(p => p.link_vinted || p.venduto) ? 'Un pezzo per modello: quando è preso, non c\'è più. Si comprano e si spediscono solo con Vinted: il pulsante ti porta lì.' : 'Un pezzo per modello: quando è preso, non c\'è più. Si spediscono solo con Vinted: per prenderne uno scrivici su Instagram.'}</p></div>
+    ${a.length ? `<div class="sezione-testa"><h2>Pre-order</h2><p>Si prenotano fino alla chiusura e partono quando arrivano, nel pacco con le tue card.</p></div>
+      <div class="holder-griglia">${a.map(schedaHolder).join('')}</div>` : ''}
+    ${s.length ? `<div class="sezione-testa"${a.length ? ' style="margin-top:40px"' : ''}><h2>In stock</h2><p>${s.every(p => p.link_vinted || p.venduto) ? 'Un pezzo per modello: quando è preso, non c\'è più. Si comprano e si spediscono solo con Vinted: il pulsante ti porta lì.' : 'Un pezzo per modello: quando è preso, non c\'è più. Si spediscono solo con Vinted: per prenderne uno scrivici su Instagram.'}</p></div>
       <div class="holder-griglia">${s.map(schedaHolder).join('')}</div>` : ''}
-    ${c.length ? `<div class="sezione-testa"${s.length ? ' style="margin-top:40px"' : ''}><h2>Pronti da spedire</h2><p>Partono nel pacco insieme alle card, con una spedizione sola.</p></div>
+    ${c.length ? `<div class="sezione-testa"${s.length || a.length ? ' style="margin-top:40px"' : ''}><h2>Pronti da spedire</h2><p>Partono nel pacco insieme alle card, con una spedizione sola.</p></div>
       <div class="holder-griglia">${c.map(schedaHolder).join('')}</div>` : ''}
     ${v.length ? ''
       : !p.length ? `<div class="vuoto-collezione"><div class="carte-ferme" style="height:auto">${[Carte.retro(), Carte.retro()].map(c => pc(c)).join('')}</div>
@@ -2732,8 +2769,9 @@ function vistaHolder(){
   return [html];
 }
 function compraHolder(id){
-  const p = HOLDER.find(x => x.id === id && !x.presto && !x.vinted && !x.venduto && x.prezzo != null); if(!p) return;
-  metti([{serie:null, nome:`Photocard holder · ${p.nome}`, qta:1, unit:p.prezzo, card:0}]); aggiornaConta();
+  const p = HOLDER.find(x => x.id === id && !x.presto && !x.vinted && !x.venduto && x.prezzo != null && (!x.preorder || holderPreAperto(x))); if(!p) return;
+  metti([p.preorder ? {serie:null, pre:true, nome:`Pre-order photocard holder · ${p.nome}`, qta:1, unit:p.prezzo, card:0}
+    : {serie:null, nome:`Photocard holder · ${p.nome}`, qta:1, unit:p.prezzo, card:0}]); aggiornaConta();
   toast('Photocard holder nel carrello');
 }
 
@@ -3059,7 +3097,7 @@ function metti(righe){
 
 /* carrello */
 const nomeRiga = r => r.nome ? r.nome : r.set ? `Set completo${r.gruppo ? ' ' + r.gruppo : ''} · ${r.n} card` : `${r.gruppo ? r.gruppo + ' · ' : ''}${nomeCard(r.v)}`;
-const dettRiga = r => r.serie ? `${r.tipo}, angoli ${r.angoli} · ${eur(r.unit)}` : r.custom ? 'da ' + eur(r.unit) : eur(r.unit);
+const dettRiga = r => r.serie ? `${r.tipo}, angoli ${r.angoli} · ${eur(r.unit)}` : r.custom ? 'da ' + eur(r.unit) : r.pre ? 'Pre-order · ' + eur(r.unit) : eur(r.unit);
 const imgRiga = (s, r) => s ? img(s, r.set ? r.prima : r.v, r.gruppo) : Carte.retro();
 const totaleCarrello = () => st.carrello.reduce((a, r) => a + r.qta * r.unit, 0);
 const cardInRighe = righe => righe.reduce((a, r) => a + r.qta * (r.serie ? (r.set ? r.n : 1) : r.custom ? 1 : 0), 0);
@@ -3081,7 +3119,7 @@ function disegnaCarrello(){
   for(const k of g.keys()) tipi.add(!serie(k) ? 'a' : serie(k).stato === 'ultimi' ? 'u' : 'p');
   corpo.innerHTML = [...g.entries()].map(([k, righe]) => {
     const s = serie(k);
-    const etich = k === 'custom' ? `Da ${eur(PREZZO_CUSTOM)} l'una, prezzo da confermare` : !s ? 'Pronti, partono con il pacco' : s.stato === 'ultimi' ? 'Pronte da spedire' : 'Preordine · arriva a ' + s.arrivo;
+    const etich = k === 'custom' ? `Da ${eur(PREZZO_CUSTOM)} l'una, prezzo da confermare` : !s ? (righe.every(r => r.pre) ? 'Pre-order, partono con il pacco quando arrivano' : 'Pronti, partono con il pacco') : s.stato === 'ultimi' ? 'Pronte da spedire' : 'Preordine · arriva a ' + s.arrivo;
     return `<div class="gruppo-carrello"><h3><span>${s ? s.nome : nomeExtra(k)}</span><span>${etich}</span></h3>
       ${righe.map(r => `<div class="riga-carrello">${pc(imgRiga(s, r))}<div style="min-width:0"><b>${esc(nomeRiga(r))}</b><small>${dettRiga(r)}</small></div>
         <div class="passo"><button data-az="carr-passo" data-i="${r.i}" data-d="-1" aria-label="Togli uno">−</button><span class="num">${r.qta}</span><button data-az="carr-passo" data-i="${r.i}" data-d="1" aria-label="Aggiungi uno">+</button></div></div>`).join('')}</div>`;
@@ -3372,7 +3410,9 @@ function esitoTraccia(o){
   const blocchi = [...g.entries()].map(([k, righe]) => {
     if(k === 'custom') return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Card personalizzate</h3><span class="chip chip-presto">Da confermare</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Prezzo e tempi ti vengono confermati nei DM, poi si stampano e partono nel pacco con le altre card.</p></div>`;
     if(k === 'ordine') return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Ordine dal sito</h3><span class="chip chip-presto">${FASI[Math.min(7, ((o.remoto ? rem.gest : st.gest)[chiaveSito(o.codice, k)] || {}).f ?? 0)].nome}</span></div><p class="small muted">${righe.map(r => esc(nomeRiga(r))).join(', ')}</p></div>`;
-    if(!serie(k)) return `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Accessori</h3><span class="chip chip-aperto">Pronti</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Partono nel pacco con le card.</p></div>`;
+    if(!serie(k)) return righe.some(r => r.pre)
+      ? `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Accessori</h3><span class="chip chip-presto">In pre-order</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Partono nel pacco con le card quando arrivano.</p></div>`
+      : `<div class="spedizione-gruppo"><div class="tessera-riga"><h3>Accessori</h3><span class="chip chip-aperto">Pronti</span></div><p class="small muted">${righe.map(nomeRiga).join(', ')}. Partono nel pacco con le card.</p></div>`;
     const s = serie(k), f = faseRiga(o, k);
     const codSped = o.demo ? 'RR 1234 5678 9IT' : ((o.remoto ? rem.gest : st.gest)[chiaveSito(o.codice, k)] || {}).code;
     const extra = f >= 6 && codSped ? `<p class="small" style="margin-top:6px">Codice di spedizione: <span class="mono">${esc(codSped)}</span>${o.demo ? ' (esempio)' : ''}</p>` : '';
