@@ -935,9 +935,10 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 .sez-set-fondo .btn{min-height:44px}
 /* un set nella fila: riquadro chiaro, nome in alto che resta fermo mentre le card passano (sticky dentro la fila che scorre) */
 .fila-set{display:flex;flex-direction:column;gap:10px;flex:none;padding:12px 12px 14px;border-radius:18px;background:color-mix(in srgb,var(--lilac-soft) 70%,var(--paper-2));border:1px solid var(--line)}
-.fila-set-testa{position:sticky;left:8vw;align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;padding:2px 4px;text-decoration:none;color:inherit}
+/* la testa è larga quanto il suo testo (griglia, non flex che va a capo): così ha strada per restare ferma e il riquadro non diventa più largo delle sue card */
+.fila-set-testa{position:sticky;left:8vw;align-self:flex-start;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:4px 8px;width:max-content;max-width:100%;padding:2px 4px;text-decoration:none;color:inherit}
 .fila-set-testa b{font-size:.92rem;line-height:1.2;color:var(--berry)}
-.fila-set-testa small{flex-basis:100%;font-size:.78rem;color:var(--ink-soft)}
+.fila-set-testa small{grid-column:1/-1;font-size:.78rem;color:var(--ink-soft)}
 .fila-set-carte{display:flex;gap:10px}
 .an-fila .fila-set .pc,.fila-ferma-set .fila-set .pc{width:104px}
 .fila-ferma-set{align-items:flex-start}
