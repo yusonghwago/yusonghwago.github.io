@@ -691,6 +691,13 @@ a,button,label,summary,[data-az]{-webkit-tap-highlight-color:transparent;touch-a
 .pacchi-azioni{display:flex;gap:6px;flex-wrap:wrap}
 .btn-mini{padding:8px 14px;font-size:.85rem;min-height:40px}
 
+.vista-gest{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vista-gest .small{margin-right:4px}
+.set-cifre{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.set-cifre b{font-size:1.15rem}
+.set-gest .tabella-box{background:var(--paper)}
+.set-gest td:first-child{white-space:normal;min-width:120px}
+
 .riquadri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.riquadri{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .riquadro{display:flex;flex-direction:column;border-radius:20px;background:var(--paper-2);border:1px solid var(--line);text-decoration:none;color:inherit;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
@@ -1368,7 +1375,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 14:04", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "12/12/2026 16:00", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2262,6 +2269,7 @@ const st = {
   recensioni: leggi('rk-recensioni', []),
   tolti: leggi('rk-tolti', {}),
   gf: {u:'', t:'', f:''}, gMostra: 15, gElimina: null,
+  gVista: 'set', gAperti: new Set(),
 };
 /* carrelli salvati prima del 27/11 20:30: gli ultimi pezzi avevano il prezzo vecchio */
 st.carrello.forEach(r => { const s = r.serie && !r.set && serie(r.serie); if(s && s.stato === 'ultimi') r.unit = prezzoCard(s); });
@@ -3166,7 +3174,7 @@ function cassa(){
       <fieldset><legend>Dove spediamo</legend>
         <div class="campo"><label for="c-nome">Nome e cognome</label><input id="c-nome" autocomplete="name"><span class="errore" id="e-nome"></span></div>
         <div class="campo"><label for="c-via">Indirizzo</label><input id="c-via" autocomplete="street-address"><span class="errore" id="e-via"></span></div>
-        <div class="campi-2"><div class="campo"><label for="c-cap">CAP</label><input id="c-cap" autocomplete="postal-code" inputmode="numeric"><span class="errore" id="e-cap"></span></div>
+        <div class="campi-2"><div class="campo"><label for="c-cap">CAP</label><input id="c-cap" autocomplete="postal-code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"><span class="errore" id="e-cap"></span></div>
         <div class="campo"><label for="c-citta">Città</label><input id="c-citta" autocomplete="address-level2"><span class="errore" id="e-citta"></span></div></div>
         <div class="campo"><label for="c-paese">Paese</label><select id="c-paese" autocomplete="country-name">${PAESI.map(p => `<option value="${esc(p)}">${p}</option>`).join('')}</select><span class="small muted">Le spedizioni qui sotto cambiano con il paese. Nord Africa e Medio Oriente sul Mediterraneo: scegli «${ALTRO_ZONA1}».</span></div>
       </fieldset>
@@ -3335,7 +3343,7 @@ function claimDalSito(){
       const s = serie(k) || null;
       const t = (s && FOGLIO_CLAIM && (FOGLIO_CLAIM.claim.find(c => c.s === s.id) || {}).t) || (s ? s.nome : nomeExtra(k));
       const tot = totRighe(righe);
-      return {u:o.ig || '@senza_nome', t, s:s ? s.id : '', cosa:cosaRighe(righe), tot, item:'', soldi:'', sito:o.codice, k:chiaveSito(o.codice, k), remoto:!!o.remoto, inviato:!!o.inviato, note:o.note || '',
+      return {u:o.ig || '@senza_nome', t, s:s ? s.id : '', cosa:cosaRighe(righe), righe, tot, item:'', soldi:'', sito:o.codice, k:chiaveSito(o.codice, k), remoto:!!o.remoto, inviato:!!o.inviato, note:o.note || '',
         fase0:s ? ((o.fasi && o.fasi[k] != null) ? o.fasi[k] : faseSerie(s)) : 0,
         sped:'Spedizione unica dell\'ordine: ' + spedTesto,
         riga:[['Codice', o.codice], ['Data', o.data], ['Card', nomiNelTesto(cosaRighe(righe))], ['Totale card', eur(tot)], ['Spedizione', spedTesto], ['Totale ordine', eur(totRighe(o.righe) + (costo || 0))]]};
@@ -3507,17 +3515,38 @@ function notaOrdiniSito(){
   if(!rem.v2) return '<p class="nota"><b>Ordini dalla cassa del sito.</b> Per vederli qui serve la versione nuova del codice nel tuo foglio. Fino ad allora li trovi nel foglio, scheda «Ordini».</p>';
   return `<p class="nota"><b>Ordini dalla cassa del sito: ${rem.ordini.size}.</b> Arrivano qui da soli, con la scritta «Dal sito». Stato delle card, pagamento e codice di spedizione che cambi su questi ordini si salvano online: il cliente li vede in «I miei claim». Se elimini un claim del sito, le sue card tornano negli ultimi pezzi.</p>`;
 }
+/* cifre in cima al pannello: dai claim veri (foglio + cassa) appena ci sono, prima dai numeri scritti in dati.js */
+function contoSerie(s){
+  const cc = FOGLIO_CLAIM ? tuttiClaim().filter(c => c.s === s.id) : [];
+  return {card:Math.max(prenotate(s), contaSet(cc).card), persone:Math.max(s.persone, new Set(cc.map(c => c.u)).size)};
+}
+const testoContoSerie = s => { const x = contoSerie(s); return `${x.card} card da ${x.persone} ${x.persone === 1 ? 'persona' : 'persone'}`; };
+function cifrePannello(){
+  const conti = SERIE.filter(s => s.stato === 'aperto' && !s.nascosta && aperta(s)).map(contoSerie);
+  const card = conti.reduce((a, x) => a + x.card, 0), persone = conti.reduce((a, x) => a + x.persone, 0);
+  return `<div><b class="num">${conti.length}</b><span>pre-order aperti</span></div><div><b class="num">${card}</b><span>card prenotate nei pre-order aperti</span></div><div><b class="num">${persone}</b><span>persone che hanno prenotato</span></div><div><b class="num">${eur(card * PREZZO_CARD)}</b><span>valore delle card</span></div>`;
+}
+/* Da ordinare: le card prenotate di una serie, contate dai claim veri quando ci sono (le serie aperte il 12/12 in dati.js hanno 0) */
+function tabellaStampa(){
+  const s = serie(serieStampa); if(!s) return '';
+  const vive = FOGLIO_CLAIM ? new Map(contaSet(tuttiClaim().filter(c => c.s === s.id)).items.map(x => [x.item, x.n])) : new Map();
+  const righe = varianti(s).map(x => ({...x, n:Math.max(x.n, vive.get(chiaveItem(x.g, x.v)) || 0)})).filter(x => x.n > 0).map(x => ({...x, stampa: Math.ceil(x.n / STAMPA_A_MULTIPLI) * STAMPA_A_MULTIPLI}));
+  const tot = k => righe.reduce((a, x) => a + x[k], 0);
+  return `<div class="tabella-box"><table><thead><tr><th>Card</th><th class="n">Prenotate</th><th class="n">Da ordinare</th><th class="n">Per ultimi pezzi</th></tr></thead>
+      <tbody>${righe.length ? righe.map(x => `<tr><td>${x.g ? `<span class="small muted">${esc(x.g)}</span> ` : ''}<span class="mono">${esc(nomeCard(x.v))}</span></td><td class="n">${x.n}</td><td class="n">${x.stampa}</td><td class="n">${x.stampa - x.n}</td></tr>`).join('') : '<tr><td colspan="4">Ancora nessuna card prenotata.</td></tr>'}</tbody>
+      <tfoot><tr><td>Totale</td><td class="n">${tot('n')}</td><td class="n">${tot('stampa')}</td><td class="n">${tot('stampa') - tot('n')}</td></tr></tfoot></table></div>`;
+}
+function aggiornaConti(){
+  const c = $('#cifre-pannello'); if(c) c.innerHTML = cifrePannello();
+  const t = $('#stampa-corpo'); if(t) t.innerHTML = tabellaStampa();
+  $$('[data-conto-serie]').forEach(el => { const s = serie(el.dataset.contoSerie); if(s) el.textContent = testoContoSerie(s); });
+}
 function pannello(){
   const gestite = SERIE.filter(s => s.stato === 'aperto' && !s.nascosta);
   serieStampa = serieStampa && serie(serieStampa) ? serieStampa : gestite[0].id;
-  const aperteOra = gestite.filter(aperta);
-  const cardAperte = aperteOra.reduce((a, s) => a + prenotate(s), 0), personeAperte = aperteOra.reduce((a, s) => a + s.persone, 0);
-  const s = serie(serieStampa);
-  const righe = varianti(s).filter(x => x.n > 0).map(x => ({...x, stampa: Math.ceil(x.n / STAMPA_A_MULTIPLI) * STAMPA_A_MULTIPLI}));
-  const tot = k => righe.reduce((a, x) => a + x[k], 0);
-  const html = `<div class="wrap" data-solo-it><div class="pagina-testa"><span class="nastro-adesivo">Area riservata</span><h1>Il tuo pannello</h1><p>Tutti gli ordini, cliente per cliente. Per ogni claim aggiorni lo stato delle card (arrivato, imballato, spedito…), il pagamento e il codice di spedizione: il cliente lo vede quando cerca il suo nome in «I miei claim».</p></div>
+  const html = `<div class="wrap" data-solo-it><div class="pagina-testa"><span class="nastro-adesivo">Area riservata</span><h1>Il tuo pannello</h1><p>Tutti gli ordini, divisi per set: per ogni set vedi quante card sono prenotate, card per card, e sotto i claim. Per ogni claim aggiorni lo stato delle card (arrivato, imballato, spedito…), il pagamento e il codice di spedizione: il cliente lo vede quando cerca il suo nome in «I miei claim».</p></div>
   <div class="pila" style="gap:28px;padding-block:20px 72px">
-    <div class="cifre"><div><b class="num">${aperteOra.length}</b><span>preordini aperti</span></div><div><b class="num">${cardAperte}</b><span>card nei claim aperti</span></div><div><b class="num">${personeAperte}</b><span>claim di persone</span></div><div><b class="num">${eur(cardAperte * PREZZO_CARD)}</b><span>valore delle card</span></div></div>
+    <div class="cifre" id="cifre-pannello">${cifrePannello()}</div>
     ${SERVIZIO ? `<section class="pila" id="mod-recensioni"><h2 style="font-size:1.3rem">Recensioni dal sito</h2>
       <p class="small muted">Le recensioni scritte dai clienti arrivano qui. Sul sito compaiono solo quelle che approvi.</p>
       <div id="mod-corpo" class="pila" style="gap:14px"></div></section>` : ''}
@@ -3533,16 +3562,14 @@ function pannello(){
     </section>
     <section class="pila"><h2 style="font-size:1.3rem">Le tue serie in corso</h2>
       <p class="small muted">Cambi la fase di una serie intera: vale per tutti i claim di quella serie, tranne quelli che nel foglio sono già più avanti.</p>
-      ${gestite.map(x => { const f = faseSerie(x); return `<div class="serie-pannello">${pc(copertina(x))}<div class="pila" style="gap:6px;min-width:0"><div class="tessera-riga" style="flex-wrap:wrap"><h3>${x.nome}</h3>${chip(x)}</div>${barraSerie(x)}<span class="small muted">${prenotate(x)} card da ${x.persone} persone · ${x.gruppi.length > 1 ? x.gruppi.length + ' gruppi di card · ' : ''}${f >= 4 ? 'arrivate da te' : 'arrivo ' + x.arrivo}</span></div>
+      ${gestite.map(x => { const f = faseSerie(x); return `<div class="serie-pannello">${pc(copertina(x))}<div class="pila" style="gap:6px;min-width:0"><div class="tessera-riga" style="flex-wrap:wrap"><h3>${x.nome}</h3>${chip(x)}</div>${barraSerie(x)}<span class="small muted"><span data-conto-serie="${x.id}">${testoContoSerie(x)}</span> · ${x.gruppi.length > 1 ? x.gruppi.length + ' gruppi di card · ' : ''}${f >= 4 ? 'arrivate da te' : 'arrivo ' + x.arrivo}</span></div>
         <div class="comandi pila" style="gap:8px"><label class="small" for="fase-${x.id}"><b>Fase</b></label><select id="fase-${x.id}" data-fase="${x.id}">${FASI.map((y, i) => `<option value="${i}" ${i === f ? 'selected' : ''}>${i + 1}. ${y.nome} (${y.foglio})</option>`).join('')}</select>
         <button class="btn btn-linea" data-az="fase-avanti" data-id="${x.id}" ${f >= 7 ? 'disabled' : ''}>Avanti di un passo</button></div></div>`; }).join('')}
     </section>
     <section class="pila"><div class="tessera-riga" style="flex-wrap:wrap"><h2 style="font-size:1.3rem">Da ordinare</h2>
       <div class="campo" style="flex-direction:row;align-items:center;gap:8px"><label for="stampa-serie">Serie</label><select id="stampa-serie">${gestite.map(x => `<option value="${x.id}" ${x.id === serieStampa ? 'selected' : ''}>${x.nome}</option>`).join('')}</select></div></div>
       <p class="small muted">Per ogni card il sito arrotonda alla decina, come fai tu: se ne prenotano 6 se ne ordinano 10. Quelle in più vanno da sole negli Ultimi pezzi quando arrivano.</p>
-      <div class="tabella-box"><table><thead><tr><th>Card</th><th class="n">Prenotate</th><th class="n">Da ordinare</th><th class="n">Per ultimi pezzi</th></tr></thead>
-      <tbody>${righe.map(x => `<tr><td>${x.g ? `<span class="small muted">${esc(x.g)}</span> ` : ''}<span class="mono">${esc(nomeCard(x.v))}</span></td><td class="n">${x.n}</td><td class="n">${x.stampa}</td><td class="n">${x.stampa - x.n}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>Totale</td><td class="n">${tot('n')}</td><td class="n">${tot('stampa')}</td><td class="n">${tot('stampa') - tot('n')}</td></tr></tfoot></table></div>
+      <div id="stampa-corpo">${tabellaStampa()}</div>
     </section>
   </div></div>`;
   const dopo = () => { if(SERVIZIO){ disegnaMod(); if(modPw() && !modLista) modChiedi('lista'); } return claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
@@ -3597,24 +3624,87 @@ function disegnaGestione(){
       <div class="campo"><label for="g-serie">Serie</label><select id="g-serie"><option value="">Tutte</option>${schede.map(t => `<option value="${esc(t)}" ${t === st.gf.t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
       <div class="campo"><label for="g-stato">Stato delle card</label><select id="g-stato"><option value="">Tutti</option>${FASI.map((y, i) => `<option value="${i}" ${String(i) === st.gf.f ? 'selected' : ''}>${y.nome}</option>`).join('')}</select></div>
     </form>
+    <div class="vista-gest" role="group" aria-label="Come vedere gli ordini"><span class="small"><b>Vedi gli ordini</b></span>${[['set', 'Per set'], ['cliente', 'Per cliente']].map(([v, t]) => `<button type="button" class="btn btn-mini ${st.gVista === v ? 'btn-pieno' : 'btn-linea'}" data-az="g-vista" data-v="${v}" aria-pressed="${st.gVista === v}">${t}</button>`).join('')}</div>
     <div id="gestione-esito" class="pila" style="gap:14px">${esitoGestione()}</div>`;
+  aggiornaConti();
 }
-function ridisegnaGestione(){ const el = $('#gestione-esito'); if(el) el.innerHTML = esitoGestione(); disegnaPacchi(); }
+function ridisegnaGestione(){ const el = $('#gestione-esito'); if(el) el.innerHTML = esitoGestione(); disegnaPacchi(); aggiornaConti(); }
 function esitoGestione(){
   const lista = claimFiltrati(), perUtente = new Map();
   for(const c of lista){ if(!perUtente.has(c.u)) perUtente.set(c.u, []); perUtente.get(c.u).push(c); }
   const utenti = [...perUtente.entries()], visti = utenti.slice(0, st.gMostra);
   const cambiati = tuttiClaim().filter(mod).length, filtro = st.gf.u.trim() || st.gf.t || st.gf.f !== '';
   const tolti = claimCompresiTolti().filter(c => toltiDi(c)[c.k]);
-  return `<p class="small"><b class="num">${lista.length}</b> claim di <b class="num">${utenti.length}</b> ${utenti.length === 1 ? 'cliente' : 'clienti'}${cambiati ? ` · ${cambiati} cambiati da te` : ''} · foglio del ${esc(FOGLIO_CLAIM.aggiornato)}</p>
+  const perSet = st.gVista === 'set' ? setDeiClaim(lista) : null;
+  return `<p class="small"><b class="num">${lista.length}</b> claim di <b class="num">${utenti.length}</b> ${utenti.length === 1 ? 'cliente' : 'clienti'}${perSet ? ` in <b class="num">${perSet.length}</b> ${perSet.length === 1 ? 'set' : 'set diversi'}` : ''}${cambiati ? ` · ${cambiati} cambiati da te` : ''} · foglio del ${esc(FOGLIO_CLAIM.aggiornato)}</p>
     ${tolti.length ? `<details class="claim-tolti"><summary class="small"><b>Claim eliminati da te: ${tolti.length}</b> · tocca per rivederli o rimetterli</summary>
       <div class="pila" style="gap:8px;padding-top:8px">${tolti.map(c => `<div class="tessera-riga" style="flex-wrap:wrap;gap:8px"><span class="small" style="min-width:0"><b>${esc(c.u)}</b> · ${esc(nomeSerieClaim(c))} · ${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}</span><button class="btn-testo" type="button" data-az="g-rimetti" data-k="${esc(c.k)}">Rimetti</button></div>`).join('')}
       <p class="small muted">Eliminati solo da questo pannello. Per i clienti vale ancora il tuo foglio: se un claim non c'è più, cancellalo anche lì e il sito lo toglie al prossimo aggiornamento.</p></div></details>` : ''}
     ${!lista.length ? '<p class="nota">Nessun claim con questi filtri.</p>' : filtro ? `<div class="gest-tutti"><label for="g-tutti"><b>Tutti i ${lista.length} claim qui sotto diventano</b></label>
       <div class="scelte"><select id="g-tutti"><option value="">Scegli lo stato…</option>${opzioniFasi(-1)}</select><button class="btn btn-linea" type="button" data-az="g-tutti">Applica</button><button class="btn-testo" type="button" data-az="g-ripristina-tutti">Torna al foglio</button></div></div>`
       : '<p class="small muted">Scegli una serie o scrivi un cliente per cambiare tanti claim insieme (per esempio: tutta la serie «Arrivato dalla stampa»).</p>'}
-    ${visti.map(([u, cc]) => bloccoCliente(u, cc)).join('')}
-    ${utenti.length > visti.length ? `<button class="btn btn-linea" type="button" data-az="g-altri" style="align-self:center">Mostra altri clienti (${utenti.length - visti.length})</button>` : ''}`;
+    ${perSet ? perSet.map(([k, cc]) => bloccoSet(k, cc)).join('') : `${visti.map(([u, cc]) => bloccoCliente(u, cc)).join('')}
+    ${utenti.length > visti.length ? `<button class="btn btn-linea" type="button" data-az="g-altri" style="align-self:center">Mostra altri clienti (${utenti.length - visti.length})</button>` : ''}`}`;
+}
+
+const chiaveItem = (g, v) => (g ? g + ' ' : '') + v;
+
+function pezziClaim(c){
+  if(c.righe){
+    if(c.righe.some(r => r.intero)) return null;
+    return c.righe.flatMap(r => {
+      const s = r.serie && serie(r.serie);
+      if(!s) return [{item:r.nome || r.v || 'Card', q:r.qta}];
+      if(r.set){ const g = s.gruppi.find(x => x.nome === (r.gruppo || ''));
+        return g ? g.varianti.map(([v]) => ({item:chiaveItem(g.nome, v), q:r.qta})) : [{item:chiaveItem(r.gruppo, 'SET'), q:r.qta * (r.n || 1)}]; }
+      return [{item:chiaveItem(r.gruppo, r.v), q:r.qta}];
+    });
+  }
+  const parti = String(c.cosa || '').split(', ').map(x => x.trim()).filter(Boolean);
+  if(!parti.length || parti.some(x => x.includes(':'))) return null;
+  return parti.map(x => { const m = x.match(/^(.+?) ×(\d+)$/); return m ? {item:m[1], q:+m[2]} : {item:x, q:1}; })
+    .filter(x => !/\bREQ(UESTS?)?\.?$/i.test(x.item));   // colonna delle richieste di ristampa, non sono card
+}
+function contaSet(cc){
+  const per = new Map(); let card = 0, aParole = 0;
+  for(const c of cc){
+    const pz = pezziClaim(c);
+    if(!pz){ aParole++; continue; }
+    for(const {item, q} of pz){ if(!(q > 0)) continue;
+      const x = per.get(item) || {item, n:0, u:new Set()}; x.n += q; x.u.add(c.u); per.set(item, x); card += q; }
+  }
+  return {items:[...per.values()], card, aParole};
+}
+const chiaveSet = c => c.s || 't:' + c.t;
+/* ordine dei set: pre-order aperti, poi gli ordini della cassa fuori serie (holder, personalizzate), le serie in corso, gli ultimi pezzi, il resto */
+function rangoSet(k, cc){
+  const s = !k.startsWith('t:') && serie(k);
+  if(!s) return [cc.some(c => c.sito) ? 1 : 5, 0];
+  return [aperta(s) ? 0 : s.stato === 'aperto' ? 2 : s.stato === 'ultimi' ? 3 : 4, SERIE.indexOf(s)];
+}
+function setDeiClaim(lista){
+  const per = new Map();
+  for(const c of lista){ const k = chiaveSet(c); if(!per.has(k)) per.set(k, []); per.get(k).push(c); }
+  return [...per.entries()].map(([k, cc]) => [k, cc, rangoSet(k, cc)]).sort((a, b) => a[2][0] - b[2][0] || a[2][1] - b[2][1] || a[0].localeCompare(b[0])).map(([k, cc]) => [k, cc]);
+}
+function bloccoSet(k, cc){
+  const s = !k.startsWith('t:') && serie(k), {items, card, aParole} = contaSet(cc);
+  const persone = new Set(cc.map(c => c.u)).size, euro = cc.reduce((a, c) => a + (c.tot || 0), 0);
+  const vm = new Map(); if(s) varianti(s).forEach((x, i) => vm.set(chiaveItem(x.g, x.v), {...x, i}));
+  items.sort((a, b) => (vm.get(a.item)?.i ?? 1e6) - (vm.get(b.item)?.i ?? 1e6) || b.n - a.n || a.item.localeCompare(b.item));
+  const stampa = s && s.stato === 'aperto', daOrdinare = n => Math.ceil(n / STAMPA_A_MULTIPLI) * STAMPA_A_MULTIPLI;
+  const nome = x => { const y = vm.get(x.item); return y ? `${y.g ? `<span class="small muted">${esc(y.g)}</span> ` : ''}${esc(nomeCard(y.v))}` : esc(nomiNelTesto(x.item)); };
+  const aperto = st.gAperti.has(k);
+  return `<div class="cliente-gest set-gest">
+    <div class="tessera-riga" style="flex-wrap:wrap"><h3>${esc(s ? s.nome : cc[0].t)}</h3>${s ? chip(s) : ''}</div>
+    <div class="set-cifre"><span><b class="num">${card}</b> ${card === 1 ? 'card prenotata' : 'card prenotate'}</span><span><b class="num">${persone}</b> ${persone === 1 ? 'persona' : 'persone'}</span><span><b class="num">${cc.length}</b> claim</span>${euro ? `<span><b class="num">${eur(euro)}</b></span>` : ''}</div>
+    ${items.length ? `<div class="tabella-box"><table><thead><tr><th>Card</th><th class="n">Prenotate</th><th class="n">Persone</th>${stampa ? '<th class="n">Da ordinare</th>' : ''}</tr></thead>
+      <tbody>${items.map(x => `<tr><td>${nome(x)}</td><td class="n">${x.n}</td><td class="n">${x.u.size}</td>${stampa ? `<td class="n">${daOrdinare(x.n)}</td>` : ''}</tr>`).join('')}</tbody>
+      <tfoot><tr><td>Totale</td><td class="n">${card}</td><td class="n">${persone}</td>${stampa ? `<td class="n">${items.reduce((a, x) => a + daOrdinare(x.n), 0)}</td>` : ''}</tr></tfoot></table></div>` : ''}
+    ${aParole ? `<p class="small muted">${aParole === 1 ? '1 claim è scritto a parole nel foglio: non entra nel conto, lo trovi fra i claim.' : `${aParole} claim sono scritti a parole nel foglio: non entrano nel conto, li trovi fra i claim.`}</p>` : ''}
+    <button class="btn btn-linea btn-mini" type="button" data-az="g-set" data-k="${esc(k)}" aria-expanded="${aperto}" style="align-self:flex-start">${aperto ? 'Chiudi i claim' : `Apri i claim (${cc.length})`}</button>
+    ${aperto ? cc.map(c => rigaGestione(c, true)).join('') : ''}
+  </div>`;
 }
 function bloccoCliente(u, cc){
   const tot = cc.reduce((a, c) => a + (c.tot || 0), 0);
@@ -3624,11 +3714,11 @@ function bloccoCliente(u, cc){
     <button class="btn-testo" type="button" data-az="g-vedi" data-u="${esc(u)}" style="align-self:flex-start">Guarda come lo vede il cliente</button>
   </div>`;
 }
-function rigaGestione(c){
+function rigaGestione(c, conCliente){
   const m = mod(c), f = faseVera(c), p = soldiVeri(c) || '', k = esc(c.k);
   const opz = {...PAGAMENTI}; if(!(p in opz)) opz[p] = p;
   return `<div class="riga-gest">
-    <div class="pila" style="gap:2px;min-width:0"><b>${esc(nomeSerieClaim(c))}</b><span class="small">${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}</span>
+    <div class="pila" style="gap:2px;min-width:0"><b>${esc(conCliente ? c.u : nomeSerieClaim(c))}</b><span class="small">${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}</span>
       ${c.sito ? `<span class="small muted">Dal sito · <span class="mono">${esc(c.sito)}</span> · ${esc(c.sped.replace(/^[^:]*: /, ''))}${c.remoto ? '' : c.inviato ? ' · inviato da questo dispositivo' : ' · di prova, solo su questo dispositivo'}</span>` : ''}
       ${c.note ? `<span class="small"><b>Note del cliente:</b> ${esc(c.note)}</span>` : ''}
       ${m ? `<span class="small muted">Cambiato da te il ${dataOra(m.quando)}. ${c.sito ? 'All\'inizio: ' + FASI[faseClaim(c)].nome + ', da pagare' : 'Nel foglio: ' + esc(c.item || '–') + (c.soldi ? ', ' + esc(c.soldi) : '')}. <button class="btn-testo" type="button" data-az="g-ripristina" data-k="${k}">${c.sito ? 'Annulla le modifiche' : 'Torna al foglio'}</button></span>` : ''}</div>
@@ -3798,6 +3888,8 @@ const AZ = {
     toast(lista.length ? `${lista.length} claim tornano come nel foglio` : 'Questi claim sono già come nel foglio'); },
   'g-ripristina': t => { const c = claimCompresiTolti().find(x => x.k === t.dataset.k); if(c) annullaModifiche(c); else delete st.gest[t.dataset.k]; salvaGestione(); ridisegnaGestione(); toast(c && c.sito ? 'Modifiche annullate' : 'Tornato come nel foglio'); },
   'g-altri': () => { st.gMostra += 15; ridisegnaGestione(); },
+  'g-vista': t => { st.gVista = t.dataset.v === 'cliente' ? 'cliente' : 'set'; disegnaGestione(); },
+  'g-set': t => { const k = t.dataset.k; if(st.gAperti.has(k)) st.gAperti.delete(k); else st.gAperti.add(k); ridisegnaGestione(); },
   'g-vedi': t => { st.utente = t.dataset.u; st.modoTraccia = 'utente'; location.hash = 'traccia'; },
   'g-elimina': t => { st.gElimina = t.dataset.k; ridisegnaGestione(); },
   'g-elimina-no': () => { st.gElimina = null; ridisegnaGestione(); },
