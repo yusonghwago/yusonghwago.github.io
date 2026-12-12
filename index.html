@@ -907,6 +907,49 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
 #e-cassa,#e-rc-invio{display:block;color:var(--berry);font-weight:700;font-size:.85rem}
 #e-cassa:empty,#e-rc-invio:empty{display:none}
 
+.hero.hero-holder .wrap{padding-block:44px 34px}
+.hero-holder h1{margin:12px 0 4px}
+.hero-holder-tour{font-family:var(--f-mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;color:var(--ink-soft);margin:0 0 10px}
+.hero.hero-holder .hero-azioni{margin-top:18px}
+.hero-holder .hero-azioni>b.num{font-size:1.7rem;color:var(--berry);margin-right:6px}
+.hero.hero-holder .conto-rovescia{margin:18px 0 0}
+.hero-holder .hero-come{margin-top:14px}
+.hero-holder-foto{display:block;justify-self:center;width:min(100%,380px);border-radius:20px;overflow:hidden;box-shadow:0 30px 50px -28px var(--shade);transform:rotate(1.5deg);transition:transform .5s var(--ease)}
+.hero-holder-foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media (hover:hover){.hero-holder-foto:hover{transform:rotate(0deg) translateY(-4px)}}
+@media (max-width:860px){
+  .hero.hero-holder .wrap{padding-block:14px 18px}
+  .hero-holder-foto{order:-1;width:min(70vw,270px);transform:none}
+}
+@media (max-width:760px){
+  .hero.hero-holder .hero-azioni{order:1;margin-top:10px}
+  .hero.hero-holder .conto-rovescia{order:2;margin-top:14px}
+  .hero-holder .hero-come{order:3;margin-top:12px}
+  .hero-holder .hero-azioni>b.num{font-size:1.45rem}
+}
+.sez-set{padding-block:6px 30px}
+.sez-set-testa{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sez-set-testa h2{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--ink);margin:0}
+.sez-set-chip{display:flex;gap:8px;flex-wrap:wrap}
+.sez-set-fondo{padding-top:4px}
+.sez-set-fondo .btn{min-height:44px}
+/* un set nella fila: riquadro chiaro, nome in alto che resta fermo mentre le card passano (sticky dentro la fila che scorre) */
+.fila-set{display:flex;flex-direction:column;gap:10px;flex:none;padding:12px 12px 14px;border-radius:18px;background:color-mix(in srgb,var(--lilac-soft) 70%,var(--paper-2));border:1px solid var(--line)}
+.fila-set-testa{position:sticky;left:8vw;align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;padding:2px 4px;text-decoration:none;color:inherit}
+.fila-set-testa b{font-size:.92rem;line-height:1.2;color:var(--berry)}
+.fila-set-testa small{flex-basis:100%;font-size:.78rem;color:var(--ink-soft)}
+.fila-set-carte{display:flex;gap:10px}
+.an-fila .fila-set .pc,.fila-ferma-set .fila-set .pc{width:104px}
+.fila-ferma-set{align-items:flex-start}
+.fila-ferma-set .fila-set-testa{left:0}
+#fila-set.an-fila{padding-block:16px 18px}
+@media (max-width:760px){
+  .an-fila .fila-set .pc,.fila-ferma-set .fila-set .pc{width:86px}
+  .fila-set{padding:10px 10px 12px;gap:8px}
+  .fila-set-carte{gap:8px}
+  .fila-set-testa b{font-size:.86rem}
+}
+
 </style>
 <div class="avviso"><div class="wrap"><span class="solo-largo">Dall'Italia a tutto il mondo</span><span>Una spedizione sola per tutti i tuoi preordini</span></div></div>
 <header class="testata">
@@ -1375,7 +1418,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 16:00", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "12/12/2026 16:12", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -1518,10 +1561,15 @@ const Anim = (() => {
 
   /* 2. Fila che scorre. Dal 6/12 scorre da sola ma si sposta anche col dito (o con la rotella), e ogni card può essere
      un link al suo set: voci = indirizzi di immagini oppure {src, href, id, v, g, nome}. Si ferma mentre la tocchi. */
+  const carta = (v, copia) => typeof v === 'string' ? pc(v)
+    : `<a class="pc" href="${att(v.href)}" data-az="vai-card" data-id="${att(v.id)}" data-v="${att(v.v)}" data-g="${att(v.g)}" aria-label="${att(v.nome)}"${copia ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${v.src}" alt="" draggable="false"></a>`;
+  
+  const voceFila = (v, copia) => v && v.carte
+    ? `<div class="fila-set"${copia ? ' aria-hidden="true"' : ''}><a class="fila-set-testa" href="${att(v.href)}"${copia ? ' tabindex="-1"' : ''}><b translate="no">${att(v.nome)}</b>${v.era ? `<span class="era">${att(v.era)}</span>` : ''}<small>${att(v.sotto)}</small></a><div class="fila-set-carte">${v.carte.map(c => carta(c, copia)).join('')}</div></div>`
+    : carta(v, copia);
   function fila(el, voci){
     el.classList.add('an-fila');
-    const una = (v, copia) => typeof v === 'string' ? pc(v)
-      : `<a class="pc" href="${att(v.href)}" data-az="vai-card" data-id="${att(v.id)}" data-v="${att(v.v)}" data-g="${att(v.g)}" aria-label="${att(v.nome)}"${copia ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${v.src}" alt="" draggable="false"></a>`;
+    const una = voceFila;
     el.innerHTML = `<div class="scorre">${voci.map(v => una(v)).join('')}${voci.map(v => una(v, true)).join('')}</div>`;
     const sc = el.firstElementChild, VEL = 30;   // px al secondo
     let pos = 0, nostro = 0, va = false, mano = false, sopra = false, vis = true, riparti = 0, prec = 0;
@@ -1741,7 +1789,7 @@ const Anim = (() => {
     if(giro && TOCCO && !RIDOTTO) radice.querySelectorAll('.tessera .giro').forEach(e => occhio.observe(e));
   }
 
-  return {RIDOTTO, TOCCO, inVista, pc, ventaglio, fila, cartaGiro, gira, olo, mazzo, raccoglitore, toploader, bustina, anello, stampante};
+  return {RIDOTTO, TOCCO, inVista, pc, ventaglio, fila, voceFila, cartaGiro, gira, olo, mazzo, raccoglitore, toploader, bustina, anello, stampante};
 })();
 
 /* Dizionario italiano → inglese del sito, usato da lingua.js. Scritto il 30/11 da una sessione automatica (caduta prima di pubblicare)
@@ -2150,6 +2198,19 @@ INGLESE_REGOLE.unshift(
   [/^(.+)\. Partono nel pacco con le card quando arrivano\.$/, m => `${m[1]}. They ship in the parcel with the cards when they arrive.`],
 );
 
+Object.assign(INGLESE, {
+  "Pre-order · Photocard holder": "Pre-order · Photocard holder",
+  "Card in pre-order": "Cards on pre-order",
+  "1 set aperto": "1 open set",
+  "{n} set aperti": "{n} open sets",
+  "Tocca una card per vedere tutto il suo set.": "Tap a card to see its whole set.",
+  "Le card in pre-order, set per set": "Cards on pre-order, set by set",
+  "Set da {n} card · {n} € a card": "Set of {n} cards · {n} € per card",
+});
+INGLESE_REGOLE.push(
+  [/^Chiudono il (.+)$/, m => 'All close ' + m[1]],
+);
+
 const Lingua = (() => {
   let L = 'en';
   try { L = localStorage.getItem('rk-lingua') || 'en'; } catch(e) {}
@@ -2497,6 +2558,12 @@ function mazzo(s){
 const mazzoHolder = p => `<a class="mazzo" href="#holder"><div class="ventaglio-ultimi mazzo-holder"><img src="${p.foto[0]}" alt="" loading="lazy" draggable="false"></div><span class="mazzo-nome" translate="no">${esc(p.nome)}</span><span class="small muted">Photocard holder</span></a>`;
 const mazzi = (l, riga, hold = []) => { const n = l.length + hold.length;
   return `<div class="hero-mazzi${riga ? ' hero-mazzi-riga' : ''}" style="--col:${n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4};--col-tel:${n === 1 ? 1 : n <= 4 ? 2 : 3}">${l.map(mazzo).join('')}${hold.map(mazzoHolder).join('')}</div>`; };
+
+function setFila(s){
+  const vv = carteFoto(s);
+  return {nome:s.nome, era:s.era || '', href:'#p-' + s.id, sotto:`Set da ${varianti(s).length} card · ${eur(prezzoCard(s))} a card`,
+    carte: vv.map(x => ({src:img(s, x.v, x.g), href:'#p-' + s.id, id:s.id, v:x.v, g:x.g || '', nome:s.nome + ' · ' + (x.g ? x.g + ' ' : '') + x.v}))};
+}
 function tessera(s, i){
   const vv = varianti(s), x = vv[(i * 3 + 1) % vv.length], ultimi = s.stato === 'ultimi';
   return `<a class="tessera" href="#p-${s.id}">
@@ -2580,8 +2647,32 @@ function home(){
   const sottoPre = attivi.length ? quante(attivi.length, '1 serie aperta', 'serie aperte') + (hA.length ? '<br>+ photocard holder' : '') : hA.length ? 'Photocard holder' : 'Nessuno aperto adesso';
   const riqPreordini = riquadro('#preordini', 'Pre-order attivi', sottoPre, attivi.length ? cA : [Carte.retro(), Carte.retro()], disegnoPre);
   const riqPresto = riquadro('#coming-soon', 'Coming soon', sottoPresto, presto.length ? cP : [Carte.retro(), Carte.retro()], disegnoPresto);
+  
+  const hHome = hA.find(p => p.home) || hA[0];
+  const [hT1, ...hT2] = hHome ? hHome.nome.split(' · ') : [];
+  const chiusure = [...new Set(attivi.map(s => s.chiude || ''))], chiusuraComune = chiusure.length === 1 ? chiusure[0] : '';
+  const heroHolder = hHome ? `<section class="hero hero-holder"><div class="wrap">
+    <div>
+      <span class="nastro-adesivo">Pre-order · Photocard holder</span>
+      <h1 class="h1-lungo" translate="no">${esc(hT1)}</h1>
+      ${hT2.length ? `<p class="hero-holder-tour" translate="no">${esc(hT2.join(' · '))}</p>` : ''}
+      ${hHome.testo ? `<p class="sotto">${esc(hHome.testo)}</p>` : ''}
+      <div class="hero-azioni">${azioneHolder(hHome)}</div>
+      ${hHome.chiude && mancano(hHome.chiude) ? `<div class="conto-rovescia" id="conto" data-iso="${hHome.chiude}">${celleConto(hHome.chiude)}</div>` : ''}
+      <p class="hero-come"><button class="btn-testo" data-az="apri-foglio">Come funziona un pre-order</button></p>
+    </div>
+    <a class="hero-holder-foto" href="#holder" translate="no" aria-label="${esc(hHome.nome)} · photocard holder"><img src="${hHome.foto[0]}" alt="${esc(hHome.nome)} · photocard holder" draggable="false"></a>
+    ${presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
+  </div></section>
+  ${attivi.length ? `<section class="sez-set" aria-labelledby="t-set"><div class="wrap">
+    <div class="sez-set-testa"><h2 id="t-set">Card in pre-order</h2>
+      <div class="sez-set-chip"><span class="chip chip-aperto">${quante(attivi.length, '1 set aperto', 'set aperti')}</span>${chiusuraComune && mancano(chiusuraComune) ? `<span class="chip chip-presto">Chiudono il ${dataBreve(chiusuraComune)}</span>` : ''}</div>
+      <p class="small muted">Tocca una card per vedere tutto il suo set.</p></div></div>
+    <div id="fila-set" aria-label="Le card in pre-order, set per set"></div>
+    <div class="wrap sez-set-fondo"><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a></div>
+  </section>` : ''}` : '';
   const html = `
-  ${sp ? `<section class="hero hero-scorre">
+  ${heroHolder || (sp ? `<section class="hero hero-scorre">
     <div class="wrap"><div>
       <span class="nastro-adesivo">Prossimi pre-order</span>
       <h1>Coming soon</h1>
@@ -2597,7 +2688,6 @@ function home(){
       ${h ? `<span class="nastro-adesivo">Nuovo pre-order</span>
       <h1 class="h1-lungo">${h.nome}</h1>${eraTag(h, true)}
       ${h.chiude ? `<div class="conto-rovescia" id="conto" data-iso="${h.chiude}">${celleConto(h.chiude)}</div>` : `<p class="sotto">Pre-order aperto. La data di chiusura arriva a breve.</p>`}
-      ${barraSerie(h)}${barraTesto(h)}
       <div class="hero-azioni"><a class="btn btn-pieno" href="#p-${h.id}">Fai il tuo claim</a><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a></div>`
       : `<span class="nastro-adesivo">Photocard replica</span>
       <h1 class="h1-lungo">YUSONGHWA</h1>
@@ -2608,7 +2698,7 @@ function home(){
     <div class="hero-carte" id="hero-carte" aria-label="Le card di ${vetrina.nome}"></div>
     ${h && presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
     ${h && (attivi.length > 1 || hA.length) ? `<div class="hero-presto-riga"><span class="small muted">Pre-order aperti anche</span>${mazzi(attivi.filter(x => x !== h), true, hA)}</div>` : ''}
-  </div></section>`}
+  </div></section>`)}
   <section class="sezione" id="sez-collezioni"><div class="wrap">
     <div class="sezione-testa"><h2>Collezioni</h2><p>Scegli da dove partire.</p></div>
     <div class="riquadri">
@@ -2642,7 +2732,12 @@ ${reelHome()}
   <section class="sezione"><div class="wrap">${iscrizione()}</div></section>`;
 
   const dopo = () => {
-    const hc = $('#hero-carte'), fp = $('#fila-presto');   // con le coming soon in apertura non c'è: c'è la fila che scorre
+    const hc = $('#hero-carte'), fp = $('#fila-presto'), fs = $('#fila-set');   // con le coming soon in apertura non c'è: c'è la fila che scorre
+    if(fs){   // apertura del photocard holder: sotto, le card in pre-order set per set
+      const gruppi = attivi.map(setFila);
+      if(on(2)) Anim.fila(fs, gruppi);
+      else fs.innerHTML = `<div class="wrap"><div class="fila-ferma fila-ferma-set">${gruppi.map(g => Anim.voceFila(g)).join('')}</div></div>`;
+    }
     if(fp){
       const carteP = presto.flatMap(cardPresto);
       if(on(2)) Anim.fila(fp, carteP);
