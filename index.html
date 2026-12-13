@@ -1419,7 +1419,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "12/12/2026 16:12", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "13/12/2026 12:12", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -1927,7 +1927,9 @@ const INGLESE = {
   "Il nome con cui fai i claim su Instagram. I dati arrivano dal foglio dei claim.": "The name you use for claims on Instagram. The data comes from the claims spreadsheet.",
   "Non riesco a leggere i claim adesso. Riprova tra poco.": "I can't read the claims right now. Try again shortly.", "Carico i claim dal foglio…": "Loading claims from the spreadsheet…",
   "Scrivi il tuo nome Instagram e premi Cerca: vedi tutti i tuoi claim, lo stato delle card e dei pagamenti.": "Write your Instagram name and press Search: you'll see all your claims and the status of your cards and payments.",
-  "Nessun claim per": "No claims for", ". Controlla che sia il nome con cui hai fatto il claim, senza spazi.": ". Check it's the name you claimed with, without spaces.",
+  "Ricerca dei claim in corso…": "Searching for claims…", "Ricerca dei claim fatti sul sito in corso…": "Searching for claims made on the website…",
+  "I claim fatti sul sito non si caricano adesso. Riprova tra poco.": "Claims made on the website can't be loaded right now. Try again shortly.",
+  "Nessun claim per": "No claims for",". Controlla che sia il nome con cui hai fatto il claim, senza spazi.": ". Check it's the name you claimed with, without spaces.",
   "Forse cercavi:": "Did you mean:", "in tutto": "in total", "ancora in corso": "still in progress", "C'è da pagare la spedizione": "Shipping to pay",
   "Scrivici": "Message us", "Hai card da pagare": "You have cards to pay for", "Spedizione unica.": "Single shipment.",
   "I claim ancora in corso possono partire insieme in un pacco solo: chiedilo nei DM.": "Claims still in progress can ship together in one parcel: just ask via DM.",
@@ -2382,22 +2384,30 @@ function prendiOrdini(lista){
 /* un ordine inviato da questo dispositivo che il servizio non rimanda più è stato annullato (la sua riga è stata cancellata dal foglio) */
 const annullato = o => !!o.inviato && Math.max(rem.letti['ig:' + o.ig] || 0, rem.letti.pannello || 0) > (o.quando || 0) + 3000;
 const tuttiOrdini = () => [...rem.ordini.values(), ...st.ordini.filter(o => !rem.ordini.has(o.codice) && !annullato(o))];
-function leggiClaimSito(par){
+/* true = letti; null = il servizio risponde ma senza ordini (codice vecchio); false = non risponde, oppure letti da meno di 20 s.
+   forza (12/12 sera): una ricerca fatta a mano rilegge sempre, senza aspettare i 20 s */
+function leggiClaimSito(par, forza){
   if(!SERVIZIO) return Promise.resolve(false);
   const ch = par.ig ? 'ig:' + par.ig : 'codice:' + par.codice;
-  if(Date.now() - (rem.letti[ch] || 0) < 20000) return Promise.resolve(false);
+  if(!forza && Date.now() - (rem.letti[ch] || 0) < 20000) return Promise.resolve(false);
   return fetch(SERVIZIO + '?azione=claim&' + (par.ig ? 'ig=' : 'codice=') + encodeURIComponent(par.ig || par.codice)).then(r => r.json()).then(j => {
-    if(!j.ok || !Array.isArray(j.ordini)) return false;
+    if(!j.ok) return false;
+    if(!Array.isArray(j.ordini)) return null;
     rem.letti[ch] = Date.now();
     if(par.ig && !rem.letti.pannello) for(const [c, o] of [...rem.ordini]) if(o.ig === par.ig && !j.ordini.some(x => x.codice === c)) togliRemoto(c);
     prendiOrdini(j.ordini);
     return true;
   }).catch(() => false);
 }
-function cercaClaimSito(){
-  if(!(st.utente || '').trim().replace(/^@+/, '')) return;
+
+const cercaSito = {u:'', stato:''};
+function cercaClaimSito(forza){
+  if(!(st.utente || '').trim().replace(/^@+/, '') || !SERVIZIO) return;
   const nu = normUtente(st.utente);
-  leggiClaimSito({ig:nu}).then(nuovo => { const el = $('#claim-esito'); if(nuovo && el && normUtente(st.utente || '') === nu) el.innerHTML = esitoClaim(st.utente); });
+  if(!forza && Date.now() - (rem.letti['ig:' + nu] || 0) < 20000) return;
+  const ridisegna = () => { const el = $('#claim-esito'); if(el && normUtente(st.utente || '') === nu) el.innerHTML = esitoClaim(st.utente); };
+  cercaSito.u = nu; cercaSito.stato = 'attesa'; ridisegna();
+  leggiClaimSito({ig:nu}, true).then(esito => { if(cercaSito.u !== nu) return; cercaSito.stato = esito === false ? 'errore' : ''; ridisegna(); });
 }
 
 const BASE_ULTIMI = new Map();
@@ -3476,16 +3486,20 @@ function esitoClaim(u){
   if(!(u || '').trim().replace(/^@+/, '')) return `${agg}<p class="nota">Scrivi il tuo nome Instagram e premi Cerca: vedi tutti i tuoi claim, lo stato delle card e dei pagamenti.</p>`;
   const nu = normUtente(u);
   const miei = tutti.filter(c => c.u === nu);
+  const sitoQui = SERVIZIO && cercaSito.u === nu ? cercaSito.stato : '';
+  const rigaSito = sitoQui === 'attesa' ? '<p class="small muted">Ricerca dei claim fatti sul sito in corso…</p>'
+    : sitoQui === 'errore' ? '<p class="nota">I claim fatti sul sito non si caricano adesso. Riprova tra poco.</p>' : '';
   if(!miei.length){
+    if(sitoQui === 'attesa') return `${agg}<p class="nota">Ricerca dei claim in corso…</p>`;
     const q = nu.slice(1), simili = q.length >= 3 ? [...new Set(tutti.map(c => c.u).filter(x => x.includes(q)))].slice(0, 6) : [];
-    return `${agg}<p class="nota">Nessun claim per <b>${esc(nu)}</b>. Controlla che sia il nome con cui hai fatto il claim, senza spazi.</p>` +
+    return `${agg}${rigaSito}<p class="nota">Nessun claim per <b>${esc(nu)}</b>. Controlla che sia il nome con cui hai fatto il claim, senza spazi.</p>` +
       (simili.length ? `<div class="pila" style="gap:8px"><span class="small muted">Forse cercavi:</span><div class="scelte">${simili.map(x => `<button class="btn btn-linea" data-az="cerca-utente" data-u="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : '');
   }
   const conTot = miei.filter(c => c.tot != null);
   const daFare = miei.filter(c => soldiVeri(c) === 'contacted');
   const daPagare = miei.filter(c => { const m = mod(c); return m && 'p' in m ? m.p === '' : !c.soldi && (!!c.sito || faseVera(c) === 0); });
   const attivi = miei.filter(c => faseVera(c) < 6);
-  return `${agg}<div class="cifre cifre-3"><div><b class="num">${miei.length}</b><span>${miei.length === 1 ? 'claim' : 'claim'}</span></div><div><b class="num">${eur(conTot.reduce((a, c) => a + c.tot, 0))}</b><span>in tutto</span></div><div><b class="num">${attivi.length}</b><span>ancora in corso</span></div></div>
+  return `${agg}${rigaSito}<div class="cifre cifre-3"><div><b class="num">${miei.length}</b><span>${miei.length === 1 ? 'claim' : 'claim'}</span></div><div><b class="num">${eur(conTot.reduce((a, c) => a + c.tot, 0))}</b><span>in tutto</span></div><div><b class="num">${attivi.length}</b><span>ancora in corso</span></div></div>
     ${daFare.length ? `<div class="fase-ora"><div><h3>C'è da pagare la spedizione</h3><p>${daFare.map(c => esc(c.s && serie(c.s) ? serie(c.s).nome : c.t)).join(', ')}: l'importo ti è stato mandato su Instagram.</p></div><a class="btn btn-pieno" href="${LINK_DM}" target="_blank" rel="noopener">Scrivici</a></div>` : ''}
     ${daPagare.length ? `<div class="fase-ora"><div><h3>Hai card da pagare</h3><p>${daPagare.map(c => esc(nomeSerieClaim(c))).join(', ')}. Per pagare non devi scrivere niente: ricevi un DM su Instagram con il totale e come pagare con PayPal. Controlla anche le richieste di messaggio.</p></div></div>` : ''}
     ${attivi.length > 1 ? `<p class="nota"><b>Spedizione unica.</b> I claim ancora in corso possono partire insieme in un pacco solo: chiedilo nei DM.</p>` : ''}
@@ -3609,7 +3623,8 @@ function notaOrdiniSito(){
   if(!SERVIZIO) return '';
   if(!rem.dentro) return '<p class="nota"><b>Ordini dalla cassa del sito.</b> Entra con la password qui sopra: compaiono qui sotto da soli, con la scritta «Dal sito» e il codice RK-. Cerca il nome Instagram del cliente per trovarli.</p>';
   if(!rem.v2) return '<p class="nota"><b>Ordini dalla cassa del sito.</b> Per vederli qui serve la versione nuova del codice nel tuo foglio. Fino ad allora li trovi nel foglio, scheda «Ordini».</p>';
-  return `<p class="nota"><b>Ordini dalla cassa del sito: ${rem.ordini.size}.</b> Arrivano qui da soli, con la scritta «Dal sito». Stato delle card, pagamento e codice di spedizione che cambi su questi ordini si salvano online: il cliente li vede in «I miei claim». Se elimini un claim del sito, le sue card tornano negli ultimi pezzi.</p>`;
+  const ora = rem.letti.pannello ? new Date(rem.letti.pannello).toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'}) : '';
+  return `<p class="nota"><b>Ordini dalla cassa del sito: ${rem.ordini.size}.</b>${ora ? ` Aggiornati alle ${ora}.` : ''} <button class="btn-testo" type="button" data-az="mod-aggiorna" ${modAttesa ? 'disabled' : ''}>Aggiorna adesso</button><br>Arrivano qui da soli, con la scritta «Dal sito»: con il pannello aperto si rileggono ogni minuto e quando torni su questa pagina. Stato delle card, pagamento e codice di spedizione che cambi su questi ordini si salvano online: il cliente li vede in «I miei claim». Se elimini un claim del sito, le sue card tornano negli ultimi pezzi.</p>`;
 }
 /* cifre in cima al pannello: dai claim veri (foglio + cassa) appena ci sono, prima dai numeri scritti in dati.js */
 function contoSerie(s){
@@ -3668,7 +3683,7 @@ function pannello(){
       <div id="stampa-corpo">${tabellaStampa()}</div>
     </section>
   </div></div>`;
-  const dopo = () => { if(SERVIZIO){ disegnaMod(); if(modPw() && !modLista) modChiedi('lista'); } return claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
+  const dopo = () => { if(SERVIZIO){ disegnaMod(); if(modPw() && !modLista) modChiedi('lista'); else rileggiOrdini(); } return claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
     .catch(() => { $$('#gestione-corpo, #pacchi-corpo').forEach(el => { el.innerHTML = '<p class="nota">Non riesco a leggere i claim adesso. Riprova tra poco.</p>'; }); }); };
   return [html, dopo];
 }
@@ -3676,18 +3691,35 @@ function pannello(){
 let modLista = null, modErrore = '', modAttesa = false;
 const modPw = () => { try { return sessionStorage.getItem('rk-pannello') || ''; } catch(e) { return ''; } };
 const MOD_ERRORI = {password:'Password sbagliata.', 'senza-password':'Prima scrivi la password nella scheda «Impostazioni» del foglio (almeno 8 caratteri).', bloccato:'Troppi tentativi sbagliati: riprova tra 15 minuti.'};
-function modChiedi(op, id){
-  modAttesa = true; modErrore = ''; disegnaMod();
+
+let firmaOrdini = '';
+const staScrivendo = sel => { const a = document.activeElement; return !!a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !!a.closest(sel); };
+function modChiedi(op, id, silenzioso){
+  if(!silenzioso){ modAttesa = true; modErrore = ''; disegnaMod(); }
   return alServizio({azione:'pannello', password:modPw(), op, id}).then(j => {
-    modAttesa = false;
-    if(!j.ok){ modErrore = MOD_ERRORI[j.errore] || 'Non riesco a collegarmi adesso. Riprova tra poco.'; if(j.errore === 'password' || j.errore === 'senza-password'){ modLista = null; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} } }
+    if(!silenzioso) modAttesa = false;
+    if(!j.ok){
+      if(silenzioso && j.errore !== 'password' && j.errore !== 'senza-password') return;
+      modErrore = MOD_ERRORI[j.errore] || 'Non riesco a collegarmi adesso. Riprova tra poco.'; if(j.errore === 'password' || j.errore === 'senza-password'){ modLista = null; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} } }
     else { modLista = j.recensioni || []; if(op !== 'lista') leggiRecensioni(true);
+      if(silenzioso) modErrore = '';
       rem.dentro = true; rem.v2 = Array.isArray(j.ordini);
-      if(rem.v2){ rem.letti.pannello = Date.now(); rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; prendiOrdini(j.ordini); }
+      const firma = rem.v2 ? JSON.stringify(j.ordini) : '', prendi = rem.v2 && !(silenzioso && (rem.coda.length || invioStati));
+      if(prendi){ rem.letti.pannello = Date.now(); rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; prendiOrdini(j.ordini); }
       const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito();
-      if(FOGLIO_CLAIM){ disegnaGestione(); disegnaPacchi(); } }
-    disegnaMod();
-  }).catch(() => { modAttesa = false; modErrore = 'Non riesco a collegarmi adesso. Riprova tra poco.'; disegnaMod(); });
+      if(FOGLIO_CLAIM){   // firmaOrdini = gli ordini che si vedono disegnati: se non si è potuto ridisegnare, ci riprova la rilettura dopo
+        if(!silenzioso){ disegnaGestione(); disegnaPacchi(); firmaOrdini = firma; }
+        else if(prendi && firma !== firmaOrdini && !staScrivendo('#gestione-esito, #pacchi-corpo')){ ridisegnaGestione(); firmaOrdini = firma; } } }
+    if(!silenzioso || !staScrivendo('#mod-corpo')) disegnaMod();
+  }).catch(() => { if(silenzioso) return; modAttesa = false; modErrore = 'Non riesco a collegarmi adesso. Riprova tra poco.'; disegnaMod(); });
+}
+/* gli ordini del sito col pannello aperto: ogni minuto, quando si torna sulla scheda e quando si riapre la pagina del pannello */
+let rilettura = false;
+function rileggiOrdini(){
+  if(rilettura || !SERVIZIO || !modPw() || !modLista || modAttesa || invioStati || rem.coda.length || document.hidden) return;
+  if(Date.now() - (rem.letti.pannello || 0) < 15000) return;
+  rilettura = true;
+  modChiedi('lista', undefined, true).finally(() => { rilettura = false; });
 }
 function disegnaMod(){
   const el = $('#mod-corpo'); if(!el) return;
@@ -3972,7 +4004,7 @@ const AZ = {
   'paga-sped': t => { const o = tuttiOrdini().find(x => x.codice === t.dataset.c); if(o){ o.spedPagata = true; if(!o.demo) scrivi('rk-ordini', st.ordini); } $('#traccia-esito').innerHTML = esitoTraccia(o); montaStampanti(); toast('Spedizione pagata (prova). Il pacco parte.'); },
   'vai-ordine': t => { st.ultimoOrdine = t.dataset.c; st.modoTraccia = 'codice'; },
   'modo-codice': () => { st.modoTraccia = 'codice'; },
-  'cerca-utente': t => { st.utente = t.dataset.u; const i = $('#t-utente'); if(i) i.value = st.utente; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(); },
+  'cerca-utente': t => { st.utente = t.dataset.u; const i = $('#t-utente'); if(i) i.value = st.utente; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(true); },
   'modo-utente': () => { st.modoTraccia = 'utente'; },
   'modo-traccia': t => { st.modoTraccia = t.dataset.m; const u = st.modoTraccia === 'utente';
     $('#pannello-utente').hidden = !u; $('#pannello-codice').hidden = u; $('#tab-utente').setAttribute('aria-selected', u); $('#tab-codice').setAttribute('aria-selected', !u); if(!u) montaStampanti(); },
@@ -4057,7 +4089,7 @@ document.addEventListener('submit', e => {
   
   if(f.id === 'f-avviso-set'){ const c = $('#a-email'), v = c.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ toast('Scrivi un\'email valida, per esempio nome@esempio.it'); c.focus(); return; }
     st.avvisiSet[f.dataset.id] = true; scrivi('rk-avvisi-set', st.avvisiSet); const b = $('#avviso-set'); if(b) b.outerHTML = avvisoSet(serie(f.dataset.id)); }
-  if(f.id === 'f-claim'){ st.utente = $('#t-utente').value || ''; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(); }
+  if(f.id === 'f-claim'){ st.utente = $('#t-utente').value || ''; $('#claim-esito').innerHTML = esitoClaim(st.utente); cercaClaimSito(true); }
   if(f.id === 'f-gestione'){ st.gf.u = $('#g-utente').value || ''; ridisegnaGestione(); $('#g-utente').blur(); }
   if(f.id === 'f-traccia'){
     
@@ -4066,7 +4098,7 @@ document.addEventListener('submit', e => {
       el.innerHTML = o ? esitoTraccia(o) : `<p class="nota">Non trovo un ordine con questo codice. Il codice è nella pagina «Claim ricevuto» e nell'email di conferma: inizia con RK- e ha 8 cifre. Puoi cercare anche con il tuo nome Instagram.</p>`;
       if(o){ st.ultimoOrdine = o.codice; montaStampanti(); } return !!o; };
     /* se non è su questo dispositivo si chiede al servizio (l'ordine fatto dal telefono si ritrova anche dal computer) */
-    if(!esito() && /^RK-\d{4}-\d{4}$/.test(c)){ $('#traccia-esito').innerHTML = '<p class="nota">Cerco l\'ordine…</p>'; leggiClaimSito({codice:c}).then(() => { if(($('#t-codice')?.value || '').trim().toUpperCase() === c) esito(); }); }
+    if(!esito() && /^RK-\d{4}-\d{4}$/.test(c)){ $('#traccia-esito').innerHTML = '<p class="nota">Cerco l\'ordine…</p>'; leggiClaimSito({codice:c}, true).then(() => { if(($('#t-codice')?.value || '').trim().toUpperCase() === c) esito(); }); }
   }
   if(f.id === 'f-richiesta'){
     const cosa = $('#r-cosa').value.trim(), em = $('#r-email').value.trim();
@@ -4077,6 +4109,13 @@ document.addEventListener('submit', e => {
   }
 });
 setInterval(() => { const c = $('#conto'); if(c) c.innerHTML = celleConto(c.dataset.iso); }, 1000);
+
+setInterval(() => { if(location.hash === '#pannello') rileggiOrdini(); }, 60000);
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) return;
+  if(location.hash === '#pannello') rileggiOrdini();
+  else if(location.hash === '#traccia' && st.modoTraccia === 'utente') cercaClaimSito();
+});
 window.addEventListener('hashchange', mostra);
 /* una foto che non si carica dal primo indirizzo riprova con quello di riserva (data-alt), una volta sola */
 document.addEventListener('error', e => { const i = e.target; if(i && i.tagName === 'IMG' && i.dataset.alt && !i.dataset.provato){ i.dataset.provato = '1'; i.src = i.dataset.alt; } }, true);
