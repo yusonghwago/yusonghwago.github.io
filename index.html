@@ -951,6 +951,15 @@ body{background:linear-gradient(180deg,var(--paper-3) 0,var(--paper) 640px,var(-
   .fila-set-testa b{font-size:.86rem}
 }
 
+.striscia-sped{margin:10px 0;padding:7px 12px;border-radius:10px;background:var(--butter);color:var(--butter-ink);font-size:.84rem;line-height:1.4;font-weight:600}
+.avviso-feste{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:var(--shade);animation:feste-in .25s var(--ease)}
+.avviso-feste-box{width:min(420px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:22px 20px 20px;border-radius:20px;background:var(--paper-2);color:var(--ink);box-shadow:0 18px 50px var(--shade);text-align:center}
+.avviso-feste-box h2{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.15;margin:10px 0 8px;color:var(--berry)}
+.avviso-feste-box p{margin:0 0 16px;line-height:1.5}
+.avviso-feste-box .btn{min-height:44px;width:100%}
+@keyframes feste-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.avviso-feste{animation:none}}
+
 </style>
 <div class="avviso"><div class="wrap"><span class="solo-largo">Dall'Italia a tutto il mondo</span><span>Una spedizione sola per tutti i tuoi preordini</span></div></div>
 <header class="testata">
@@ -1080,6 +1089,11 @@ const ERE = {GH6:'GOLDEN HOUR PART 6', GH5:'GOLDEN HOUR PART 5', GH4:'GOLDEN HOU
 const BANNER = {'hello82-royal':'foto/hello82-royal/banner.jpg'};
 
 const BANNER_HOME = 'foto/banner-home.jpg';
+
+const AVVISO_FESTE = {fino:'2027-01-07T23:59:00+01:00',
+  titolo:'Spedizioni durante le feste',
+  testo:'Fino al 7 gennaio le spedizioni partono solo tramite Vinted, che è tracciato: così si abbassa il rischio di buste perse durante le feste di Natale e Capodanno.',
+  cassa:'Fino al 7 gennaio le spedizioni partono solo tramite Vinted (tracciato), per non perdere buste durante le feste.'};
 
 /* varianti: [nome, card prenotate] */
 const v8 = (chiave, numeri=[]) => MEMBRI.map((m, i) => [m[chiave], numeri[i] ?? 0]);
@@ -1419,7 +1433,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "13/12/2026 12:12", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "13/12/2026 12:21", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -1902,6 +1916,11 @@ const INGLESE = {
   "Ho letto": "I've read", "come funzionano i preordini": "how pre-orders work", "e i termini di vendita.": "and the terms of sale.",
   "Posta ordinaria": "Standard mail", "Tracciata": "Tracked", "Spedizione Vinted": "Vinted shipping", "Tienimele da parte": "Keep them for me",
   "posta ordinaria": "standard mail", "tracciata": "tracked", "spedizione vinted": "Vinted shipping", "tienimele da parte": "keep them for me", "spedizione Vinted": "Vinted shipping",
+  
+  "Avviso": "Notice", "Spedizioni durante le feste": "Shipping over the holidays",
+  "Fino al 7 gennaio le spedizioni partono solo tramite Vinted, che è tracciato: così si abbassa il rischio di buste perse durante le feste di Natale e Capodanno.": "Until 7 January we only ship via Vinted, because it is tracked: this lowers the risk of letters getting lost over the Christmas and New Year holidays.",
+  "Fino al 7 gennaio le spedizioni partono solo tramite Vinted (tracciato), per non perdere buste durante le feste.": "Until 7 January we only ship via Vinted (tracked), so no letters get lost over the holidays.",
+  "Hai già pagato la spedizione con un ordine di prima? Puoi aggiungere altre card senza pagarla di nuovo: alla cassa scegli «Tienimele da parte».": "Already paid for shipping with an earlier order? You can add more cards without paying for it again: at checkout choose “Keep them for me”.",
   "Senza tracciamento.": "No tracking.", "Segui il pacco fino a casa. Solo in Europa, fino a 30 card.": "Track the parcel to your door. Europe only, up to 30 cards.",
   "Il costo lo calcola Vinted e lo paghi lì: ricevi le istruzioni.": "Vinted calculates the cost and you pay it there: you'll receive the instructions.",
   "Le tengo io e partono con il tuo prossimo claim: una spedizione sola.": "I'll keep them and they ship with your next claim: one shipment.",
@@ -3091,6 +3110,7 @@ function scheda(s){
     <div class="blocco">${barraSerie(s)}${barraTesto(s)}<p class="small muted">${s.chiude ? `Chiude ${dataLunga(s.chiude)}. Se alla chiusura non si arriva a ${s.soglia} card, il rimborso è completo.` : `La data di chiusura arriva a breve. Se alla chiusura non si arriva a ${s.soglia} card, il rimborso è completo.`}</p></div>
     ${gruppiHtml}
     <p class="small muted">Card sottili, come quelle degli album, lucide, angoli tondi.</p>
+    <p class="striscia-sped">${TESTO_TIENI}</p>
     <div class="totale-scheda"><div><span class="small muted">Totale card</span><br><strong id="tot-scheda" class="num">${eur(0)}</strong></div><button class="btn btn-pieno" id="btn-aggiungi" data-az="aggiungi" disabled>Aggiungi al carrello</button></div>
     <div class="blocco" style="margin-top:22px"><h2>Quando arriva</h2><div class="calendario">
       <div><b>${s.chiude ? dataBreve(s.chiude) : 'Data in arrivo'}</b>chiude il preordine</div><div><b>Subito dopo</b>le card vengono ordinate</div><div><b>${s.arrivo}</b>arrivano dalla stampa</div><div><b>Appena smistate</b>partono verso di te</div></div></div>`;
@@ -3284,7 +3304,7 @@ function cassa(){
         <div class="campo"><label for="c-citta">Città</label><input id="c-citta" autocomplete="address-level2"><span class="errore" id="e-citta"></span></div></div>
         <div class="campo"><label for="c-paese">Paese</label><select id="c-paese" autocomplete="country-name">${PAESI.map(p => `<option value="${esc(p)}">${p}</option>`).join('')}</select><span class="small muted">Le spedizioni qui sotto cambiano con il paese. Nord Africa e Medio Oriente sul Mediterraneo: scegli «${ALTRO_ZONA1}».</span></div>
       </fieldset>
-      <fieldset><legend>Come spediamo</legend><div class="opzioni" id="opz-sped">${opzioniSped('Italia')}</div></fieldset>
+      <fieldset><legend>Come spediamo</legend>${festeAttive() ? `<p class="striscia-sped">${AVVISO_FESTE.cassa}</p>` : ''}<p class="striscia-sped">${TESTO_TIENI}</p><div class="opzioni" id="opz-sped">${opzioniSped('Italia')}</div></fieldset>
       <fieldset><legend>Note per l'ordine</legend>
         <div class="campo"><label for="c-note">Vuoi aggiungere qualcosa? <span class="muted">Facoltativo</span></label><textarea id="c-note" rows="3" maxlength="${NOTE_MAX}" placeholder="Scrivi qui la tua nota"></textarea><span class="small muted">Ad esempio se vuoi unire questo ordine a un altro in un solo pacco.</span></div>
       </fieldset>
@@ -3960,11 +3980,25 @@ function mostra(){
   window.scrollTo(0, 0);
   aggiornaConta();
 }
+
+const TESTO_TIENI = 'Hai già pagato la spedizione con un ordine di prima? Puoi aggiungere altre card senza pagarla di nuovo: alla cassa scegli «Tienimele da parte».';
+const festeAttive = () => typeof AVVISO_FESTE !== 'undefined' && Date.now() < new Date(AVVISO_FESTE.fino).getTime();
+function avvisoFeste(){
+  if(!festeAttive() || $('.avviso-feste')) return;
+  try { if(sessionStorage.getItem('rk-feste')) return; } catch(e) {}
+  const d = document.createElement('div');
+  d.className = 'avviso-feste'; d.dataset.az = 'chiudi-feste';
+  d.innerHTML = `<div class="avviso-feste-box" role="dialog" aria-modal="true" aria-labelledby="avviso-feste-t"><span class="nastro-adesivo">Avviso</span><h2 id="avviso-feste-t">${esc(AVVISO_FESTE.titolo)}</h2><p>${esc(AVVISO_FESTE.testo)}</p><button class="btn btn-pieno" type="button" data-az="chiudi-feste">Ho capito</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector('button').focus({preventScroll:true});
+}
+function chiudiFeste(){ const d = $('.avviso-feste'); if(!d) return; d.remove(); try { sessionStorage.setItem('rk-feste', '1'); } catch(e) {} }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('su'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('su'), 3200); }
 function bodyClassi(){ for(const a of ANIMAZIONI) document.body.classList.toggle('anim-' + a.n, on(a.n)); }
 
 /* ---------- azioni ---------- */
 const AZ = {
+  'chiudi-feste': (t, e) => { if(t.classList.contains('avviso-feste') && e.target.closest('.avviso-feste-box')) return; chiudiFeste(); },
   'apri-carrello': apriCarrello,
   'chiudi-tutto': chiudiTutto,
   'apri-foglio': apriFoglio,
@@ -4049,7 +4083,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('touchstart', () => {}, {passive:true});
 document.addEventListener('keydown', e => {
-  if(e.key === 'Escape'){ chiudiTutto(); const z = $('#zoom'); if(z) z.hidden = true; }
+  if(e.key === 'Escape'){ chiudiTutto(); chiudiFeste(); const z = $('#zoom'); if(z) z.hidden = true; }
   if((e.key === 'Enter' || e.key === ' ') && e.target.id === 'bustina'){ e.preventDefault(); st.bustina?.apri(); }
 });
 document.addEventListener('change', e => {
@@ -4135,7 +4169,7 @@ if(tolteCarrello) scrivi('rk-carrello', st.carrello);
 const font = document.fonts ? Promise.all(['400 22px "Bagel Fat One"', '500 15px "DM Mono"'].map(f => document.fonts.load(f).catch(() => null))) : Promise.resolve();
 Lingua.dopo = () => { const y = scrollY; mostra(); scrollTo(0, y); };
 Lingua.parti();
-Promise.race([font, new Promise(r => setTimeout(r, 900))]).then(() => { bodyClassi(); mostra(); if(tolteCarrello) toast('Alcune card nel carrello non si possono più prendere: le ho tolte'); });
+Promise.race([font, new Promise(r => setTimeout(r, 900))]).then(() => { bodyClassi(); mostra(); avvisoFeste(); if(tolteCarrello) toast('Alcune card nel carrello non si possono più prendere: le ho tolte'); });
 })();
 
 </script>
