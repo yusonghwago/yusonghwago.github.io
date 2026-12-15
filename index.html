@@ -697,6 +697,8 @@ a,button,label,summary,[data-az]{-webkit-tap-highlight-color:transparent;touch-a
 .set-cifre b{font-size:1.15rem}
 .set-gest .tabella-box{background:var(--paper)}
 .set-gest td:first-child{white-space:normal;min-width:120px}
+@media (max-width:520px){.set-gest th,.set-gest td{padding:9px 7px}.set-gest th{letter-spacing:0;font-size:.66rem;white-space:normal;vertical-align:bottom}.set-gest th.n{font-family:inherit}.set-gest td:first-child{min-width:84px}}
+.chi-ordina{gap:6px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);overflow-wrap:anywhere}
 
 .riquadri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.riquadri{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
@@ -1080,7 +1082,7 @@ const prezzoSet = n => n * PREZZO_CARD;
 
 const CHIUSURA_HELLO82 = '2026-11-30T11:12:00+01:00';
 
-const CHIUSURA_DIC16 = '2026-12-16T23:59:00+01:00';
+const CHIUSURA_GEN7 = '2027-01-07T23:59:00+01:00';
 
 const MOSTRA_RISTAMPE = false;
 
@@ -1103,24 +1105,24 @@ const pezzi = o => Object.entries(o);
 const SERIE = [
 
   {id:'hello82-woof', nome:'HELLO82 WOOF VER.', era:'GH6', tema:'sorbet', stato:'aperto', fase:0, nuova:true, negozio:'Hello82',
-   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'La versione Woof di Hello82, una card per membro.',
    gruppi:[{nome:'', varianti:v8('breve')}]},
   
   {id:'hello82-boyfriend', nome:'HELLO82 BOYFRIEND VER.', era:'GH6', tema:'pink', stato:'aperto', fase:0, negozio:'Hello82',
-   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'La versione Boyfriend di Hello82, una card per membro.',
    gruppi:[{nome:'', varianti:v8('breve')}]},
   {id:'hello82-head-spin', nome:'HELLO82 HEAD SPIN UNIT', era:'GH6', tema:'star', stato:'aperto', fase:0, negozio:'Hello82',
-   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro unit Head Spin di Hello82.',
    gruppi:[{nome:'', varianti:lista(['HJ+JH','YS+YH','SN+SH','MG+WY'])}]},
   {id:'makestar-angel-devil', nome:'MAKESTAR LUCKY DRAW · ANGEL DEVIL UNIT', era:'GH6', tema:'pink', stato:'aperto', fase:0, negozio:'Makestar',
-   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro unit Angel Devil del lucky draw di Makestar.',
    gruppi:[{nome:'', varianti:lista(['WY+SN','HJ+JH','MG+YH','YS+SH'])}]},
   {id:'makestar-cross', nome:'MAKESTAR CROSS UNITS', era:'GH4', tema:'wind', stato:'aperto', fase:0, negozio:'Makestar',
-   chiude:CHIUSURA_DIC16, arrivo:'da definire', persone:0, soglia:30,
+   chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'Le quattro Cross Units di Makestar.',
    gruppi:[{nome:'', varianti:lista(['MG+YH','YS+JH','SH+SN','HJ+WY'])}]},
   
@@ -1433,7 +1435,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "13/12/2026 12:21", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
+const FOGLIO = {"aggiornato": "15/12/2026 09:01", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 846, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2352,7 +2354,7 @@ const st = {
   recensioni: leggi('rk-recensioni', []),
   tolti: leggi('rk-tolti', {}),
   gf: {u:'', t:'', f:''}, gMostra: 15, gElimina: null,
-  gVista: 'set', gAperti: new Set(),
+  pAperti: new Set(), gVista: 'set', gAperti: new Set(),
 };
 /* carrelli salvati prima del 27/11 20:30: gli ultimi pezzi avevano il prezzo vecchio */
 st.carrello.forEach(r => { const s = r.serie && !r.set && serie(r.serie); if(s && s.stato === 'ultimi') r.unit = prezzoCard(s); });
@@ -3667,7 +3669,59 @@ function tabellaStampa(){
       <tbody>${righe.length ? righe.map(x => `<tr><td>${x.g ? `<span class="small muted">${esc(x.g)}</span> ` : ''}<span class="mono">${esc(nomeCard(x.v))}</span></td><td class="n">${x.n}</td><td class="n">${x.stampa}</td><td class="n">${x.stampa - x.n}</td></tr>`).join('') : '<tr><td colspan="4">Ancora nessuna card prenotata.</td></tr>'}</tbody>
       <tfoot><tr><td>Totale</td><td class="n">${tot('n')}</td><td class="n">${tot('stampa')}</td><td class="n">${tot('stampa') - tot('n')}</td></tr></tfoot></table></div>`;
 }
+
+const claimOra = () => FOGLIO_CLAIM ? tuttiClaim() : claimDalSito().filter(c => !toltiDi(c)[c.k]);
+const nOrdini = cc => new Set(cc.map(c => c.sito || c.k)).size;
+const chiOrdina = (id, n, righe) => { const aperto = st.pAperti.has(id);
+  return `<button class="btn btn-linea btn-mini" type="button" data-az="p-chi" data-k="${esc(id)}" aria-expanded="${aperto}" style="align-self:flex-start">${aperto ? 'Chiudi gli ordini' : `Guarda chi ha ordinato (${n})`}</button>
+    ${aperto ? `<div class="pila chi-ordina">${righe.join('')}<p class="small muted">Stato delle card, pagamento e spedizione di ogni ordine si cambiano più sotto, in «Ordini dei clienti».</p></div>` : ''}`; };
+function bloccoPreordine(s, claim){
+  const cc = claim.filter(c => c.s === s.id), {items, card, aParole} = contaSet(cc), per = new Map(items.map(x => [x.item, x]));
+  const righe = varianti(s).map(x => { const k = chiaveItem(x.g, x.v), y = per.get(k); per.delete(k); return {g:x.g, nome:nomeCard(x.v), n:y ? y.n : 0, u:y ? y.u.size : 0}; });
+  for(const y of per.values()) righe.push({g:'', nome:nomiNelTesto(y.item), n:y.n, u:y.u.size});
+  const persone = new Set(cc.map(c => c.u)).size, euro = cc.reduce((a, c) => a + (c.tot || 0), 0), ord = nOrdini(cc);
+  const daOrdinare = n => Math.ceil(n / STAMPA_A_MULTIPLI) * STAMPA_A_MULTIPLI;
+  return `<div class="cliente-gest set-gest">
+    <div class="tessera-riga" style="flex-wrap:wrap"><h3>${esc(s.nome)}</h3>${s.chiude ? `<span class="chip chip-presto">Chiude il ${dataBreve(s.chiude)}</span>` : '<span class="chip chip-aperto">Preordine aperto</span>'}</div>
+    <div class="set-cifre"><span><b class="num">${ord}</b> ${ord === 1 ? 'ordine' : 'ordini'}</span><span><b class="num">${persone}</b> ${persone === 1 ? 'persona' : 'persone'}</span><span><b class="num">${card}</b> ${card === 1 ? 'card prenotata' : 'card prenotate'}</span>${euro ? `<span><b class="num">${eur(euro)}</b></span>` : ''}</div>
+    <div class="tabella-box"><table><thead><tr><th>Card</th><th class="n">Prenotate</th><th class="n">Persone</th><th class="n">Da ordinare</th></tr></thead>
+      <tbody>${righe.map(x => `<tr><td>${x.g ? `<span class="small muted">${esc(x.g)}</span> ` : ''}${esc(x.nome)}</td><td class="n">${x.n}</td><td class="n">${x.u}</td><td class="n">${daOrdinare(x.n)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>Totale</td><td class="n">${card}</td><td class="n">${persone}</td><td class="n">${righe.reduce((a, x) => a + daOrdinare(x.n), 0)}</td></tr></tfoot></table></div>
+    ${aParole ? `<p class="small muted">${aParole === 1 ? '1 claim è scritto a parole nel foglio: non entra nel conto.' : `${aParole} claim sono scritti a parole nel foglio: non entrano nel conto.`}</p>` : ''}
+    ${cc.length ? chiOrdina('s:' + s.id, ord, cc.map(c => `<span class="small"><b>${esc(c.u)}</b> · ${esc(nomiNelTesto(c.cosa || ''))}${c.tot != null ? ' · ' + eur(c.tot) : ''}${c.sito ? ` · <span class="mono">${esc(c.sito)}</span>` : ' · dal foglio'}</span>`)) : '<p class="small muted">Ancora nessun ordine per questo set.</p>'}
+  </div>`;
+}
+
+function pezziHolder(c, p){
+  if(!c.righe) return 0;
+  const nome = p.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return c.righe.reduce((a, r) => {
+    if(r.serie || r.custom || typeof r.nome !== 'string') return a;
+    if(r.intero){ let n = 0; for(const m of r.nome.matchAll(new RegExp('(?:(\\d+)\\s*[×x]\\s*)?(?:pre-order )?photocard holder · ' + nome, 'gi'))) n += +m[1] || 1; return a + n; }
+    return /photocard holder · /i.test(r.nome) && r.nome.endsWith('· ' + p.nome) ? a + r.qta : a; }, 0);
+}
+function bloccoHolder(p, claim){
+  const ord = claim.map(c => ({c, q:pezziHolder(c, p)})).filter(x => x.q > 0);
+  const pezzi = ord.reduce((a, x) => a + x.q, 0), persone = new Set(ord.map(x => x.c.u)).size, n = nOrdini(ord.map(x => x.c));
+  const stato = p.preorder ? (holderPreAperto(p) ? (p.chiude ? `<span class="chip chip-presto">Chiude il ${dataBreve(p.chiude)}</span>` : '<span class="chip chip-aperto">Preordine aperto</span>') : '<span class="chip chip-chiuso">Pre-order chiuso</span>')
+    : p.venduto ? '<span class="chip chip-chiuso">Venduto</span>' : p.vinted ? '<span class="chip chip-ultimi">Solo su Vinted</span>' : '<span class="chip chip-aperto">In vendita</span>';
+  return `<div class="cliente-gest set-gest">
+    <div class="tessera-riga" style="flex-wrap:wrap"><h3>${esc(p.nome)}</h3>${stato}</div>
+    ${p.vinted && !p.preorder ? `<p class="small muted">${p.venduto ? 'Venduto.' : `In stock: ${p.stock || 1} ${(p.stock || 1) === 1 ? 'pezzo' : 'pezzi'}${p.prezzo != null ? ' · ' + eur(p.prezzo) : ''}.`} Si vende su Vinted, non passa dalla cassa del sito: qui non arrivano ordini.</p>`
+      : `<div class="set-cifre"><span><b class="num">${pezzi}</b> ${pezzi === 1 ? 'pezzo ordinato' : 'pezzi ordinati'}</span><span><b class="num">${n}</b> ${n === 1 ? 'ordine' : 'ordini'}</span><span><b class="num">${persone}</b> ${persone === 1 ? 'persona' : 'persone'}</span>${pezzi && p.prezzo != null ? `<span><b class="num">${eur(pezzi * p.prezzo)}</b></span>` : ''}</div>
+    ${ord.length ? chiOrdina('h:' + p.id, n, ord.map(x => `<span class="small"><b>${esc(x.c.u)}</b> · ${x.q} ${x.q === 1 ? 'pezzo' : 'pezzi'}${x.c.sito ? ` · <span class="mono">${esc(x.c.sito)}</span>` : ''}</span>`)) : '<p class="small muted">Ancora nessun ordine.</p>'}`}
+  </div>`;
+}
+function preordiniPannello(){
+  const claim = claimOra(), set = SERIE.filter(s => s.stato === 'aperto' && !s.nascosta && aperta(s));
+  const senzaPw = SERVIZIO && !rem.dentro, vecchio = SERVIZIO && rem.dentro && !rem.v2;
+  return `${senzaPw ? `<p class="nota"><b>Per vedere gli ordini fatti dal sito entra con la password.</b> Senza password qui sotto restano a zero. <button class="btn-testo" type="button" data-az="p-password">Scrivi la password</button></p>`
+      : vecchio ? '<p class="nota"><b>Gli ordini del sito non arrivano ancora qui:</b> serve la versione nuova del codice nel tuo foglio.</p>' : ''}
+    ${set.length ? set.map(s => bloccoPreordine(s, claim)).join('') : '<p class="nota">Nessun set con il pre-order aperto adesso.</p>'}
+    ${HOLDER.length ? `<h3 style="font-size:1.1rem;margin-top:8px">Photocard holder</h3>${HOLDER.map(p => bloccoHolder(p, claim)).join('')}` : ''}`;
+}
 function aggiornaConti(){
+  const pp = $('#preordini-pannello'); if(pp) pp.innerHTML = preordiniPannello();
   const c = $('#cifre-pannello'); if(c) c.innerHTML = cifrePannello();
   const t = $('#stampa-corpo'); if(t) t.innerHTML = tabellaStampa();
   $$('[data-conto-serie]').forEach(el => { const s = serie(el.dataset.contoSerie); if(s) el.textContent = testoContoSerie(s); });
@@ -3678,6 +3732,10 @@ function pannello(){
   const html = `<div class="wrap" data-solo-it><div class="pagina-testa"><span class="nastro-adesivo">Area riservata</span><h1>Il tuo pannello</h1><p>Tutti gli ordini, divisi per set: per ogni set vedi quante card sono prenotate, card per card, e sotto i claim. Per ogni claim aggiorni lo stato delle card (arrivato, imballato, spedito…), il pagamento e il codice di spedizione: il cliente lo vede quando cerca il suo nome in «I miei claim».</p></div>
   <div class="pila" style="gap:28px;padding-block:20px 72px">
     <div class="cifre" id="cifre-pannello">${cifrePannello()}</div>
+    <section class="pila" id="sez-preordini"><h2 style="font-size:1.3rem">Set in pre-order e photocard holder</h2>
+      <p class="small muted">Quanti ordini sono arrivati finora e di quali card, set per set. Sotto, i photocard holder. Si aggiorna da solo con gli ordini della cassa del sito.</p>
+      <div id="preordini-pannello" class="pila" style="gap:14px">${preordiniPannello()}</div>
+    </section>
     ${SERVIZIO ? `<section class="pila" id="mod-recensioni"><h2 style="font-size:1.3rem">Recensioni dal sito</h2>
       <p class="small muted">Le recensioni scritte dai clienti arrivano qui. Sul sito compaiono solo quelle che approvi.</p>
       <div id="mod-corpo" class="pila" style="gap:14px"></div></section>` : ''}
@@ -3727,6 +3785,7 @@ function modChiedi(op, id, silenzioso){
       const firma = rem.v2 ? JSON.stringify(j.ordini) : '', prendi = rem.v2 && !(silenzioso && (rem.coda.length || invioStati));
       if(prendi){ rem.letti.pannello = Date.now(); rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; prendiOrdini(j.ordini); }
       const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito();
+      if(!FOGLIO_CLAIM) aggiornaConti();   // senza il foglio dei claim la sezione dei pre-order si aggiorna lo stesso
       if(FOGLIO_CLAIM){   // firmaOrdini = gli ordini che si vedono disegnati: se non si è potuto ridisegnare, ci riprova la rilettura dopo
         if(!silenzioso){ disegnaGestione(); disegnaPacchi(); firmaOrdini = firma; }
         else if(prendi && firma !== firmaOrdini && !staScrivendo('#gestione-esito, #pacchi-corpo')){ ridisegnaGestione(); firmaOrdini = firma; } } }
@@ -4024,7 +4083,7 @@ const AZ = {
   'mod-op': t => { if(!modAttesa) modChiedi(t.dataset.op, t.dataset.id); },
   'mod-aggiorna': () => { if(!modAttesa) modChiedi('lista'); },
   'mod-esci': () => { rem.ordini.clear(); rem.gest = {}; rem.tolti = {}; rem.letti = {}; rem.coda.length = 0; rem.v2 = rem.dentro = false; modLista = null; modErrore = ''; try { sessionStorage.removeItem('rk-pannello'); } catch(e) {} disegnaMod();
-    const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito(); if(FOGLIO_CLAIM){ disegnaGestione(); disegnaPacchi(); } },
+    const n = $('#nota-ordini-sito'); if(n) n.innerHTML = notaOrdiniSito(); if(FOGLIO_CLAIM){ disegnaGestione(); disegnaPacchi(); } else aggiornaConti(); },
   'zoom': t => { const z = $('#zoom'); z.querySelector('img').src = t.dataset.src; z.hidden = false; },
   'zoom-chiudi': () => { $('#zoom').hidden = true; },
   'lingua': t => Lingua.imposta(t.dataset.l),
@@ -4051,6 +4110,8 @@ const AZ = {
   'g-ripristina': t => { const c = claimCompresiTolti().find(x => x.k === t.dataset.k); if(c) annullaModifiche(c); else delete st.gest[t.dataset.k]; salvaGestione(); ridisegnaGestione(); toast(c && c.sito ? 'Modifiche annullate' : 'Tornato come nel foglio'); },
   'g-altri': () => { st.gMostra += 15; ridisegnaGestione(); },
   'g-vista': t => { st.gVista = t.dataset.v === 'cliente' ? 'cliente' : 'set'; disegnaGestione(); },
+  'p-chi': t => { const k = t.dataset.k; if(st.pAperti.has(k)) st.pAperti.delete(k); else st.pAperti.add(k); aggiornaConti(); },
+  'p-password': () => { const el = $('#mod-pw'); if(el){ el.scrollIntoView({block:'center'}); el.focus(); } },
   'g-set': t => { const k = t.dataset.k; if(st.gAperti.has(k)) st.gAperti.delete(k); else st.gAperti.add(k); ridisegnaGestione(); },
   'g-vedi': t => { st.utente = t.dataset.u; st.modoTraccia = 'utente'; location.hash = 'traccia'; },
   'g-elimina': t => { st.gElimina = t.dataset.k; ridisegnaGestione(); },
