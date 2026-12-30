@@ -1084,6 +1084,8 @@ const CHIUSURA_HELLO82 = '2026-11-30T11:12:00+01:00';
 
 const CHIUSURA_GEN7 = '2027-01-07T23:59:00+01:00';
 
+const APERTURA_BEATROAD = '2026-12-29T11:00:00+01:00';
+
 const MOSTRA_RISTAMPE = false;
 
 const ERE = {GH6:'GOLDEN HOUR PART 6', GH5:'GOLDEN HOUR PART 5', GH4:'GOLDEN HOUR PART 4'};
@@ -1104,6 +1106,11 @@ const pezzi = o => Object.entries(o);
 
 const SERIE = [
 
+  
+  {id:'beatroad-snowman', nome:'BEATROAD SNOWMAN VER.', era:'GH6', tema:'wind', stato:'presto', apre:APERTURA_BEATROAD, home:true, nuova:true, negozio:'Beatroad',
+   arrivo:'da definire', persone:0, soglia:30,
+   frase:'La versione Snowman di Beatroad, una card per membro.',
+   gruppi:[{nome:'', varianti:v8('breve')}]},
   {id:'hello82-woof', nome:'HELLO82 WOOF VER.', era:'GH6', tema:'sorbet', stato:'aperto', fase:0, nuova:true, negozio:'Hello82',
    chiude:CHIUSURA_GEN7, arrivo:'da definire', persone:0, soglia:30,
    frase:'La versione Woof di Hello82, una card per membro.',
@@ -1303,6 +1310,8 @@ const FOTO = {
   
   ...FOTO_OTTO('hello82-woof'),
   ...FOTO_OTTO('hello82-boyfriend'),
+  
+  ...FOTO_ELENCO('beatroad-snowman', [['HONG', 'HONG'], ['HWA', 'HWA'], ['YEO', 'YEO'], ['SAN', 'SAN'], ['MIN', 'MIN'], ['WOO', 'WOO'], ['JJONG', 'JJONG']]),
   ...FOTO_ELENCO('hello82-head-spin', [['HJ+JH', 'HJJH'], ['YS+YH', 'YSYH'], ['SN+SH', 'SNSH'], ['MG+WY', 'MGWY']]),
   ...FOTO_ELENCO('makestar-angel-devil', [['WY+SN', 'WYSN'], ['HJ+JH', 'HJJH'], ['MG+YH', 'MGYH'], ['YS+SH', 'YSSH']]),
   ...FOTO_ELENCO('makestar-cross', [['MG+YH', 'MGYH'], ['YS+JH', 'YSJH'], ['SH+SN', 'SHSN'], ['HJ+WY', 'HJWY']]),
@@ -1332,6 +1341,7 @@ const DORSI = {
   /* 1/12/2026, coming soon */
   'hello82-woof': 'foto/hello82-woof/dorso.jpg', 'hello82-head-spin': 'foto/hello82-head-spin/dorso.jpg',
   'hello82-boyfriend': 'foto/hello82-boyfriend/dorso.jpg',   // 12/12/2026
+  'beatroad-snowman': 'foto/beatroad-snowman/dorso.jpg',
   'makestar-angel-devil': 'foto/makestar-angel-devil/dorso.jpg', 'makestar-cross': 'foto/makestar-cross/dorso.jpg',
 };
 
@@ -1435,7 +1445,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "18/12/2026 00:15", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 881, "utenti": 379};
+const FOGLIO = {"aggiornato": "30/12/2026 20:24", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 881, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2235,6 +2245,17 @@ INGLESE_REGOLE.push(
   [/^Chiudono il (.+)$/, m => 'All close ' + m[1]],
 );
 
+Object.assign(INGLESE, {
+  "Pre-order in arrivo": "Pre-order coming soon",
+  "Guarda il set": "See the set",
+  "La versione Snowman di Beatroad, una card per membro.": "The Snowman version of Beatroad, one card per member.",
+});
+INGLESE_REGOLE.push(
+  [/^Apre il (.+)$/, m => 'Opens ' + m[1]],
+  [/^apre (.+)$/, m => 'opens ' + m[1]],
+  [/^Il pre-order apre (.+): da quel momento qui scegli le card\.$/, m => `The pre-order opens ${m[1]}: from then on you can pick your cards here.`],
+);
+
 const Lingua = (() => {
   let L = 'en';
   try { L = localStorage.getItem('rk-lingua') || 'en'; } catch(e) {}
@@ -2532,13 +2553,20 @@ function mancano(iso){ const ms = new Date(iso) - Date.now(); if(ms <= 0) return
   return {g:Math.floor(ms/864e5), h:Math.floor(ms%864e5/36e5), m:Math.floor(ms%36e5/6e4), s:Math.floor(ms%6e4/1e3)}; }
 
 const aperta = s => s.stato === 'aperto' && faseSerie(s) === 0 && (!s.chiude || !!mancano(s.chiude));
+
+function aprePreordini(){
+  let cambiato = false;
+  SERIE.forEach(s => { if(s.apre && s.stato === 'presto' && !mancano(s.apre)){ s.stato = 'aperto'; if(s.fase == null) s.fase = 0; cambiato = true; } });
+  return cambiato;
+}
+aprePreordini();
 const dataBreve = iso => new Date(iso).toLocaleDateString(Lingua.locale(), {day:'numeric', month:'short'});
 const dataLunga = iso => new Date(iso).toLocaleDateString(Lingua.locale(), {weekday:'long', day:'numeric', month:'long'}) + (Lingua.en() ? ' at ' : ' alle ') + new Date(iso).toLocaleTimeString(Lingua.locale(), {hour:'2-digit', minute:'2-digit'});
 
 function chip(s){
   if(s.stato === 'ultimi') return `<span class="chip chip-ultimi">${rimastiTot(s) === 1 ? 'Ne resta 1' : rimastiTot(s) ? 'Ne restano ' + rimastiTot(s) : 'Finite'}</span>`;
   if(s.stato === 'chiuso') return `<span class="chip chip-chiuso">Chiusa</span>`;
-  if(s.stato === 'presto') return `<span class="chip chip-presto">Coming soon</span>`;
+  if(s.stato === 'presto') return s.apre && mancano(s.apre) ? `<span class="chip chip-aperto">Apre il ${dataBreve(s.apre)}</span>` : `<span class="chip chip-presto">Coming soon</span>`;
   if(!aperta(s)) return `<span class="chip chip-chiuso">${FASI[Math.max(1, faseSerie(s))].nome}</span>`;
   if(!s.chiude) return `<span class="chip chip-aperto">Preordine aperto</span>`;
   const m = mancano(s.chiude);
@@ -2552,11 +2580,12 @@ const barraSerie = s => barra(prenotate(s), s.soglia, `${prenotate(s)} card pren
 function barraTesto(s){
   return `<div class="barra-testo"><span>${prenotate(s) ? `<strong class="num">${prenotate(s)}</strong> card da <strong class="num">${s.persone}</strong> persone` : 'Pre-order appena aperto'}</span><span>${prenotate(s) >= s.soglia ? '<strong>Stampa confermata</strong>' : 'La stampa parte da ' + s.soglia}</span></div>`;
 }
-function celleConto(iso){
+/* tipo 'apre' (28/12/2026): conto alla rovescia dell'apertura di un pre-order invece che della chiusura */
+function celleConto(iso, tipo){
   const m = mancano(iso);
-  if(!m) return '<span class="chip chip-chiuso">Preordine chiuso</span>';
+  if(!m) return tipo === 'apre' ? '<span class="chip chip-aperto">Preordine aperto</span>' : '<span class="chip chip-chiuso">Preordine chiuso</span>';
   return [['g','giorni'],['h','ore'],['m','min'],['s','sec']].map(([k, l]) => `<div class="cella"><b class="num">${String(m[k]).padStart(2,'0')}</b><small>${l}</small></div>`).join('')
-    + `<span class="small muted">chiude ${dataLunga(iso)}</span>`;
+    + `<span class="small muted">${tipo === 'apre' ? 'apre' : 'chiude'} ${dataLunga(iso)}</span>`;
 }
 
 /* ---------- componenti ---------- */
@@ -2663,7 +2692,25 @@ function home(){
   const h = attivi.find(s => s.nuova) || attivi[0];
   
   const sp = !h && presto.length > 0;
-  const vetrina = h || presto[0] || SERIE.find(s => visibile(s));
+  
+  const drop = SERIE.find(s => s.home && visibile(s) && (s.stato === 'presto' || aperta(s)));
+  const prima = !!(drop && drop.stato === 'presto');
+  const vetrina = drop || h || presto[0] || SERIE.find(s => visibile(s));
+  const prestoRiga = presto.filter(s => s !== drop);
+  const heroDrop = drop ? `<section class="hero hero-drop"><div class="wrap">
+    <div>
+      <span class="nastro-adesivo">${prima ? 'Pre-order in arrivo' : 'Nuovo pre-order'}</span>
+      <h1 class="h1-lungo" translate="no">${esc(drop.nome)}</h1>${eraTag(drop, true)}
+      ${drop.frase ? `<p class="sotto">${esc(drop.frase)}</p>` : ''}
+      ${prima && mancano(drop.apre) ? `<div class="conto-rovescia" data-iso="${drop.apre}" data-tipo="apre">${celleConto(drop.apre, 'apre')}</div>`
+        : !prima && drop.chiude ? `<div class="conto-rovescia" data-iso="${drop.chiude}">${celleConto(drop.chiude)}</div>`
+        : !prima ? `<p class="sotto">Pre-order aperto. La data di chiusura arriva a breve.</p>` : ''}
+      <div class="hero-azioni">${prima ? `<a class="btn btn-pieno" href="#p-${drop.id}">Guarda il set</a><a class="btn btn-linea" href="#coming-soon">Coming soon</a>`
+        : `<a class="btn btn-pieno" href="#p-${drop.id}">Fai il tuo claim</a><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a>`}</div>
+      <p class="hero-come"><button class="btn-testo" data-az="apri-foglio">Come funziona un pre-order</button></p>
+    </div>
+    <div class="hero-carte" id="hero-carte" aria-label="Le card di ${esc(drop.nome)}"></div>
+  </div></section>` : '';
   
   const sfondo = '';   // era BANNER_HOME || BANNER[vetrina.id] || DORSI[vetrina.id] (grafica del 29/11)
   const copertine = l => l.map((s, i) => copertina(s, i));
@@ -2694,7 +2741,7 @@ function home(){
       <p class="hero-come"><button class="btn-testo" data-az="apri-foglio">Come funziona un pre-order</button></p>
     </div>
     <a class="hero-holder-foto" href="#holder" translate="no" aria-label="${esc(hHome.nome)} · photocard holder"><img src="${hHome.foto[0]}" alt="${esc(hHome.nome)} · photocard holder" draggable="false"></a>
-    ${presto.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(presto, true)}</div>` : ''}
+    ${prestoRiga.length ? `<div class="hero-presto-riga"><span class="small muted">Coming soon · aprono a breve</span>${mazzi(prestoRiga, true)}</div>` : ''}
   </div></section>
   ${attivi.length ? `<section class="sez-set" aria-labelledby="t-set"><div class="wrap">
     <div class="sez-set-testa"><h2 id="t-set">Card in pre-order</h2>
@@ -2704,7 +2751,8 @@ function home(){
     <div class="wrap sez-set-fondo"><a class="btn btn-linea" href="#preordini">Tutti i pre-order</a></div>
   </section>` : ''}` : '';
   const html = `
-  ${heroHolder || (sp ? `<section class="hero hero-scorre">
+  ${heroDrop}
+  ${heroHolder || (drop ? '' : sp ? `<section class="hero hero-scorre">
     <div class="wrap"><div>
       <span class="nastro-adesivo">Prossimi pre-order</span>
       <h1>Coming soon</h1>
@@ -2776,7 +2824,7 @@ ${reelHome()}
       else fp.innerHTML = `<div class="wrap"><div class="fila-ferma">${carteP.map(c => `<a class="pc" href="${c.href}" data-az="vai-card" data-id="${esc(c.id)}" data-v="${esc(c.v)}" data-g="${esc(c.g)}" aria-label="${esc(c.nome)}"><img src="${c.src}" alt="" draggable="false"></a>`).join('')}</div></div>`;
     }
     if(hc){
-      const carteH = varianti(vetrina).slice(0, 8).map(x => img(vetrina, x.v, x.g));
+      const carteH = carteFoto(vetrina).slice(0, 8).map(x => img(vetrina, x.v, x.g));   // solo card con la foto vera (28/12: Beatroad senza Yunho)
       if(on(1)) Anim.ventaglio(hc, carteH);
       else hc.innerHTML = `<div class="carte-ferme">${carteH.slice(0, 3).map(s => pc(s)).join('')}</div>`;
     }
@@ -3122,7 +3170,9 @@ function scheda(s){
     ${gruppiHtml}
     <div class="totale-scheda"><div><span class="small muted">Totale card</span><br><strong id="tot-scheda" class="num">${eur(0)}</strong></div><button class="btn btn-pieno" id="btn-aggiungi" data-az="aggiungi" disabled>Aggiungi al carrello</button></div>`;
   } else if(s.stato === 'presto'){
-    corpo = `<div class="blocco"><p>Serie annunciata nelle storie: il pre-order non è ancora aperto. Quando apre, qui trovi il conto alla rovescia e scegli le card.</p>
+    corpo = `<div class="blocco">${s.apre && mancano(s.apre) ? `<p>Il pre-order apre ${dataLunga(s.apre)}: da quel momento qui scegli le card.</p>
+      <div class="conto-rovescia" data-iso="${s.apre}" data-tipo="apre" style="margin-top:12px">${celleConto(s.apre, 'apre')}</div>`
+      : `<p>Serie annunciata nelle storie: il pre-order non è ancora aperto. Quando apre, qui trovi il conto alla rovescia e scegli le card.</p>`}
       <p style="margin-top:10px">Segui <a href="https://www.instagram.com/yusonghwago/" target="_blank" rel="noopener">@yusonghwago</a> su Instagram per sapere quando apre.</p></div>
       ${avvisoSet(s)}
       <div class="blocco"><h2>Cosa c'è</h2><p class="small muted">${elencoVarianti(s)}</p></div>`;
@@ -4203,7 +4253,13 @@ document.addEventListener('submit', e => {
     $('#box-richiesta').innerHTML = `<h3>Richiesta ricevuta</h3><p>Hai chiesto ${Math.max(1, +$('#r-quante').value || 1)} card. Le richieste online partono a breve: per ora mandala su Instagram a @yusonghwago.</p>`;
   }
 });
-setInterval(() => { const c = $('#conto'); if(c) c.innerHTML = celleConto(c.dataset.iso); }, 1000);
+/* tutti i conti alla rovescia della pagina (28/12/2026: anche quello dell'apertura, data-tipo="apre"); quando un pre-order apre,
+   la home, le collezioni e la sua scheda si ridisegnano da sole */
+setInterval(() => {
+  document.querySelectorAll('.conto-rovescia[data-iso]').forEach(c => { c.innerHTML = celleConto(c.dataset.iso, c.dataset.tipo); });
+  if(aprePreordini()){ const h = location.hash.slice(1) || 'home';
+    if(['home', 'preordini', 'coming-soon'].includes(h) || SERIE.some(s => s.apre && h === 'p-' + s.id)) mostra(); }
+}, 1000);
 
 setInterval(() => { if(location.hash === '#pannello') rileggiOrdini(); }, 60000);
 document.addEventListener('visibilitychange', () => {
