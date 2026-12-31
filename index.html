@@ -1076,6 +1076,8 @@ const HOLDER = [
     foto:['foto/holder/zero-to-all-europe-1.jpg'], testo:'105 × 75 mm, con 1 photocard random.'},
 ];
 const REGALO_OGNI = 20;
+
+const SERIE_PUNTI = ['hello82-woof', 'hello82-boyfriend', 'hello82-head-spin', 'makestar-angel-devil', 'makestar-cross', 'beatroad-snowman'];
 const SOGLIA_RISTAMPA = 10;
 const STAMPA_A_MULTIPLI = 10;
 const prezzoSet = n => n * PREZZO_CARD;
@@ -1445,7 +1447,7 @@ const ANIMAZIONI = [
   {n:10, nome:'Dalla stampante', acceso:true, dove:'Nel tracciamento, quando l\'ordine è in stampa.', testo:'La card esce dalla stampante riga per riga, con la luce che scorre.'},
 ];
 
-const FOGLIO = {"aggiornato": "30/12/2026 20:24", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 881, "utenti": 379};
+const FOGLIO = {"aggiornato": "31/12/2026 01:32", "go": {"GH3 ALL POBS": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR US POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR MEXICO POP UP": {"quando": "", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MATZ THE SILENT SOUL": {"quando": "September", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "8ROOM UNITS": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "DOWNLOAD SET": {"quando": "October", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "MAKESTAR 3.0": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "BROADCAST SET": {"quando": "November", "claims closed": true, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": false}, "HELLO82 GUILTY, BLOSSOMING, DIVA, ROYAL VER.": {"quando": "December", "claims closed": true, "claims open": false, "ordered": false, "arrived": false, "packed": false, "shipped": false}, "SEONGHWA NOT OKAY REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "GIANNA BOYFRIEND MAGAZINE": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "FROMM BOOTH + MAKESTAR 4.0 + CUSTOM REPLICAS": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}, "SEONGHWA BIRTHDAY GIFT SET": {"quando": "", "claims closed": false, "claims open": false, "ordered": true, "arrived": true, "packed": true, "shipped": true}}, "claim": 881, "utenti": 379};
 
 const Carte = (() => {
   const W = 330, H = 510;
@@ -2256,6 +2258,25 @@ INGLESE_REGOLE.push(
   [/^Il pre-order apre (.+): da quel momento qui scegli le card\.$/, m => `The pre-order opens ${m[1]}: from then on you can pick your cards here.`],
 );
 
+Object.assign(INGLESE, {
+  "La tua carta punti": "Your loyalty card",
+  "Ogni card pagata vale un punto. A {n} punti ricevi una card in regalo, poi la carta riparte da zero.": "Every paid card is worth one point. At {n} points you get a free card, then your loyalty card starts again from zero.",
+  "{n} punti su {n}": "{n} points of {n}",
+  "Sei a {n} punto su {n}.": "You're at {n} point of {n}.",
+  "Sei a {n} punti su {n}.": "You're at {n} points of {n}.",
+  "Hai anche {n} card da pagare: diventa un punto quando è pagata.": "You also have {n} card to pay: it becomes a point once it's paid.",
+  "Hai anche {n} card da pagare: diventano punti quando sono pagate.": "You also have {n} cards to pay: they become points once they're paid.",
+  "Contano le card dei pre-order di dicembre:": "Cards from the December pre-orders count:",
+  "Hai una card in regalo": "You have a free card",
+  "Hai {n} card in regalo": "You have {n} free cards",
+  "La scegliamo noi fra gli ultimi pezzi, una card che non hai ancora. Arriva nel pacco con le altre card.": "We pick it from the leftovers, a card you don't have yet. It arrives in the parcel with your other cards.",
+  "Le scegliamo noi fra gli ultimi pezzi, card che non hai ancora. Arrivano nel pacco con le altre card.": "We pick them from the leftovers, cards you don't have yet. They arrive in the parcel with your other cards.",
+  "Per ora non c'è un ultimo pezzo che non hai già: ricevi un DM su Instagram con la card che ti arriva.": "Right now there's no leftover you don't already have: you will be contacted via Instagram DM about the card you'll get.",
+  "I tuoi punti li vedi in «I miei claim», cercando il tuo nome Instagram.": "You can see your points in «My claims» by searching your Instagram name.",
+  "Vedi i tuoi punti": "See your points",
+  "Ogni card pagata dei pre-order di dicembre vale un punto sulla tua carta punti: a {n} punti una card in regalo. I tuoi punti li vedi in «I miei claim».": "Every paid card from the December pre-orders is worth one point on your loyalty card: at {n} points, a free card. You can see your points in «My claims».",
+});
+
 const Lingua = (() => {
   let L = 'en';
   try { L = localStorage.getItem('rk-lingua') || 'en'; } catch(e) {}
@@ -2493,6 +2514,9 @@ function quantitaCambiate(){
   if(stringiCarrello()) toast('Alcune card nel carrello sono finite: le ho tolte');
   const h = location.hash.slice(1) || 'home', sceglie = scelta && (Object.values(scelta.q).some(Boolean) || Object.values(scelta.set).some(Boolean));
   if(!sceglie && (h === 'home' || h === 'ultimi-pezzi' || (h.startsWith('p-') && serie(h.slice(2))?.stato === 'ultimi'))){ const y = scrollY; mostra(); scrollTo(0, y); }
+  /* la card in regalo della carta punti si sceglie fra gli ultimi pezzi rimasti: con le vendite nuove si riguarda */
+  if(h === 'traccia' && FOGLIO_CLAIM){ const el = $('#claim-esito'); if(el) el.innerHTML = esitoClaim(st.utente); }
+  if(FOGLIO_CLAIM) disegnaRegali();
 }
 const pc = Anim.pc;
 
@@ -3468,7 +3492,7 @@ function grazie(){
     <p>Il tuo codice:</p><div class="tessera-riga" style="gap:12px;flex-wrap:wrap"><span class="codice" id="codice-ordine">${o.codice}</span><button class="btn btn-linea" data-az="copia-codice">Copia</button></div>
     <p class="muted">${o.inviato ? 'Ricevi un\'email con il riepilogo: se non la vedi, controlla nello spam. Da questo dispositivo ritrovi il claim in «I miei claim» con questo codice.' : 'Gli ordini online non sono ancora attivi: questo riepilogo non viene inviato. Per il claim vero scrivi a @yusonghwago su Instagram. Da questo dispositivo lo ritrovi in «I miei claim» con il tuo nome Instagram o con questo codice.'}</p>
     <div class="fase-ora"><div><h3>Come si paga</h3><p>${TESTO_PAGO}</p></div></div>
-    <p class="nota">Hai preso ${n} card: ${n} timbri in più sulla tua tessera. Ogni ${REGALO_OGNI} card una è in regalo.</p>
+    ${o.righe.some(r => SERIE_PUNTI.includes(r.serie)) ? `<p class="nota">Ogni card pagata dei pre-order di dicembre vale un punto sulla tua carta punti: a ${REGALO_OGNI} punti una card in regalo. I tuoi punti li vedi in «I miei claim».</p>` : ''}
     <div class="hero-azioni"><a class="btn btn-pieno" href="#traccia" data-az="modo-codice">Segui il tuo claim</a><a class="btn btn-linea" href="#home">Torna al negozio</a></div></div>`];
 }
 
@@ -3547,6 +3571,78 @@ function chipPagamento(c, f){
   if(c.soldi) return chipSoldi(c.soldi);
   return f === 0 || c.sito ? '<span class="chip chip-presto">Da pagare · istruzioni in DM</span>' : '<span class="chip chip-chiuso">Vedi la riga del foglio</span>';
 }
+/* Carta punti (SERIE_PUNTI e REGALO_OGNI in dati.js): punti = card pagate dei set dello slot di dicembre. */
+const CARD_PAGATE = new Set(['Paid for item', 'contacted', 'paid for shipping']);
+const cardDelClaim = c => c.righe ? cardInRighe(c.righe) : (pezziClaim(c) || []).reduce((a, x) => a + (x.q > 0 ? x.q : 0), 0);
+const claimPunti = miei => miei.filter(c => SERIE_PUNTI.includes(c.s));
+/* 31/12/2026: un claim fatto dalla cassa del sito e poi ricopiato nel foglio compare due volte (riga del sito e riga del foglio):
+   la stessa card non vale due punti. Serie per serie ogni card si conta una volta sola: il numero più alto fra sito e foglio. */
+function cardContate(claim){
+  let tot = 0;
+  for(const id of SERIE_PUNTI){
+    const lati = [new Map(), new Map()], buio = [0, 0];
+    for(const c of claim){ if(c.s !== id) continue; const l = c.sito ? 0 : 1, pz = pezziClaim(c);
+      if(!pz){ buio[l] += cardDelClaim(c); continue; }
+      for(const {item, q} of pz){ const k = membriCard(item); lati[l].set(k, (lati[l].get(k) || 0) + (q > 0 ? q : 0)); } }
+    for(const k of new Set([...lati[0].keys(), ...lati[1].keys()])) tot += Math.max(lati[0].get(k) || 0, lati[1].get(k) || 0);
+    tot += Math.max(buio[0], buio[1]);
+  }
+  return tot;
+}
+const puntiDi = miei => cardContate(miei.filter(c => CARD_PAGATE.has(soldiVeri(c))));
+
+const membriCard = t => { const n = nomiNelTesto(String(t || '')), k = MEMBRI.filter(m => new RegExp('\\b' + m.nome + '\\b', 'i').test(n)).map(m => m.k).join('+');
+  return k || 'x:' + String(t || '').trim().toLowerCase(); };
+/* le card che la persona ha già preso, serie per serie ('*' = un set intero o un claim che non si legge card per card) */
+function giaPresi(miei){
+  const per = {};
+  for(const c of miei){ if(!c.s) continue; const k = per[c.s] || (per[c.s] = new Set()), pz = pezziClaim(c);
+    if(!pz){ k.add('*'); continue; }
+    for(const {item} of pz){ if(/\bSET$/i.test(item)) k.add('*'); else k.add(membriCard(item)); } }
+  return per;
+}
+/* una card degli ultimi pezzi è un doppione se la persona ha già quella card (stessi membri) nella serie o nelle serie chiuse da cui viene */
+const famiglia = s => [s.id, s.id.replace(/-ultimi$/, ''), ...(s.chiuse || [])];
+const doppione = (presi, x) => famiglia(x.s).some(id => presi[id] && (presi[id].has('*') || presi[id].has(x.mk)));
+/* i membri che la persona prende di più: fra le card possibili vince il suo preferito, poi la card con più pezzi rimasti */
+function gustiDi(miei){
+  const g = {};
+  for(const c of miei) for(const {item, q} of (pezziClaim(c) || [])){ const mk = membriCard(item); if(!mk.startsWith('x:')) mk.split('+').forEach(m => { g[m] = (g[m] || 0) + (q > 0 ? q : 1); }); }
+  return g;
+}
+const gusto = (g, x) => x.mk.startsWith('x:') ? 0 : Math.max(...x.mk.split('+').map(m => g[m] || 0));
+/* tutti i regali di adesso, persona per persona (in ordine di nome, così due persone non ricevono l'ultimo pezzo della stessa card) */
+function regaliAssegnati(){
+  const per = new Map();
+  for(const c of tuttiClaim()){ if(!per.has(c.u)) per.set(c.u, []); per.get(c.u).push(c); }
+  const scorte = SERIE.filter(s => s.stato === 'ultimi' && visibile(s)).flatMap(s => varianti(s).filter(x => x.n > 0).map(x => ({s, g:x.g, v:x.v, n:x.n, mk:membriCard(x.v)})));
+  const out = new Map();
+  for(const u of [...per.keys()].sort()){
+    const miei = per.get(u), punti = puntiDi(miei), quanti = Math.floor(punti / REGALO_OGNI);
+    if(!quanti) continue;
+    const presi = giaPresi(miei), g = gustiDi(miei);
+    const scelte = scorte.filter(x => x.n > 0 && !doppione(presi, x)).sort((a, b) => gusto(g, b) - gusto(g, a) || b.n - a.n).slice(0, quanti);
+    scelte.forEach(x => { x.n--; });
+    out.set(u, {punti, quanti, scelte});
+  }
+  return out;
+}
+const nomeRegalo = x => [x.s.nome, x.g, nomeCard(x.v)].filter(Boolean).join(' · ');
+function cartaPunti(nu, miei){
+  const punti = puntiDi(miei), timbri = punti % REGALO_OGNI, r = Math.floor(punti / REGALO_OGNI) ? regaliAssegnati().get(nu) : null;
+  const daPagare = Math.max(0, cardContate(miei) - punti);
+  return `<div class="pannello-info carta-punti"><h3>La tua carta punti</h3>
+    <p>Ogni card pagata vale un punto. A ${REGALO_OGNI} punti ricevi una card in regalo, poi la carta riparte da zero.</p>
+    <div class="timbri" role="img" aria-label="${timbri} punti su ${REGALO_OGNI}">${Array.from({length:REGALO_OGNI}, (_, i) => `<span class="${i < timbri ? 'preso' : ''}"></span>`).join('')}</div>
+    <p>${timbri === 1 ? `Sei a 1 punto su ${REGALO_OGNI}.` : `Sei a ${timbri} punti su ${REGALO_OGNI}.`}</p>
+    ${daPagare ? `<p class="small muted">${daPagare === 1 ? 'Hai anche 1 card da pagare: diventa un punto quando è pagata.' : `Hai anche ${daPagare} card da pagare: diventano punti quando sono pagate.`}</p>` : ''}
+    <p class="small muted">Contano le card dei pre-order di dicembre:</p><p class="small muted">${SERIE_PUNTI.map(id => serie(id)).filter(Boolean).map(s => esc(s.nome)).join(', ')}</p>
+    ${r ? `<div class="fase-ora"><div><h3>${r.quanti === 1 ? 'Hai una card in regalo' : `Hai ${r.quanti} card in regalo`}</h3>
+      <p>${r.quanti === 1 ? 'La scegliamo noi fra gli ultimi pezzi, una card che non hai ancora. Arriva nel pacco con le altre card.' : 'Le scegliamo noi fra gli ultimi pezzi, card che non hai ancora. Arrivano nel pacco con le altre card.'}</p>
+      ${r.scelte.map(x => `<p><b>${esc(nomeRegalo(x))}</b></p>`).join('')}
+      ${r.scelte.length < r.quanti ? '<p class="small muted">Per ora non c\'è un ultimo pezzo che non hai già: ricevi un DM su Instagram con la card che ti arriva.</p>' : ''}</div></div>` : ''}
+  </div>`;
+}
 function esitoClaim(u){
   if(!FOGLIO_CLAIM){
     claimVeri().then(() => { const el = $('#claim-esito'); if(el) el.innerHTML = esitoClaim(st.utente); })
@@ -3575,6 +3671,7 @@ function esitoClaim(u){
     ${daFare.length ? `<div class="fase-ora"><div><h3>C'è da pagare la spedizione</h3><p>${daFare.map(c => esc(c.s && serie(c.s) ? serie(c.s).nome : c.t)).join(', ')}: l'importo ti è stato mandato su Instagram.</p></div><a class="btn btn-pieno" href="${LINK_DM}" target="_blank" rel="noopener">Scrivici</a></div>` : ''}
     ${daPagare.length ? `<div class="fase-ora"><div><h3>Hai card da pagare</h3><p>${daPagare.map(c => esc(nomeSerieClaim(c))).join(', ')}. Per pagare non devi scrivere niente: ricevi un DM su Instagram con il totale e come pagare con PayPal. Controlla anche le richieste di messaggio.</p></div></div>` : ''}
     ${attivi.length > 1 ? `<p class="nota"><b>Spedizione unica.</b> I claim ancora in corso possono partire insieme in un pacco solo: chiedilo nei DM.</p>` : ''}
+    ${cartaPunti(nu, miei)}
     <div class="claim-lista">${miei.map(c => { const s = c.s ? serie(c.s) : null, f = faseVera(c), m = mod(c), parola = m && m.f != null ? FASI[f].foglio : c.item; return `
       <div class="claim">
         ${pc(s ? copertina(s) : Carte.retro())}
@@ -3628,14 +3725,13 @@ function montaStampanti(){ $$('.stampa-box').forEach(b => { if(!b.childElementCo
 /* account */
 function account(){
   const mie = tuttiOrdini();
-  const carte = 11 + st.ordini.reduce((a, o) => a + cardInRighe(o.righe), 0);
-  const timbri = carte % REGALO_OGNI, regali = Math.floor(carte / REGALO_OGNI);
   const coll = [['download-set','Seonghwa–Hongjoong unit'], ['windbreaker','Seonghwa'], ['windbreaker','Mingi'], ['pinkhwa-exclusive','ROMANTIC'], ['makestar-us','HJ'], ['8room-units','Yunho–Seonghwa unit']].map(([id, v]) => img(serie(id), v));
   const html = `<div class="wrap"><div class="pagina-testa"><span class="nastro-adesivo">Il tuo account</span><h1>Ciao, @la_tua_username</h1><p>Esempio di area cliente: claim, tessera, collezione e avvisi.</p></div>
   <div class="conto-griglia">
     <div class="pila" style="gap:22px">
-      <div class="pannello-info"><h3>La tua tessera</h3><p>Ogni ${REGALO_OGNI} card comprate, una in regalo. Sei a <b class="num">${timbri}</b> su ${REGALO_OGNI}${regali ? ` e hai ${regali} card in regalo da usare` : ''}.</p>
-        <div class="timbri" aria-label="${timbri} timbri su ${REGALO_OGNI}">${Array.from({length:REGALO_OGNI}, (_, i) => `<span class="${i < timbri ? 'preso' : ''}"></span>`).join('')}</div></div>
+      <div class="pannello-info"><h3>La tua carta punti</h3><p>Ogni card pagata vale un punto. A ${REGALO_OGNI} punti ricevi una card in regalo, poi la carta riparte da zero.</p>
+        <p class="small muted">I tuoi punti li vedi in «I miei claim», cercando il tuo nome Instagram.</p>
+        <a class="btn btn-linea" href="#traccia" data-az="modo-utente" style="align-self:flex-start">Vedi i tuoi punti</a></div>
       <div class="pannello-info"><h3>I tuoi claim</h3><p class="small muted">Tutti i preordini in cui hai fatto il claim, con lo stato aggiornato.</p><a class="btn btn-linea" href="#traccia" data-az="modo-utente" style="align-self:flex-start">Vedi i tuoi claim</a>
         <div class="lista-ordini">${mie.map(o => `<a href="#traccia" data-az="vai-ordine" data-c="${esc(o.codice)}"><span><b class="mono">${esc(o.codice)}</b><br><span class="small muted">${cardInRighe(o.righe)} card · ${[...new Set(o.righe.filter(r => r.serie).map(r => serie(r.serie).nome))].join(', ')}</span></span><span class="small">Segui →</span></a>`).join('')}</div></div>
       <div class="pannello-info"><h3>Avvisi</h3>
@@ -3799,6 +3895,10 @@ function pannello(){
       <p class="small muted">I clienti con card arrivate o imballate e non ancora spedite. Tutto quello che è pronto parte in un pacco solo.</p>
       <div id="pacchi-corpo"><p class="nota">Carico i claim dal foglio…</p></div>
     </section>
+    <section class="pila"><h2 style="font-size:1.3rem">Card in regalo</h2>
+      <p class="small muted">Chi è arrivato a ${REGALO_OGNI} punti (1 punto per card pagata dei pre-order di dicembre) e la card scelta fra gli ultimi pezzi non venduti, una che non ha mai preso. Il cliente la vede in «I miei claim»: va nel suo pacco. Finché non viene tolta dalle quantità degli ultimi pezzi resta in vendita sul sito.</p>
+      <div id="regali-corpo"><p class="nota">Carico i claim dal foglio…</p></div>
+    </section>
     <section class="pila"><h2 style="font-size:1.3rem">Le tue serie in corso</h2>
       <p class="small muted">Cambi la fase di una serie intera: vale per tutti i claim di quella serie, tranne quelli che nel foglio sono già più avanti.</p>
       ${gestite.map(x => { const f = faseSerie(x); return `<div class="serie-pannello">${pc(copertina(x))}<div class="pila" style="gap:6px;min-width:0"><div class="tessera-riga" style="flex-wrap:wrap"><h3>${x.nome}</h3>${chip(x)}</div>${barraSerie(x)}<span class="small muted"><span data-conto-serie="${x.id}">${testoContoSerie(x)}</span> · ${x.gruppi.length > 1 ? x.gruppi.length + ' gruppi di card · ' : ''}${f >= 4 ? 'arrivate da te' : 'arrivo ' + x.arrivo}</span></div>
@@ -3812,7 +3912,7 @@ function pannello(){
     </section>
   </div></div>`;
   const dopo = () => { if(SERVIZIO){ disegnaMod(); if(modPw() && !modLista) modChiedi('lista'); else rileggiOrdini(); } return claimVeri().then(() => { disegnaGestione(); disegnaPacchi(); })
-    .catch(() => { $$('#gestione-corpo, #pacchi-corpo').forEach(el => { el.innerHTML = '<p class="nota">Non riesco a leggere i claim adesso. Riprova tra poco.</p>'; }); }); };
+    .catch(() => { $$('#gestione-corpo, #pacchi-corpo, #regali-corpo').forEach(el => { el.innerHTML = '<p class="nota">Non riesco a leggere i claim adesso. Riprova tra poco.</p>'; }); }); };
   return [html, dopo];
 }
 
@@ -4007,7 +4107,17 @@ function salvaGestione(){
     leggiVendite(true);
   }).catch(() => { invioStati = null; rem.coda.unshift(...cambi); toast('Modifica non salvata online: controlla la connessione e riprova'); });
 }
+
+function disegnaRegali(){
+  const el = $('#regali-corpo'); if(!el || !FOGLIO_CLAIM) return;
+  const r = [...regaliAssegnati().entries()];
+  el.innerHTML = !r.length ? '<p class="nota">Ancora nessuno: nessun cliente ha 20 card pagate nei pre-order di dicembre.</p>'
+    : `<div class="tabella-box"><table><thead><tr><th>Cliente</th><th>Punti</th><th>Card in regalo</th></tr></thead><tbody>
+      ${r.map(([u, x]) => `<tr><td>${esc(u)}</td><td>${x.punti} · ${x.quanti === 1 ? '1 regalo' : x.quanti + ' regali'}</td><td>${x.scelte.map(c => esc(nomeRegalo(c))).join('<br>') || '–'}${x.scelte.length < x.quanti ? '<br><span class="small muted">Nessun ultimo pezzo che non ha già: scegline uno tu.</span>' : ''}</td></tr>`).join('')}
+      </tbody></table></div>`;
+}
 function disegnaPacchi(){
+  disegnaRegali();
   const el = $('#pacchi-corpo'); if(!el || !FOGLIO_CLAIM) return;
   const per = new Map();
   for(const c of tuttiClaim()){ const f = faseVera(c); if(f >= 6) continue; if(!per.has(c.u)) per.set(c.u, []); per.get(c.u).push({c, f}); }
